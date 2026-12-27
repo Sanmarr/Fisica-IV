@@ -1,0 +1,884 @@
+---
+title: "Dinámica relativista"
+subtitle: "Momento y energía cuando algo va casi a la velocidad de la luz"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import diagramas_u1 as D1
+```
+
+Al terminar esta unidad vas a poder:
+
+- decidir cuándo alcanza con Newton y cuándo no;
+- calcular el momento, la energía y la rapidez de una partícula a partir de cualquiera de esos datos;
+- resolver choques y desintegraciones, incluso cuando aparecen o desaparecen partículas;
+- pasar el momento, la energía y la fuerza de un sistema de referencia a otro;
+- encontrar la energía mínima para crear partículas nuevas (**umbral**).
+
+```{python}
+#| label: fig-mapa
+#| fig-cap: "El recorrido. Los dos bloques naranjas son los que se toman como problema."
+D1.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+Es la caja de herramientas de la unidad 2: Compton, la creación y la aniquilación de pares son choques relativistas con fotones. En los finales cayó como problema el 10/07/2024 (electrónicos), el 14/02/2025 (el mismo) y el 12/12/2024 tema 2. En los de 2026 que tengo no hubo un ejercicio de relatividad.
+
+Lo central son [la energía](#sec-energia) y [los choques](#sec-choques). La [fuerza](#sec-fuerza) importa sobre todo por su demostración, que se tomó en un recuperatorio de 2025.
+:::
+
+**En el libro (Serway):** secciones 39.4 a 39.6 para repasar tiempo, longitud y velocidades, y 39.7 y 39.8 para la dinámica. La transformación de $p$ y $E$, la de la fuerza y el umbral casi no están ahí: salen de las clases y de la guía 1.
+
+## Punto de partida
+
+### El problema
+
+Conectás un electrón, quieto, a una fuente de 1 MV. La cuenta de siempre dice $eV = \frac12 mu^2$, y despejando da $u = 1{,}98\,c$: casi el doble de la velocidad de la luz. En el laboratorio se mide $0{,}94\,c$.
+
+La cuenta no tiene un error de álgebra. Lo que está mal es la fórmula: $\frac12 mu^2$ solo vale para velocidades chicas.
+
+### Los dos principios
+
+Toda la relatividad especial sale de dos afirmaciones de Einstein, de 1905:
+
+1. **Las leyes de la física tienen la misma forma en todos los sistemas inerciales.** Un sistema inercial es uno que no acelera. El profesor lo dice así: las leyes son *covariantes*.
+2. **La luz en el vacío va a $c$ para todos**, sin importar cómo se muevan la fuente o el que mide.
+
+Las ecuaciones de Maxwell ya cumplían esto. La mecánica de Newton no. Entonces hay que **rehacer la mecánica**, con una condición: a velocidades chicas tiene que volver a dar Newton.
+
+### Dos sistemas y dos velocidades
+
+Casi todos los problemas usan dos observadores: S (por ejemplo, la Tierra) y S' (una nave).
+
+```{python}
+#| label: fig-marcos
+#| fig-cap: "Mirá que hay dos velocidades distintas: $v$ es la de un sistema respecto del otro; $u$ es la de la partícula."
+D1.marcos()
+```
+
+### Símbolos que vas a encontrar
+
+| Símbolo | Qué es | Unidad usual |
+|:--|:--|:--|
+| $v$ | velocidad de S' respecto de S | en función de $c$ |
+| $u$, $u'$ | velocidad de la partícula, medida en S y en S' | en función de $c$ |
+| $\gamma$ | factor de Lorentz | sin unidad |
+| $m$ | masa de la partícula. Es la misma para todos | MeV/$c^2$ |
+| $p$ | momento o cantidad de movimiento | MeV/$c$ |
+| $mc^2$, $E_0$ | energía en reposo | MeV |
+| $K$ | energía cinética | MeV |
+| $E$ | energía total: $K + mc^2$ | MeV |
+
+### Las unidades cómodas
+
+Un **electronvolt** es la energía que gana un electrón al atravesar 1 V: $1\ \text{eV} = 1{,}6\times10^{-19}$ C · 1 V $= 1{,}6\times10^{-19}$ J.
+
+En esta materia conviene no pasar a joules. Si medís la energía en MeV, el momento sale en MeV/$c$ y la masa en MeV/$c^2$, y las $c$ se simplifican solas.
+
+| Partícula | $mc^2$ |
+|:--|:--|
+| electrón, positrón | 0,511 MeV |
+| muón $\mu$ | 207 veces la del electrón: 105,8 MeV |
+| pión $\pi^\pm$ | 139,6 MeV |
+| protón | 938,3 MeV |
+| fotón | 0 |
+
+"Un protón de 100 MeV" quiere decir $K = 100$ MeV, no $E$. Leé siempre si el dato es **cinética** o **total**.
+
+## Lo que hace falta de cinemática {#sec-cinematica}
+
+La guía da esto por sabido, así que va lo justo.
+
+### De dónde sale $\gamma$
+
+**Idea.** Un reloj hecho con luz: un pulso sube hasta un espejo y vuelve. Cada ida y vuelta es un tic.
+
+![Un reloj de luz arriba de un vagón. Para quien viaja, la luz sube y baja derecho. Para quien está en el andén, va en diagonal: el camino es más largo. Figura 39.6 de Serway.](../soporte/img/reloj-de-luz.png){#fig-reloj}
+
+Para el que viaja, la luz recorre $2d$: el tic dura $\Delta t_p = 2d/c$. Para el del andén recorre más, pero **a la misma $c$**. Entonces el tic le dura más. El triángulo de la derecha tiene hipotenusa $c\Delta t/2$ y catetos $v\Delta t/2$ y $d$:
+
+$$
+\left(\frac{c\,\Delta t}{2}\right)^2 = \left(\frac{v\,\Delta t}{2}\right)^2 + d^2
+$$
+
+Reemplazá $d = c\,\Delta t_p/2$ y multiplicá todo por 4:
+
+$$
+c^2\Delta t^2 - v^2\Delta t^2 = c^2\Delta t_p^2
+\quad\Longrightarrow\quad
+\Delta t = \frac{\Delta t_p}{\sqrt{1 - v^2/c^2}} = \gamma\,\Delta t_p
+$$
+
+Ese factor aparece en todos lados y tiene nombre propio:
+
+$$
+\boxed{\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}}
+$$
+
+```{python}
+#| label: fig-gamma
+#| fig-cap: "γ empieza en 1 y casi no se mueve hasta 0,3c. Cerca de c se dispara. Nunca es menor que 1."
+D1.gamma()
+```
+
+::: {.callout-important}
+### ¿Alcanza con Newton?
+- Si $u < 0{,}1c$, sí: el error en la energía cinética es menor que 1 %. Es el criterio de la cátedra.
+- Con energías, compará $K$ con $mc^2$. Si $K$ es mucho menor (menos del 1 %), alcanza con Newton. Si es parecido o mayor, **es relativista**.
+
+Un electrón de 54 eV no es relativista ($54 \ll 511\,000$). Uno de 0,8 MeV, sí ($0{,}8 > 0{,}511$).
+:::
+
+### Tiempo, longitud y velocidades
+
+| Efecto | Fórmula | Cuál es el "propio" |
+|:--|:--|:--|
+| Dilatación del tiempo | $\Delta t = \gamma\,\Delta t_p$ | el del reloj que viaja **con** lo que pasa |
+| Contracción de la longitud | $L = L_p/\gamma$ | la medida por quien ve al objeto **quieto** |
+| Suma de velocidades | $u'_x = \dfrac{u_x - v}{1 - u_xv/c^2}$ | |
+| La vuelta | $u_x = \dfrac{u'_x + v}{1 + u'_xv/c^2}$ | |
+
+La última es la que más vas a usar. Si no estuviera el denominador, sería la suma de toda la vida. El denominador es el que impide pasar de $c$: con $u' = v = 0{,}8c$ da $1{,}6c/1{,}64 = 0{,}976\,c$.
+
+Para volver de S' a S, siempre es lo mismo: **cambiá $v$ por $-v$ e intercambiá las primas**. Ese truco vale para todas las transformaciones de la unidad.
+
+### Ejemplo 1 · El pión que no debería llegar tan lejos {.unnumbered}
+
+*Guía 1, adicional 1.* A 120 km de altura se crea un pión con energía total $1{,}35\times10^5$ MeV, que baja en vertical. En su propio sistema vive $2\times10^{-8}$ s. ¿A qué altura se desintegra? $m_\pi c^2 = 139{,}6$ MeV.
+
+![Lo mismo pasa con los muones que crean los rayos cósmicos: sin relatividad no llegarían al suelo. Figura 39.8 de Serway.](../soporte/img/muones.png){#fig-muones width=80%}
+
+**Paso 1. ¿Es relativista?** $E$ es unas mil veces $mc^2$: muchísimo.
+
+**Paso 2. $\gamma$.** Más abajo vas a ver que $E = \gamma mc^2$. Entonces $\gamma = 1{,}35\times10^5/139{,}6 = 967$.
+
+**Paso 3. El tiempo visto desde la Tierra.** Los $2\times10^{-8}$ s son tiempo propio, porque se miden en el sistema del pión. Desde la Tierra: $\Delta t = 967\cdot 2\times10^{-8} = 1{,}93\times10^{-5}$ s.
+
+**Paso 4. La distancia.** Con $\gamma$ tan grande, $u \approx c$: $d = c\,\Delta t = 5{,}8$ km. Altura: $120 - 5{,}8 = \boxed{114{,}2\ \text{km}}$ ✔ (coincide con la guía).
+
+Sin relatividad habría recorrido $c\cdot2\times10^{-8} = 6$ metros.
+
+```{python}
+#| echo: true
+c = 3e8
+g = 1.35e5 / 139.6
+u = np.sqrt(1 - 1 / g**2)                 # en unidades de c
+print(f"gamma = {g:.0f},  u/c = {u:.7f},  altura = {120 - g * 2e-8 * u * c / 1e3:.1f} km")
+```
+
+## Momento {#sec-momento}
+
+**Problema.** En un choque, el momento total se conserva. Si las leyes son iguales para todos, tiene que conservarse **en todos los sistemas**. ¿Pasa eso con $p = mu$?
+
+Probemos. En S' chocan dos partículas iguales a $0{,}6c$ y quedan pegadas. Por simetría, quedan quietas. Ahora miralo desde S, donde la de la derecha está quieta:
+
+```{python}
+#| label: fig-choque
+#| fig-cap: "El mismo choque desde dos sistemas. S' se mueve a 0,6c respecto de S. El 0,882c sale de sumar velocidades: 1,2c/1,36."
+D1.choque_simetrico()
+```
+
+| En S | Antes | Después | ¿Se conserva? |
+|:--|:--|:--|:-:|
+| con $p = mu$ | $m\cdot0{,}882c = 0{,}882\,mc$ | $2m\cdot0{,}6c = 1{,}2\,mc$ | ❌ |
+| con $p = \gamma mu$ | $2{,}125\cdot0{,}882\,mc = 1{,}875\,mc$ | $1{,}25\cdot M\cdot0{,}6c$ | ✔ si $M = 2{,}5\,m$ |
+
+Con la definición de Newton no hay forma. Con el factor $\gamma$ cierra, y de paso aparece algo raro: el pedazo que queda pesa **2,5 m y no 2 m**. Guardate esa pregunta para la sección que viene.
+
+$$
+\boxed{\vec p = \gamma\, m\,\vec u = \frac{m\vec u}{\sqrt{1 - u^2/c^2}}}
+$$
+
+Acá $\gamma$ se calcula con $u$, la velocidad **de la partícula**.
+
+```{python}
+#| label: fig-momento
+#| fig-cap: "Las dos curvas coinciden a baja velocidad. Cerca de c, el momento crece sin límite aunque la velocidad ya casi no cambie."
+D1.momento()
+```
+
+::: {.callout-note}
+### ¿La masa aumenta con la velocidad?
+En libros viejos vas a leer que sí, y llaman "masa relativista" a $\gamma m$. Ya no se usa. En esta materia **la masa es invariante**: es la misma para todos los observadores. Lo que crece es el momento.
+:::
+
+### La fuerza, primera parte
+
+La segunda ley sigue valiendo, pero en su forma original:
+
+$$
+\vec F = \frac{d\vec p}{dt}
+$$
+
+Lo que ya no vale es $\vec F = m\vec a$, porque $\gamma$ también cambia con el tiempo. Por ejemplo, una fuerza constante $F$ que empuja a algo quieto da $p = Ft$. Despejando $u$ de $\gamma mu = Ft$:
+
+$$
+u = c\,\frac{Ft/mc}{\sqrt{1 + (Ft/mc)^2}}
+$$
+
+```{python}
+#| label: fig-fconst
+#| fig-cap: "Con la fuerza siempre igual, Newton pasa de largo. La curva real se acerca a c y no llega nunca."
+D1.fuerza_constante()
+```
+
+Es la carga de un capacitor vista de lejos: al principio sube derecho y después satura. La tensión de la fuente acá es $c$.
+
+## Energía {#sec-energia}
+
+### Energía cinética
+
+**Idea.** La energía cinética es el trabajo que hiciste para llevar algo desde el reposo hasta $u$. Eso no cambia. Lo que cambia es $p$.
+
+En una dimensión, con $F = dp/dt$ y $dx = u\,dt$:
+
+$$
+K = \int F\,dx = \int \frac{dp}{dt}\,u\,dt = \int u\,dp
+$$
+
+Integrá por partes, $\int u\,dp = up - \int p\,du$, y reemplazá $p = mu/\sqrt{1 - u^2/c^2}$:
+
+$$
+K = \gamma mu^2 - \int_0^u \frac{mu\,du}{\sqrt{1 - u^2/c^2}}
+= \gamma mu^2 + mc^2\sqrt{1 - \frac{u^2}{c^2}}\;\Bigg|_0^u
+= \gamma mu^2 + \frac{mc^2}{\gamma} - mc^2
+$$
+
+Para juntar los dos primeros términos, sacá $\gamma mc^2$ de factor común. Como $1/\gamma^2 = 1 - u^2/c^2$:
+
+$$
+\gamma mc^2\left(\frac{u^2}{c^2} + 1 - \frac{u^2}{c^2}\right) = \gamma mc^2
+\quad\Longrightarrow\quad
+\boxed{K = \gamma mc^2 - mc^2 = (\gamma - 1)\,mc^2}
+$$
+
+**¿Vuelve a dar Newton?** Si $u \ll c$, vale la aproximación $(1 - x)^{-1/2} \approx 1 + x/2$. Entonces $\gamma \approx 1 + \frac12u^2/c^2$, y $K \approx \frac12mu^2$ ✔.
+
+```{python}
+#| label: fig-energia
+#| fig-cap: "Podés darle a una partícula toda la energía que quieras. La velocidad no pasa de c."
+D1.energia()
+```
+
+### Energía en reposo y energía total
+
+Mirá la fórmula: $K$ es la resta de dos energías. Una depende de la velocidad y la otra está siempre, aunque la partícula esté quieta:
+
+$$
+\boxed{E_0 = mc^2}\qquad\qquad\boxed{E = \gamma mc^2 = K + mc^2}
+$$
+
+- $E_0$ es la **energía en reposo**: tener masa ya es tener energía.
+- $E$ es la **energía total** de una partícula libre. Es la que se conserva en los choques.
+
+La masa es una forma de energía, y se pueden convertir una en otra. Eso contesta la pregunta de antes. En S', cada partícula traía $E = 1{,}25\,mc^2$. Al frenar, esa energía cinética no desapareció: quedó adentro del pedazo, como calor y deformación, y ahora se mide como masa. Por eso $M = 2{,}5\,m$.
+
+El mismo efecto funciona al revés en un núcleo o en un átomo: **armado pesa menos** que sus partes sueltas. La diferencia es la energía que se liberó al unirse.
+
+### El triángulo {#sec-triangulo}
+
+Casi nunca te dan la velocidad: te dan energías. Conviene una fórmula sin $u$. Elevá al cuadrado $E = \gamma mc^2$ y $pc = \gamma muc$, y restá:
+
+$$
+E^2 - (pc)^2 = \gamma^2m^2c^4\left(1 - \frac{u^2}{c^2}\right) = m^2c^4
+\quad\Longrightarrow\quad
+\boxed{E^2 = (pc)^2 + (mc^2)^2}
+$$
+
+```{python}
+#| label: fig-triangulo
+#| fig-cap: "Es Pitágoras, igual que la impedancia. El cateto fijo es la masa. Al acelerar crece el otro."
+D1.triangulo()
+```
+
+Si en vez de $E$ te dan $K$, reemplazá $E = K + mc^2$. Los $(mc^2)^2$ se cancelan:
+
+$$
+\boxed{pc = \sqrt{K^2 + 2K\,mc^2}}
+$$
+
+Del triángulo sale también la velocidad, dividiendo $p = \gamma mu$ por $E = \gamma mc^2$:
+
+$$
+\frac{u}{c} = \frac{pc}{E}
+$$
+
+### El fotón
+
+Un fotón tiene $m = 0$. El triángulo se aplasta y queda $E = pc$, y entonces $u = c$: **algo sin masa solo puede ir a la velocidad de la luz**. No uses $\gamma$ con un fotón: daría $0\cdot\infty$.
+
+::: {.callout-important}
+### Receta: pasar de un dato a los demás
+1. Escribí $mc^2$ de la partícula en MeV.
+2. Llevá el dato a $E$: $E = K + mc^2$, o $E = \gamma mc^2$, o $E = \sqrt{(pc)^2 + (mc^2)^2}$.
+3. Desde $E$ sacás todo: $\gamma = E/mc^2$, $\;K = E - mc^2$, $\;pc = \sqrt{E^2 - (mc^2)^2}$, $\;u/c = pc/E$.
+4. Controlá: $\gamma \ge 1$, $u < c$ y $pc < E$.
+:::
+
+### Ejemplo 2 · El electrón de 1 MV {.unnumbered}
+
+El del comienzo. Un electrón arranca quieto y atraviesa 1 MV. ¿Cuánto valen $\gamma$, $u$ y $p$?
+
+**Paso 1.** $mc^2 = 0{,}511$ MeV.
+
+**Paso 2.** Al atravesar 1 MV gana $K = 1$ MeV. Entonces $E = 1 + 0{,}511 = 1{,}511$ MeV.
+
+**Paso 3.** $\gamma = 1{,}511/0{,}511 = 2{,}957$. $\;pc = \sqrt{1{,}511^2 - 0{,}511^2} = 1{,}422$ MeV, o sea $p = 1{,}422$ MeV/$c$. $\;u/c = 1{,}422/1{,}511$, y da $\boxed{u = 0{,}941\,c}$.
+
+**Paso 4.** $\gamma > 1$, $u < c$ ✔.
+
+```{python}
+#| echo: true
+def desde_K(K, m):                        # todo en MeV
+    E = K + m
+    pc = np.sqrt(E**2 - m**2)
+    return E, pc, E / m, pc / E           # E, pc, gamma, u/c
+
+E, pc, g, u = desde_K(1, 0.511)
+print(f"E = {E:.3f} MeV,  pc = {pc:.3f} MeV,  gamma = {g:.3f},  u/c = {u:.3f}")
+print(f"con Newton: u/c = {np.sqrt(2 / 0.511):.2f}")
+```
+
+## Fuerza: por qué ya no es $ma$ {#sec-fuerza}
+
+::: {.callout-note}
+### Se toma como demostración
+Es el adicional 2 de la guía 1 y fue el ejercicio 4 (2,5 puntos) de un recuperatorio del segundo cuatrimestre de 2025.
+:::
+
+**Qué hay que demostrar:**
+
+$$
+\vec F = \frac{\vec F\cdot\vec u}{c^2}\,\vec u + \gamma m\,\vec a
+$$
+
+**Paso 1. Derivá el momento.** Hay dos cosas que dependen del tiempo, $\gamma$ y $\vec u$:
+
+$$
+\vec F = \frac{d}{dt}(\gamma m\vec u) = m\frac{d\gamma}{dt}\,\vec u + \gamma m\,\vec a
+$$
+
+**Paso 2. Escribí la potencia de dos maneras.** Es $\vec F\cdot\vec u$, y también lo que crece la energía cinética por segundo. En $K = (\gamma - 1)mc^2$ lo único que varía es $\gamma$:
+
+$$
+\vec F\cdot\vec u = \frac{dK}{dt} = mc^2\,\frac{d\gamma}{dt}
+\quad\Longrightarrow\quad
+m\frac{d\gamma}{dt} = \frac{\vec F\cdot\vec u}{c^2}
+$$
+
+**Paso 3. Reemplazá** en el paso 1. Listo.
+
+**Qué dice.** La fuerza tiene un pedazo en la dirección de $\vec a$ y otro en la de $\vec u$. Entonces, en general, **la fuerza y la aceleración no apuntan para el mismo lado**:
+
+```{python}
+#| label: fig-fa
+#| fig-cap: "La fuerza está a 45° y la aceleración sale a 70°. Es más difícil acelerar hacia adelante que hacia el costado."
+D1.fuerza_aceleracion()
+```
+
+Hay dos casos en los que sí son paralelas:
+
+| Caso | $\vec F\cdot\vec u$ | Queda | Ejemplo |
+|:--|:-:|:--|:--|
+| $\vec F \perp \vec u$ | 0 | $F = \gamma ma$ | campo magnético |
+| $\vec F \parallel \vec u$ | $Fu$ | $F = \gamma^3ma$ | un acelerador recto |
+
+El $\gamma^3$ sale de despejar: $F(1 - u^2/c^2) = \gamma ma$, y $1 - u^2/c^2 = 1/\gamma^2$.
+
+### En un campo magnético
+
+La fuerza $q\vec u\times\vec B$ siempre es perpendicular a $\vec u$. No hace trabajo, así que ni la rapidez ni $\gamma$ cambian: el movimiento es circular uniforme, con $a = u^2/R$.
+
+$$
+quB = \gamma m\frac{u^2}{R}
+\quad\Longrightarrow\quad
+\boxed{p = \gamma mu = qBR}
+$$
+
+Medís el radio y tenés el momento. Así se mide el momento de una partícula en un detector.
+
+### Ejemplo 3 · Electrón que gira {.unnumbered}
+
+*Guía 1, adicional 5.* Un electrón con $K = 0{,}8$ MeV entra perpendicular a un campo $B$ y describe un círculo de 5 cm de radio. ¿Cuánto vale $B$?
+
+```{python}
+#| label: fig-circular
+#| fig-cap: "La fuerza apunta al centro todo el tiempo. Cambia la dirección de u, no su valor."
+D1.circular()
+```
+
+**Paso 1.** $K > mc^2$: es relativista. Necesito $p$, y tengo $K$.
+
+**Paso 2.** $pc = \sqrt{0{,}8^2 + 2\cdot0{,}8\cdot0{,}511} = 1{,}207$ MeV.
+
+**Paso 3. Pasá a SI.** $p = \dfrac{1{,}207\times10^6\cdot1{,}6\times10^{-19}}{3\times10^8} = 6{,}44\times10^{-22}$ kg·m/s.
+
+**Paso 4.** $B = \dfrac{p}{eR} = \dfrac{6{,}44\times10^{-22}}{1{,}6\times10^{-19}\cdot0{,}05} = \boxed{8{,}05\times10^{-2}\ \text{T}}$. La guía da $8{,}07\times10^{-2}$: es el redondeo de las constantes.
+
+**Atajo.** La carga se cancela: con $pc$ en eV, queda $B = \dfrac{pc}{cR} = \dfrac{1{,}207\times10^6}{3\times10^8\cdot0{,}05}$.
+
+```{python}
+#| echo: true
+_, pc, g, u = desde_K(0.8, 0.511)
+print(f"pc = {pc:.4f} MeV,  gamma = {g:.3f},  u/c = {u:.3f},  B = {pc * 1e6 / (3e8 * 0.05):.4f} T")
+```
+
+## Cambiar de sistema {#sec-transformar}
+
+**Problema.** Conocés $p'$ y $E'$ en la nave y los querés en la Tierra. Hay dos caminos, y en los exámenes piden **los dos**:
+
+- **A. Por la velocidad.** Pasás $u'$ a $u$ con la suma de velocidades y después calculás $p = \gamma mu$.
+- **B. Directo.** Con las transformaciones de $p$ y $E$.
+
+### De dónde salen
+
+Partí de $p'_x = \gamma_{u'}mu'_x$. Hace falta una identidad: el $\gamma$ de la partícula en S' se escribe con las velocidades de S así:
+
+$$
+\gamma_{u'} = \gamma_u\,\gamma_v\left(1 - \frac{u_xv}{c^2}\right)
+$$
+
+Ahora multiplicá por $u'_x = (u_x - v)/(1 - u_xv/c^2)$. El paréntesis se cancela:
+
+$$
+p'_x = \gamma_u\gamma_v\,m\,(u_x - v) = \gamma_v\big(\underbrace{\gamma_umu_x}_{p_x} - v\,\underbrace{\gamma_um}_{E/c^2}\big)
+$$
+
+Con $E' = \gamma_{u'}mc^2$ se hace igual. Quedan:
+
+$$
+\boxed{p'_x = \gamma_v\left(p_x - \frac{vE}{c^2}\right)\qquad E' = \gamma_v\,(E - v\,p_x)\qquad p'_y = p_y\qquad p'_z = p_z}
+$$
+
+Se mezclan igual que $x$ y $t$ en las transformaciones de Lorentz. Para la vuelta, $v \to -v$:
+
+$$
+p_x = \gamma_v\left(p'_x + \frac{vE'}{c^2}\right)\qquad E = \gamma_v\,(E' + v\,p'_x)
+$$
+
+::: {.callout-note collapse="true"}
+### La identidad de los γ, demostrada
+Con movimiento en $x$, llamá $a = u/c$ y $b = v/c$. Entonces $u'/c = (a - b)/(1 - ab)$ y
+
+$$
+1 - \frac{u'^2}{c^2} = \frac{(1 - ab)^2 - (a - b)^2}{(1 - ab)^2} = \frac{(1 - a^2)(1 - b^2)}{(1 - ab)^2}
+$$
+
+En el numerador, los $-2ab$ y $+2ab$ se cancelan y queda $1 + a^2b^2 - a^2 - b^2$, que es $(1 - a^2)(1 - b^2)$. Invertí y sacá raíz: $\gamma_{u'} = \gamma_u\gamma_v(1 - ab)$.
+:::
+
+### ¿Y la fuerza?
+
+Es $dp/dt$, así que se divide la transformación de $p$ por la de $t$. Para la componente **perpendicular** al movimiento, $dp_y = dp'_y$. El tiempo sí cambia: $dt = \gamma_v(dt' + v\,dx'/c^2) = \gamma_v\,dt'\,(1 + vu'_x/c^2)$. Entonces:
+
+$$
+F_y = \frac{F'_y}{\gamma_v\left(1 + \dfrac{vu'_x}{c^2}\right)}
+$$
+
+La de $z$ es igual. La componente $x$ es más larga: está desarrollada en el adicional 3 de la guía 1. Si la partícula está instantáneamente quieta en S', todo se simplifica: $F_x = F'_x$, $F_y = F'_y/\gamma_v$ y $F_z = F'_z/\gamma_v$.
+
+### Ejemplo 4 · Un protón en un campo, visto desde otro sistema {.unnumbered}
+
+*Guía 1, adicional 4.* S' se mueve a $0{,}8c$ respecto de S. En S', un protón va hacia $+x'$ con $K' = 100$ MeV y entra en un campo $\vec B' = 2\ \text{T}\,\hat k'$. Calculá en S: a) la fuerza; b) el momento, de dos maneras. Datos: $m = 1{,}67\times10^{-27}$ kg, $q = 1{,}6\times10^{-19}$ C.
+
+**Paso 1. Todo en S'.** $mc^2 = 1{,}503\times10^{-10}$ J $= 939{,}4$ MeV. Entonces $\gamma_{u'} = 1 + 100/939{,}4 = 1{,}1065$ y $u' = 0{,}428\,c$.
+
+**Paso 2. La fuerza en S'.** $\vec F' = q\,\vec u'\times\vec B'$, y $\hat\imath\times\hat k = -\hat\jmath$. Vale $F'_y = -1{,}6\times10^{-19}\cdot0{,}428c\cdot2 = -4{,}11\times10^{-11}$ N.
+
+**Paso 3. Llevala a S.** $\gamma_v = 1/\sqrt{1 - 0{,}64} = 1{,}667$:
+
+$$
+F_y = \frac{-4{,}11\times10^{-11}}{1{,}667\,(1 + 0{,}8\cdot0{,}428)} = \boxed{-1{,}84\times10^{-11}\ \text{N}}
+$$
+
+**Paso 4. El momento, camino A.** $u = \dfrac{0{,}428 + 0{,}8}{1 + 0{,}342}\,c = 0{,}9148\,c$. Entonces $\gamma_u = 2{,}475$ y $p = \gamma_umu = \boxed{1{,}13\times10^{-18}\ \text{kg·m/s}}$.
+
+**Paso 5. Camino B.** $p'_x = \gamma_{u'}mu' = 2{,}37\times10^{-19}$ y $E'/c = \gamma_{u'}mc = 5{,}54\times10^{-19}$, los dos en kg·m/s. $p_x = 1{,}667\,(2{,}37 + 0{,}8\cdot5{,}54)\times10^{-19} = 1{,}13\times10^{-18}$ ✔.
+
+```{python}
+#| echo: true
+m, q, v = 1.67e-27, 1.6e-19, 0.8                      # velocidades en unidades de c
+gam = lambda b: 1 / np.sqrt(1 - b**2)
+gp = 1 + 100e6 * q / (m * c**2);  up = np.sqrt(1 - 1 / gp**2)
+Fp = -q * up * c * 2
+print(f"F'y = {Fp:.3e} N   ->   Fy = {Fp / (gam(v) * (1 + v * up)):.3e} N")
+u = (up + v) / (1 + up * v)
+print(f"p por la velocidad   = {gam(u) * m * u * c:.4e} kg m/s")
+print(f"p por transformación = {gam(v) * (gp * m * up * c + v * gp * m * c):.4e} kg m/s")
+```
+
+::: {.callout-warning}
+### ⚠️ Ojo con la guía resuelta
+En `Guía 1.pdf` este problema está resuelto dos veces y **la segunda está mal** (página 29).
+
+**Qué dice:** $\gamma(u') = 196{,}69$ y $F = 2{,}72\times10^{-13}$ N.
+
+**Qué va:** $\gamma(u') = 1{,}1065$ y $F_y = -1{,}84\times10^{-11}$ N, como en la primera resolución y en la respuesta de la guía.
+
+**Por qué:** en $K = (\gamma - 1)mc^2$ usó la masa del electrón, y es un protón.
+:::
+
+## Choques y desintegraciones {#sec-choques}
+
+Acá se junta todo. En **cualquier** interacción se conservan tres cosas:
+
+- la energía total $E$ (con la energía en reposo incluida);
+- el momento total $\vec p$, componente por componente;
+- la carga eléctrica.
+
+Y dos cosas **no** se conservan en general: la suma de las masas y la energía cinética. Una puede transformarse en la otra.
+
+::: {.callout-important}
+### Receta: cualquier choque o desintegración
+1. Dibujá **antes** y **después**, con una flecha por cada cosa que se mueve.
+2. Energía: $\sum (K + mc^2)_{\text{antes}} = \sum (K + mc^2)_{\text{después}}$. Para un fotón, es solo $E$.
+3. Momento: una ecuación por eje. Cada $pc$ se escribe $\sqrt{K^2 + 2K\,mc^2}$, o $E$ si es un fotón.
+4. Despejá la energía de lo que no conocés y metela en la otra ecuación. **Elevá al cuadrado** para sacar la raíz.
+5. Controlá: ninguna masa ni energía cinética negativa.
+:::
+
+El error clásico es escribir ecuaciones con $u$ y $\gamma$. Con energías y $pc$ las cuentas son mucho más cortas.
+
+### Ejemplo 5 · El de final: choque y quedan pegadas {.unnumbered}
+
+*Final de electrónicos del 10/07/2024, ejercicio 1, repetido el 14/02/2025.* Una partícula de masa $m_0$ y energía cinética $2m_0c^2$ choca contra otra quieta, de masa $2m_0$. Quedan unidas. a) ¿Cuánto vale la energía cinética del producto? b) El laboratorio está en una nave que va a $0{,}8c$ respecto de la Tierra, en el mismo sentido que el proyectil. Calculá el momento del producto en el sistema de la Tierra, de dos maneras.
+
+```{python}
+#| label: fig-pegado
+#| fig-cap: "Hay dos incógnitas, $M$ y $K_M$, y dos ecuaciones: energía y momento."
+D1.choque_pegado()
+```
+
+**a) Paso 1. Energía.** Antes: $E = (2 + 1)m_0c^2 + 2m_0c^2 = 5m_0c^2$. Es también la del producto: $E_M = 5m_0c^2$.
+
+**Paso 2. Momento.** El único que se mueve es el proyectil: $p_Mc = \sqrt{K^2 + 2Km_0c^2} = \sqrt{4 + 4}\;m_0c^2 = \sqrt8\,m_0c^2$.
+
+**Paso 3. La masa sale del triángulo.** $(Mc^2)^2 = E_M^2 - (p_Mc)^2 = (25 - 8)(m_0c^2)^2$, entonces $M = \sqrt{17}\,m_0 = 4{,}12\,m_0$. No es $3m_0$: parte de la energía cinética se volvió masa.
+
+**Paso 4.** $K_M = E_M - Mc^2 = \boxed{(5 - \sqrt{17})\,m_0c^2 = 0{,}877\,m_0c^2}$.
+
+**b)** La nave es S' y la Tierra es S, con $v = 0{,}8c$ y $\gamma_v = 5/3$. Lo de la parte a) está medido en S'. Hay que **volver** a S, así que las fórmulas van con $+$.
+
+**Camino 1, transformando $p$.**
+
+$$
+p = \gamma_v\left(p' + \frac{vE'}{c^2}\right) = \frac53\left(\sqrt8 + 0{,}8\cdot5\right)m_0c = \boxed{11{,}38\,m_0c}
+$$
+
+**Camino 2, por la velocidad.** $u' = \dfrac{p'c}{E'}\,c = \dfrac{\sqrt8}{5}\,c = 0{,}5657\,c$. Sumá velocidades: $u = \dfrac{0{,}5657 + 0{,}8}{1 + 0{,}5657\cdot0{,}8}\,c = 0{,}9402\,c$. Con eso, $\gamma_u = 2{,}936$ y $p = \gamma_uMu = 2{,}936\cdot4{,}123\cdot0{,}9402\,m_0c = 11{,}38\,m_0c$ ✔.
+
+```{python}
+#| echo: true
+E, pc = 5, np.sqrt(8)                                 # en unidades de m0 c²
+M = np.sqrt(E**2 - pc**2)
+print(f"M = {M:.4f} m0,  K = {E - M:.4f} m0c²")
+print(f"camino 1: p = {gam(0.8) * (pc + 0.8 * E):.4f} m0c")
+u = (pc / E + 0.8) / (1 + 0.8 * pc / E)
+print(f"camino 2: u = {u:.4f} c,  p = {gam(u) * M * u:.4f} m0c")
+```
+
+::: {.callout-warning}
+### ⚠️ Ojo con las resoluciones que circulan
+En `5. Julio 2024.pdf` hay dos resoluciones de este ejercicio.
+
+- **La de fondo negro** está bien. Llega a 11,38 y a 11,36, y la diferencia es solo redondeo: guardá al menos cuatro cifras.
+- **La de hoja cuadriculada** da 11,67 en la parte b). **Está mal:** calcula de nuevo $p'$ y le da $3{,}0025\,m_0c$, cuando antes le había dado $\sqrt8\,m_0c = 2{,}828\,m_0c$. En un choque el momento es el mismo antes y después: no hacía falta recalcularlo.
+:::
+
+### Ejemplo 6 · Un mesón que se convierte en dos fotones {.unnumbered}
+
+*Guía 1, adicional 6.* Un mesón neutro ($mc^2 = 135$ MeV) con $K = 1$ GeV se desintegra en dos fotones. Calculá sus energías si salen a) sobre el eje, en sentidos opuestos; b) a un ángulo $\theta$ y $-\theta$ del eje.
+
+```{python}
+#| label: fig-meson
+#| fig-cap: "Antes hay momento hacia la derecha. En a) el fotón que va hacia adelante tiene que llevar más energía."
+D1.meson()
+```
+
+**Antes, en los dos casos:** $E = 1135$ MeV y $pc = \sqrt{1135^2 - 135^2} = 1126{,}94$ MeV.
+
+**a)** Para un fotón, $pc = E$. El que va hacia atrás resta:
+
+$$
+\begin{aligned}
+E_1 + E_2 &= 1135 &&\text{(energía)}\\
+E_1 - E_2 &= 1126{,}94 &&\text{(momento)}
+\end{aligned}
+$$
+
+Sumando y restando: $\boxed{E_1 = 1131\ \text{MeV}}$ y $\boxed{E_2 = 4{,}03\ \text{MeV}}$.
+
+**b)** En $y$ no había momento: $E_1\,\text{sen}\,\theta - E_2\,\text{sen}\,\theta = 0$, entonces $E_1 = E_2$. Cada uno se lleva la mitad: $\boxed{567{,}5\ \text{MeV}}$.
+
+**De yapa, el ángulo.** En $x$: $2\cdot567{,}5\cos\theta = 1126{,}94$, entonces $\cos\theta = 0{,}9929$ y $\theta = 6{,}8°$. Los fotones salen casi juntos porque el mesón venía muy rápido.
+
+**¿Y si saliera un solo fotón?** Tendría $E = 1135$ MeV y $pc = 1126{,}94$ MeV. Pero un fotón necesita $E = pc$. Es imposible: siempre son **al menos dos**.
+
+```{python}
+#| echo: true
+E = 1135;  pc = np.sqrt(E**2 - 135**2)
+print(f"a) {(E + pc) / 2:.1f} y {(E - pc) / 2:.2f} MeV")
+print(f"b) {E / 2} MeV cada uno, a {np.degrees(np.arccos(pc / E)):.2f} grados")
+```
+
+## Umbral: crear partículas {#sec-umbral}
+
+**Problema.** Si la energía se convierte en masa, chocando fuerte podés fabricar partículas nuevas. ¿Cuánta energía hace falta **como mínimo**?
+
+**Idea.** Uno diría: "la energía en reposo de lo que quiero crear". No alcanza. El proyectil trae momento, y ese momento tiene que seguir después del choque. O sea que los productos **no pueden quedar quietos**: parte de la energía se va en que sigan moviéndose.
+
+El mejor caso es que no haya movimiento **entre** ellos: salen todos juntos, como un solo bloque.
+
+```{python}
+#| label: fig-umbral
+#| fig-cap: "La condición umbral, en los dos sistemas. En el centro de masa el momento total es cero, así que los productos sí pueden quedar quietos."
+D1.umbral()
+```
+
+El **sistema centro de masa** es el que ve momento total cero. Ahí no se desperdicia nada: toda la energía cinética puede volverse masa.
+
+::: {.callout-important}
+### Receta: energía umbral
+1. Escribí la reacción y sumá las masas de los productos: $M = \sum m_{\text{prod}}$.
+2. En el umbral los productos se mueven juntos, así que cuentan como **una sola partícula** de masa $M$.
+3. Energía: $K_u + m_1c^2 + m_2c^2 = E_{\text{bloque}}$, con el blanco $m_2$ quieto.
+4. Momento: $\sqrt{K_u^2 + 2K_um_1c^2} = \sqrt{E_{\text{bloque}}^2 - (Mc^2)^2}$.
+5. Reemplazá la 3 en la 4, elevá al cuadrado y despejá $K_u$.
+:::
+
+### Ejemplo 7 · Fabricar un antiprotón {.unnumbered}
+
+*Guía 1, adicional 9.* Un protón choca contra otro quieto. Calculá la energía cinética umbral para crear un par protón-antiprotón, a) en el laboratorio y b) en el centro de masa.
+
+**Paso 1.** $p + p \to p + p + p + \bar p$. La carga cierra: $+2 = +3 - 1$. Los cuatro tienen masa $m$, entonces $M = 4m$.
+
+**a) Paso 2. Energía.** $E_{\text{bloque}} = K_u + 2mc^2$.
+
+**Paso 3. Momento, al cuadrado.**
+
+$$
+K_u^2 + 2K_umc^2 = (K_u + 2mc^2)^2 - (4mc^2)^2
+$$
+
+**Paso 4. Desarrollá.** $K_u^2 + 2K_umc^2 = K_u^2 + 4K_umc^2 + 4(mc^2)^2 - 16(mc^2)^2$. Los $K_u^2$ se van:
+
+$$
+12\,(mc^2)^2 = 2K_u\,mc^2 \quad\Longrightarrow\quad \boxed{K_u = 6\,mc^2 = 5{,}63\ \text{GeV}}
+$$
+
+**b)** Los productos quedan quietos: $K_{\text{total}} + 2mc^2 = 4mc^2$, entonces $\boxed{K_{\text{total}} = 2mc^2}$, es decir, $mc^2$ por cada protón.
+
+Compará: para crear $2mc^2$ de masa, con un blanco quieto gastás **el triple** que con dos haces que chocan de frente. Por eso los aceleradores grandes son colisionadores.
+
+### El atajo: la masa invariante
+
+El triángulo vale también para un sistema de varias partículas, con la energía y el momento totales:
+
+$$
+(Mc^2)^2 = E_{\text{tot}}^2 - (p_{\text{tot}}c)^2
+$$
+
+Ese número es el mismo **en todos los sistemas** y **antes y después**. Con un blanco quieto, $E_{\text{tot}} = E_1 + m_2c^2$ y $p_{\text{tot}} = p_1$. Desarrollando, y usando $E_1^2 - (p_1c)^2 = (m_1c^2)^2$:
+
+$$
+(Mc^2)^2 = (m_1c^2)^2 + (m_2c^2)^2 + 2E_1\,m_2c^2
+$$
+
+Reemplazá $E_1 = K_u + m_1c^2$ y despejá:
+
+$$
+\boxed{K_u = \frac{M^2 - (m_1 + m_2)^2}{2\,m_2}\,c^2}
+$$
+
+Con el ejemplo 7: $(16 - 4)/2 = 6$ ✔. Usalo para controlar. En el examen, mostrá la demostración o hacé la receta completa.
+
+```{python}
+#| echo: true
+def umbral(m1, m2, productos):            # masas en unidades de energía
+    return (sum(productos)**2 - (m1 + m2)**2) / (2 * m2)
+
+print(f"par protón-antiprotón: {umbral(1, 1, [1, 1, 1, 1]):.0f} mc² = {6 * 938.3 / 1000:.2f} GeV")
+```
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**Una partícula:** $\gamma = 1/\sqrt{1 - u^2/c^2}$ · $p = \gamma mu$ · $E = \gamma mc^2 = K + mc^2$ · $E^2 = (pc)^2 + (mc^2)^2$ · $pc = \sqrt{K^2 + 2Kmc^2}$ · $u/c = pc/E$.
+
+**Fotón:** $m = 0$, $E = pc$.
+
+**Fuerza:** $\vec F = \frac{\vec F\cdot\vec u}{c^2}\vec u + \gamma m\vec a$. En un campo $B$: $p = qBR$.
+
+**De S' a S:** $p_x = \gamma_v(p'_x + vE'/c^2)$ · $E = \gamma_v(E' + vp'_x)$ · $u = (u' + v)/(1 + u'v/c^2)$.
+
+**Choques:** se conservan $E$ y $\vec p$, no la masa. **Umbral:** los productos salen juntos en el laboratorio y quietos en el centro de masa.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Tomar la energía cinética como si fuera la total. "Una partícula de 100 MeV" es $K$.
+- Escribir $M = m_1 + m_2$ cuando dos partículas quedan pegadas.
+- Usar $\gamma_v$ donde va $\gamma_u$. Uno es del cambio de sistema y el otro, de la partícula.
+- Decir que en el umbral los productos quedan quietos en el laboratorio. Eso vale solo en el centro de masa.
+- Decir que "la masa aumenta con la velocidad". Es una afirmación mal, y anula el ítem.
+- Usar la masa del electrón cuando la partícula es un protón.
+:::
+
+## Ejercicios
+
+Los de la guía 1 completa van en el libro de práctica. Estos son para comprobar que se entendió.
+
+### P1 · Leer el triángulo {#ej-p1}
+
+::: {.callout-note appearance="simple" icon=false}
+**🆕 Enunciado (creado por Claude).** Un protón tiene energía cinética igual a su energía en reposo. Sin pasar a joules, ¿cuánto valen $\gamma$, $u$ y $p$?
+:::
+
+::: {.callout-tip collapse="true"}
+### Ver resolución
+$K = mc^2$, entonces $E = 2mc^2$ y $\gamma = 2$.
+
+$pc = \sqrt{E^2 - (mc^2)^2} = \sqrt3\,mc^2$, y con $mc^2 = 938{,}3$ MeV da $\boxed{p = 1625\ \text{MeV}/c}$.
+
+$u/c = pc/E = \sqrt3/2$, entonces $\boxed{u = 0{,}866\,c}$.
+:::
+
+### P2 · Verdadero o falso {#ej-p2}
+
+::: {.callout-note appearance="simple" icon=false}
+**🆕 Enunciado (creado por Claude).** Justificá en una línea:
+
+a) Un fotón no tiene masa, entonces no tiene momento.
+
+b) Si a una partícula que va a $0{,}99c$ le duplicás el momento, su velocidad se duplica.
+
+c) En un choque relativista se conserva la suma de las masas.
+
+d) Un campo magnético puede cambiar la energía de una partícula.
+:::
+
+::: {.callout-tip collapse="true"}
+### Ver resolución
+a) **Falso.** $E^2 = (pc)^2 + 0$, entonces $p = E/c$.
+
+b) **Falso.** Crece $\gamma$. Al principio $\gamma u/c = 7{,}02$; al duplicarlo, 14,04, y la velocidad pasa a $0{,}9975\,c$.
+
+c) **Falso.** Se conserva $E$ total. En el ejemplo 5 entran $3m_0$ y sale $4{,}12\,m_0$.
+
+d) **Falso** para un campo magnético solo. La fuerza es perpendicular a $\vec u$: $\vec F\cdot\vec u = 0$, no hay trabajo.
+:::
+
+### P3 · Pión quieto que se desintegra {#ej-p3}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Enunciado (guía 1, adicional 8).** Un pión negativo ($273\,m_e$) en reposo decae en un antineutrino, sin masa, y un muón ($207\,m_e$). Calculá la energía del antineutrino y la energía cinética del muón. $m_ec^2 = 0{,}511$ MeV.
+:::
+
+::: {.callout-tip collapse="true"}
+### Por dónde arrancar
+Antes no hay momento. Entonces los dos salen para lados opuestos con el **mismo** $p$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Ver resolución
+```{python}
+#| label: fig-pion
+#| fig-cap: "El antineutrino, sin masa, se trata como un fotón: E = pc."
+D1.pion()
+```
+
+**Energía:** $m_\pi c^2 = E_\nu + E_\mu$. **Momento:** $p_\mu c = E_\nu$.
+
+Del triángulo del muón, $E_\mu^2 = E_\nu^2 + (m_\mu c^2)^2$. Reemplazá $E_\mu = m_\pi c^2 - E_\nu$ y elevá al cuadrado. Los $E_\nu^2$ se van:
+
+$$
+E_\nu = \frac{m_\pi^2 - m_\mu^2}{2m_\pi}\,c^2 = \frac{273^2 - 207^2}{2\cdot273}\cdot0{,}511 = \boxed{29{,}6\ \text{MeV}}
+$$
+
+La energía disponible era $(273 - 207)\cdot0{,}511 = 33{,}7$ MeV. El resto es del muón: $\boxed{K_\mu = 4{,}08\ \text{MeV}}$.
+
+El más liviano se lleva casi toda la energía. Pasa siempre que dos cosas salen con el mismo momento.
+:::
+
+### P4 · Umbral con partículas distintas {#ej-p4}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Enunciado (final del 12/12/2024, tema 2, ejercicio 2).** Un mesón $\pi^-$ choca con un protón en reposo y los productos son un kaón neutro y una partícula lambda neutra: $\pi^- + p \to K^0 + \Lambda^0$. ¿Cuál es la energía cinética mínima del pión? $E_{0\pi} = 139{,}6$; $E_{0p} = 938{,}3$; $E_{0K} = 497{,}8$; $E_{0\Lambda} = 1115{,}4$, todo en MeV.
+:::
+
+::: {.callout-tip collapse="true"}
+### Por dónde arrancar
+"Mínima" quiere decir umbral: $K^0$ y $\Lambda^0$ salen juntos. Tratalos como una sola partícula de $497{,}8 + 1115{,}4 = 1613{,}2$ MeV.
+:::
+
+::: {.callout-tip collapse="true"}
+### Ver resolución
+**Energía:** $E_{\text{bloque}} = K_\pi + 139{,}6 + 938{,}3 = K_\pi + 1077{,}9$.
+
+**Momento, al cuadrado:** $K_\pi^2 + 2\cdot139{,}6\,K_\pi = (K_\pi + 1077{,}9)^2 - 1613{,}2^2$.
+
+Los $K_\pi^2$ se cancelan: $1613{,}2^2 - 1077{,}9^2 = (2155{,}8 - 279{,}2)\,K_\pi$
+
+$$
+K_\pi = \frac{1\,440\,545}{1876{,}6} = \boxed{767{,}6\ \text{MeV}}
+$$
+
+**Control.** La masa solo aumentó 535,3 MeV. Hicieron falta 767,6 porque el resto se va en movimiento ✔.
+:::
+
+### P5 · El experimento de Neumann {#ej-p5}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Enunciado (recuperatorio del integrador, segundo cuatrimestre de 2025, ejercicio 3a; reescrito).** Un electrón relativista cruza un selector de velocidades: placas separadas $d = 2{,}51\times10^{-4}$ m con $V = 1060$ V, y un campo $B = 0{,}0177$ T. Al salir solo actúa $B$, y a una distancia $\ell = 0{,}0247$ m choca con una placa. ¿Cuánto vale la desviación $y$?
+
+```{python}
+#| label: fig-neumann
+#| fig-cap: "Adentro las dos fuerzas se cancelan. Afuera queda la magnética y el electrón describe un arco."
+D1.neumann()
+```
+:::
+
+::: {.callout-tip collapse="true"}
+### Por dónde arrancar
+El selector te da $u$: solo pasan los que cumplen $eE = euB$, con $E = V/d$. Con $u$ tenés $\gamma$, y con $\gamma$ el radio.
+:::
+
+::: {.callout-tip collapse="true"}
+### Ver resolución
+**Paso 1.** $u = \dfrac{V}{dB} = 2{,}386\times10^8$ m/s $= 0{,}795\,c$. Es relativista: $\gamma = 1{,}65$.
+
+**Paso 2.** $r = \dfrac{\gamma mu}{eB} = 0{,}127$ m.
+
+**Paso 3. Geometría.** El centro está a distancia $r$, perpendicular a la trayectoria. Con Pitágoras, $(r - y)^2 + \ell^2 = r^2$, entonces $y = r - \sqrt{r^2 - \ell^2} = \boxed{2{,}44\ \text{mm}}$.
+
+```{python}
+#| echo: true
+V, d, B, L = 1060, 2.51e-4, 0.0177, 0.0247
+u = V / (d * B);  g = 1 / np.sqrt(1 - (u / c)**2)
+r = g * 9.1e-31 * u / (1.6e-19 * B)
+print(f"u = {u / c:.4f} c,  gamma = {g:.3f},  r = {r:.4f} m,  y = {(r - np.sqrt(r**2 - L**2)) * 1e3:.2f} mm")
+```
+
+Con Newton ($\gamma = 1$) habría dado 4,09 mm. La diferencia se mide sin problema: este experimento sirvió para confirmar $p = \gamma mu$.
+:::
+
+### P6 · La demostración de la fuerza {#ej-p6}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Enunciado (recuperatorio del integrador plus, segundo cuatrimestre de 2025, ejercicio 4).** Demostrá que
+
+$$
+\vec F = \frac{\vec F\cdot\vec u}{c^2}\,\vec u + \frac{m}{\sqrt{1 - u^2/c^2}}\,\vec a
+$$
+:::
+
+::: {.callout-tip collapse="true"}
+### Ver resolución
+Hacela en una hoja en blanco y compará con [la sección de fuerza](#sec-fuerza). Son tres pasos: derivar $\gamma m\vec u$ como un producto, escribir la potencia como $dK/dt$ y reemplazar. Lo que no puede faltar es **decir por qué** $\vec F\cdot\vec u = dK/dt$: es el teorema del trabajo y la energía cinética.
+:::

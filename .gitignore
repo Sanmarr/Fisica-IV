@@ -1,0 +1,6 @@
+_book/
+_freeze/
+.quarto/
+.venv/
+__pycache__/
+*.quarto_ipynb

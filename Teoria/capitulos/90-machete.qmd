@@ -1,0 +1,118 @@
+---
+title: "Machete"
+subtitle: "En el orden en que se resuelve un ejercicio"
+---
+
+## Constantes y unidades
+
+| Qué | Valor |
+|:--|:--|
+| $c$ | $3\times10^8$ m/s |
+| 1 eV | $1{,}6\times10^{-19}$ J |
+| $m_ec^2$ | 0,511 MeV |
+| $m_pc^2$ | 938,3 MeV |
+| 1 u | 931,5 MeV/$c^2$ |
+| $h$ | $6{,}63\times10^{-34}$ J·s |
+| $hc$ | 1240 eV·nm = 12 400 eV·Å |
+| $k_B$ | $1{,}38\times10^{-23}$ J/K |
+| $\sigma$ | $5{,}67\times10^{-8}$ W/(m²K⁴) |
+| $\lambda_C = h/m_ec$ | 0,0243 Å |
+| 1 Å | $10^{-10}$ m = 0,1 nm |
+
+## Dinámica relativista
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| Factor de Lorentz | $\gamma = 1/\sqrt{1 - u^2/c^2}$ | siempre $\ge 1$ |
+| $\gamma$ desde la energía | $\gamma = E/mc^2 = 1 + K/mc^2$ | $m \ne 0$ |
+| Rapidez | $u/c = pc/E = \sqrt{1 - 1/\gamma^2}$ | siempre |
+| Momento | $\vec p = \gamma m\vec u$ | $m \ne 0$ |
+| Energía total | $E = \gamma mc^2 = K + mc^2$ | $m \ne 0$ |
+| Energía cinética | $K = (\gamma - 1)mc^2$ | si $u < 0{,}1c$, $\approx \frac12 mu^2$ |
+| Energía y momento | $E^2 = (pc)^2 + (mc^2)^2$ | siempre |
+| Momento desde $K$ | $pc = \sqrt{K^2 + 2K\,mc^2}$ | siempre |
+| Fotón | $E = pc$, $m = 0$, $u = c$ | |
+| Fuerza | $\vec F = \dfrac{\vec F\cdot\vec u}{c^2}\,\vec u + \gamma m\vec a$ | $m$ constante |
+| Giro en un campo $B$ | $p = qBR$ | $\vec u \perp \vec B$ |
+
+## Cambiar de sistema
+
+S' se mueve con velocidad $v$ respecto de S, en $x$. $\gamma_v = 1/\sqrt{1 - v^2/c^2}$.
+
+| De S a S' | De S' a S |
+|:--|:--|
+| $u'_x = \dfrac{u_x - v}{1 - u_xv/c^2}$ | $u_x = \dfrac{u'_x + v}{1 + u'_xv/c^2}$ |
+| $p'_x = \gamma_v(p_x - vE/c^2)$ | $p_x = \gamma_v(p'_x + vE'/c^2)$ |
+| $E' = \gamma_v(E - vp_x)$ | $E = \gamma_v(E' + vp'_x)$ |
+| $p'_y = p_y$, $p'_z = p_z$ | $p_y = p'_y$, $p_z = p'_z$ |
+| $F'_y = \dfrac{F_y}{\gamma_v(1 - u_xv/c^2)}$ | $F_y = \dfrac{F'_y}{\gamma_v(1 + u'_xv/c^2)}$ |
+
+Tiempo: $\Delta t = \gamma\,\Delta t_{\text{propio}}$. Longitud: $L = L_{\text{propia}}/\gamma$.
+
+## Choques, desintegraciones y umbral
+
+| Qué | Cómo |
+|:--|:--|
+| Qué se conserva siempre | $E$ total y $\vec p$ total |
+| Qué **no** se conserva | la suma de las masas, la energía cinética |
+| Masa de un sistema | $(Mc^2)^2 = E_{\text{tot}}^2 - (p_{\text{tot}}c)^2$, igual en todos los sistemas |
+| Umbral, en el centro de masa | los productos quedan quietos |
+| Umbral, en el laboratorio | los productos salen juntos, con la misma velocidad |
+| Umbral con blanco quieto | $K_u = \dfrac{(\sum m_{\text{prod}})^2 - (m_1 + m_2)^2}{2m_2}\,c^2$ |
+
+## Fotones
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| Energía de un fotón | $E = hf = hc/\lambda$ | siempre |
+| Momento de un fotón | $p = E/c = h/\lambda$ | siempre |
+| Fotones por m² y por segundo | $n = I/hf$ | una sola frecuencia |
+
+**Cuerpo negro**, con $x = hc/\lambda k_BT$
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| Potencia total | $P = e\,\sigma AT^4$ | cuerpo negro: $e = 1$ |
+| Dónde está el pico | $\lambda_{\text{máx}}T = 2{,}898\times10^{-3}$ m·K | |
+| Radiancia espectral | $I = \dfrac{2\pi hc^2}{\lambda^5}\,\dfrac{1}{e^x - 1}$ | siempre (Planck) |
+| Aproximación clásica | $I = 2\pi ck_BT/\lambda^4$ | $x \ll 1$ (Rayleigh-Jeans) |
+| Aproximación de Wien | $I = \dfrac{2\pi hc^2}{\lambda^5}\,e^{-x}$ | $x \gg 1$ |
+| Densidad de energía | $u = 4I/c$ | dentro de la cavidad |
+
+**Fotoeléctrico y rayos X**
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| Energía máxima del electrón | $K_{\text{máx}} = hf - \phi = eV_s$ | $hf \ge \phi$; si no, no hay efecto |
+| Corte | $\lambda_u = hc/\phi$, $f_u = \phi/h$ | |
+| Recta de Millikan | $V_s = (h/e)f - \phi/e$ | $\phi$ es la del colector |
+| $h$ con un LED | $h = eV_g\lambda/c$ | $V_g$: tensión a la que prende |
+| $\lambda$ mínima de un tubo | $\lambda_{\text{mín}} = hc/eV$ | no depende del metal |
+
+**Compton**, electrón libre y quieto, $\varepsilon = E_0/mc^2$
+
+| Qué busco | Fórmula |
+|:--|:--|
+| Corrimiento | $\lambda' - \lambda_0 = \lambda_C(1 - \cos\theta)$ |
+| Con energías | $\dfrac{1}{E'} - \dfrac{1}{E_0} = \dfrac{1 - \cos\theta}{mc^2}$ |
+| Energía del electrón | $K_e = E_0 - E'$; máxima en 180°: $E_0\,\dfrac{2\varepsilon}{1 + 2\varepsilon}$ |
+| Ángulo del electrón | $\tan\varphi = \dfrac{1}{(1 + \varepsilon)\tan(\theta/2)}$ |
+
+**Pares y absorción**
+
+| Qué busco | Fórmula |
+|:--|:--|
+| Umbral para crear un par | $E_\gamma = 2mc^2(1 + m/M)$, con $M$ quieto |
+| Junto a un electrón | $4mc^2$ en el laboratorio, $\frac43mc^2$ en el centro de masa |
+| Aniquilación, sobre una recta | $E_{1,2} = (E \pm pc)/2$ |
+| Aniquilación, ángulos iguales | $E/2$ cada uno, $\cos\theta = pc/E$ |
+| Intensidad que atraviesa | $I = I_0e^{-\mu x}$, $x_{1/2} = \ln2/\mu$ |
+
+## Los errores más caros del examen
+
+1. Mezclar una afirmación mal con cuentas bien: la cátedra **no da puntaje** en ese ítem.
+2. Usar una fórmula sin demostrarla cuando la nota del enunciado lo pide.
+3. Sumar masas en un choque: $M \ne m_1 + m_2$.
+4. Usar $\frac12mu^2$ o $F = ma$ con algo que va rápido.
+5. Usar $pc = K$ para un electrón. Solo vale para fotones.
+6. Dibujar un gráfico sin explicarlo: no puntúa.

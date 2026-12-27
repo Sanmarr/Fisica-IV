@@ -1,0 +1,1047 @@
+---
+title: "Fotones"
+subtitle: "La luz viene en granos, y los granos chocan"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import numpy as np
+import diagramas_u2 as D2
+```
+
+Al terminar esta unidad vas a poder:
+
+- explicar por qué hizo falta inventar la constante $h$ y calcular lo que irradia un cuerpo caliente;
+- resolver cualquier problema de efecto fotoeléctrico, y dibujar y justificar sus gráficos;
+- **demostrar** la fórmula de Compton y usarla con choques en ángulo;
+- calcular la energía mínima para que un fotón cree un electrón y un positrón;
+- calcular cuánto frena una pared a un haz de rayos X.
+
+```{python}
+#| label: fig-mapa-u2
+#| fig-cap: "El recorrido. En naranja, los temas que se tomaron como problema."
+D2.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+Es de los que más rinden. En el material que tengo, los fotones cayeron en:
+
+| Dónde | Qué | Puntos |
+|:--|:--|:-:|
+| Final de **electrónicos**, 12/12/2024 | aniquilación y después Compton | 2,5 |
+| Final común, 11/07/2025 | Compton, con la demostración | 2,25 |
+| Final común, 15/07/2026 | experimento de Millikan | 2,5 |
+| Final común, 19/12/2025 | Millikan: la función trabajo del colector | 1 |
+| Final común, 11/12/2023 | cuerpo negro y umbral de un par, juntos | 2,5 |
+| Final común, dic. 2023, 2.ª fecha | Compton con un campo magnético | – |
+| Final común, dic. 2024, 2.ª fecha | medir $h$ con un LED | 1,5 |
+| Recuperatorios, 2.º cuatrimestre de 2025 | Compton (dos veces) y umbral de un par | 2,5 y 3 |
+
+En el final de electrónicos del 10/12/2026 no hubo fotones.
+
+Si tenés poco tiempo: [fotoeléctrico](#sec-fotoelectrico), [Compton](#sec-compton) y [pares](#sec-pares). Del [cuerpo negro](#sec-cuerpo-negro), lo que se usó en un examen es la ley de Wien; lo demás explica de dónde sale $h$.
+:::
+
+**En el libro (Serway):** secciones 40.1 a 40.4. Los pares, la absorción y la función trabajo del colector no están en ese capítulo: salen de las clases y de la guía 2. De la [unidad 1](01-dinamica-relativista.qmd) vas a usar todo el tiempo dos cosas: $pc = \sqrt{K^2 + 2K\,mc^2}$ y que en un choque se conservan $E$ y $\vec p$.
+
+## El fotón en una página {#sec-foton}
+
+Toda la unidad es una sola idea, usada varias veces. **La luz entrega su energía de a paquetes**, y cada paquete se llama **fotón**.
+
+| Del fotón | Fórmula | De dónde sale |
+|:--|:--|:--|
+| Energía | $E = hf = \dfrac{hc}{\lambda}$ | hipótesis de Planck y Einstein |
+| Momento | $p = \dfrac{E}{c} = \dfrac{h}{\lambda}$ | el triángulo de la unidad 1, con $m = 0$ |
+| Masa | 0 | por eso va siempre a $c$ |
+
+$f$ es la frecuencia, $\lambda$ la longitud de onda, y $c = \lambda f$. La constante $h = 6{,}63\times10^{-34}$ J·s es la **constante de Planck**.
+
+Una analogía: la luz se parece a la corriente. En un cable parece un fluido continuo, pero la carga llega de a electrones. No notás los granos porque son muchísimos.
+
+### El número que te ahorra las potencias
+
+$$
+hc = 1240\ \text{eV·nm} = 12\,400\ \text{eV·Å}
+$$
+
+Sale de $\dfrac{6{,}63\times10^{-34}\cdot3\times10^8}{1{,}6\times10^{-19}} = 1{,}24\times10^{-6}$ eV·m. Con eso, un fotón de 200 nm tiene $1240/200 = 6{,}2$ eV. Sin potencias de diez.
+
+| Radiación | $\lambda$ | Energía de un fotón |
+|:--|:--|:--|
+| infrarrojo | 10 µm | 0,124 eV |
+| luz visible | 700 a 400 nm | 1,8 a 3,1 eV |
+| ultravioleta | 200 nm | 6,2 eV |
+| rayos X | 1 Å | 12,4 keV |
+| rayos gamma | 0,01 Å | 1,24 MeV |
+
+::: {.callout-important}
+### Leé esta tabla al revés
+**Longitud de onda chica, energía grande.** Un ångström es $1\ \text{Å} = 10^{-10}$ m $= 0{,}1$ nm.
+:::
+
+### Intensidad: cuántos fotones, no de qué energía
+
+La **intensidad** $I$ es energía por segundo y por metro cuadrado. Si por cada metro cuadrado llegan $n$ fotones por segundo, y cada uno trae $hf$:
+
+$$
+\boxed{I = n\,hf}
+$$
+
+Podés subir la intensidad de dos maneras: más fotones (subís $n$), o fotones más energéticos (subís $f$). Esa distinción resuelve medio efecto fotoeléctrico.
+
+## Cuerpo negro: de dónde sale $h$ {#sec-cuerpo-negro}
+
+### El problema
+
+Un hierro caliente brilla rojo. Más caliente, anaranjado. Todo cuerpo, por estar a una temperatura $T$, **emite ondas electromagnéticas**. ¿Cuánta energía emite en cada longitud de onda?
+
+La física de 1900 tenía una respuesta y era un desastre: predecía energía **infinita**.
+
+### Qué se mide
+
+| Nombre | Símbolo | Qué es | Unidad |
+|:--|:--|:--|:--|
+| Radiancia espectral | $I(\lambda, T)$ | potencia por m² y **por unidad de $\lambda$** | W/m³ |
+| Radiancia total | $e_{\text{total}}$ | potencia por m², sumando todas las $\lambda$ | W/m² |
+
+La segunda es el área debajo de la curva de la primera:
+
+$$
+e_{\text{total}}(T) = \int_0^\infty I(\lambda, T)\,d\lambda
+$$
+
+$I(\lambda,T)$ sola no es una potencia. Hay que multiplicarla por un ancho $\Delta\lambda$, igual que una densidad espectral de ruido hay que multiplicarla por el ancho de banda.
+
+### Qué es un cuerpo negro
+
+A la luz que llega a un cuerpo le pueden pasar tres cosas: se absorbe, se refleja o pasa de largo. La fracción que se absorbe es el **coeficiente de absorción** $a_\lambda$, entre 0 y 1.
+
+**Ley de Kirchhoff.** En equilibrio, el que absorbe bien también emite bien. El cociente es el mismo para todos los cuerpos a la misma temperatura:
+
+$$
+\frac{I_1}{a_1} = \frac{I_2}{a_2} = \dots = I(\lambda, T)
+$$
+
+Si no fuera así, dos cuerpos a igual temperatura encerrados juntos terminarían a temperaturas distintas.
+
+Un **cuerpo negro** es el caso ideal: $a_\lambda = 1$ para toda $\lambda$. Absorbe todo y, por Kirchhoff, es el que más emite. Lo que emite no depende del material: **solo de $T$**.
+
+¿Cómo se fabrica? Con un horno cerrado y un agujerito.
+
+```{python}
+#| label: fig-cavidad
+#| fig-cap: "El cuerpo negro es el **orificio**, no la caja. Lo que entra casi no sale, así que absorbe todo. Lo que sale es la radiación de las paredes: se llama radiador de cavidad."
+D2.cavidad()
+```
+
+### Lo que dieron las mediciones
+
+```{python}
+#| label: fig-curvas
+#| fig-cap: "Al subir la temperatura pasan dos cosas: el área crece muchísimo y el máximo se corre a la izquierda."
+D2.curvas()
+```
+
+Esas dos cosas son dos leyes:
+
+| Ley | Fórmula | Qué dice |
+|:--|:--|:--|
+| Stefan-Boltzmann | $e_{\text{total}} = \sigma T^4$ | el **área**: con el doble de $T$ emite 16 veces más |
+| Desplazamiento de Wien | $\lambda_{\text{máx}}T = 2{,}898\times10^{-3}$ m·K | dónde está el **pico**: más caliente, $\lambda$ más corta |
+
+con $\sigma = 5{,}67\times10^{-8}$ W/(m²K⁴). Si el cuerpo no es negro, se agrega la **emisividad** $e$, entre 0 y 1: $P = \sigma A\,e\,T^4$.
+
+La temperatura va siempre en **kelvin**. Y $\lambda_{\text{máx}}$ no es "la longitud de onda más grande": es **donde la curva tiene su máximo**.
+
+### Tres fórmulas para una curva {#sec-planck}
+
+**Rayleigh-Jeans, la clásica.** Adentro de la cavidad hay ondas estacionarias. La física clásica le asigna a cada una la misma energía promedio, $k_BT$, con $k_B = 1{,}38\times10^{-23}$ J/K:
+
+$$
+I_{RJ} = \frac{2\pi c\,k_BT}{\lambda^4}
+$$
+
+Para $\lambda$ grande anda bien. Para $\lambda \to 0$ se va a infinito: la **catástrofe ultravioleta**.
+
+**Wien.** Una fórmula que ajustaba del otro lado, en las $\lambda$ chicas, y fallaba en las grandes.
+
+**Planck, 1900.** Una que ajusta todo:
+
+$$
+\boxed{I(\lambda, T) = \frac{2\pi hc^2}{\lambda^5}\;\frac{1}{e^{hc/\lambda k_BT} - 1}}
+$$
+
+```{python}
+#| label: fig-modelos
+#| fig-cap: "Los tres modelos a 5000 K, en escala logarítmica. Mirá en qué extremo se despega cada uno."
+D2.tres_modelos()
+```
+
+### La hipótesis de Planck
+
+Planck supuso que las paredes están llenas de osciladores, y que un oscilador de frecuencia $f$ **no puede tener cualquier energía**:
+
+$$
+E_n = n\,hf, \qquad n = 0, 1, 2, \dots
+$$
+
+La energía está **cuantizada**: sube por escalones de altura $hf$. Cuando el oscilador baja un escalón emite $\Delta E = hf$; cuando sube uno, lo absorbe.
+
+¿Por qué eso cura el infinito? Porque la agitación térmica reparte paquetes de energía del orden de $k_BT$.
+
+```{python}
+#| label: fig-niveles
+#| fig-cap: "La franja naranja es la energía térmica disponible. Si el escalón es más alto que la franja, casi ningún oscilador lo sube. Por eso en el ultravioleta no sale casi nada."
+D2.niveles()
+```
+
+Es como una escalera con pasos de dos metros: aunque tengas fuerza para subir de a 30 cm todo el día, no subís.
+
+### Los dos límites, demostrados
+
+El que manda es el exponente $x = \dfrac{hc}{\lambda k_BT}$, que compara el escalón $hf$ con $k_BT$.
+
+**Si $x \ll 1$ ($\lambda$ larga).** Taylor: $e^x \approx 1 + x$, entonces $e^x - 1 \approx x$:
+
+$$
+I \approx \frac{2\pi hc^2}{\lambda^5}\cdot\frac{\lambda k_BT}{hc} = \frac{2\pi c\,k_BT}{\lambda^4} \quad\text{(Rayleigh-Jeans)}
+$$
+
+La $h$ se cancela: es el límite clásico.
+
+**Si $x \gg 1$ ($\lambda$ corta).** El 1 no pesa: $e^x - 1 \approx e^x$:
+
+$$
+I \approx \frac{2\pi hc^2}{\lambda^5}\,e^{-hc/\lambda k_BT} \quad\text{(Wien)}
+$$
+
+::: {.callout-important}
+### Receta: cuerpo negro
+1. ¿Te piden la potencia **total**? Usá $\sigma T^4$ por el área que emite.
+2. ¿Te dan o piden el **pico**? Usá $\lambda_{\text{máx}}T = 2{,}898\times10^{-3}$ m·K.
+3. ¿Te piden una **franja angosta** $\Delta\lambda$? Usá $P = I(\lambda, T)\,\Delta\lambda\,A$, con $\lambda$ en el medio. La fórmula de Planck no tiene primitiva simple, pero en una franja angosta es casi constante.
+4. ¿Te preguntan si sirve Rayleigh-Jeans o Wien? Calculá $x = hc/\lambda k_BT$. Un dato útil: $hc/k_B = 0{,}0144$ m·K.
+:::
+
+::: {.callout-note collapse="true"}
+### Demostración: Stefan y Wien salen de Planck (problemas 75 y 76 del libro)
+**Stefan.** En $\int_0^\infty I\,d\lambda$ cambiá la variable a $x = \dfrac{hc}{\lambda k_BT}$. Entonces $\lambda = \dfrac{hc}{k_BTx}$ y $d\lambda = -\dfrac{hc}{k_BTx^2}dx$. El signo menos se va al dar vuelta los límites:
+
+$$
+e_{\text{total}} = \int_0^\infty 2\pi hc^2\,\frac{(k_BT)^5x^5}{(hc)^5}\,\frac{1}{e^x - 1}\,\frac{hc}{k_BTx^2}\,dx
+= \frac{2\pi(k_BT)^4}{h^3c^2}\underbrace{\int_0^\infty\frac{x^3}{e^x - 1}dx}_{\pi^4/15}
+$$
+
+$$
+e_{\text{total}} = \frac{2\pi^5k_B^4}{15\,h^3c^2}\,T^4 = \sigma T^4
+$$
+
+**Wien.** Buscá el máximo: $dI/d\lambda = 0$. Derivando el producto queda $-5 + \dfrac{x\,e^x}{e^x - 1} = 0$, es decir, $x = 5(1 - e^{-x})$. Se resuelve probando números: $x = 4{,}965$. Entonces $\lambda_{\text{máx}}T = \dfrac{hc}{4{,}965\,k_B} = 2{,}898\times10^{-3}$ m·K.
+:::
+
+```{python}
+#| echo: true
+from scipy.optimize import brentq
+h, c, kB = 6.6261e-34, 2.9979e8, 1.3806e-23
+print(f"sigma = {2 * np.pi**5 * kB**4 / (15 * h**3 * c**2):.3e} W/m²K⁴")
+x = brentq(lambda x: 5 * (1 - np.exp(-x)) - x, 1, 10)
+print(f"x = {x:.3f},  lambda_max T = {h * c / (x * kB):.3e} m K")
+```
+
+### Si te dan densidad de energía o frecuencia
+
+**Densidad de energía** $u(\lambda, T)$ es la energía por m³ **adentro** de la cavidad. Lo que sale por el orificio es
+
+$$
+I = \frac{c}{4}\,u \qquad\Longrightarrow\qquad u(\lambda, T) = \frac{8\pi hc}{\lambda^5}\,\frac{1}{e^{hc/\lambda k_BT} - 1}
+$$
+
+**En frecuencia**, el área de una franja tiene que ser la misma: $I(\lambda)\,|d\lambda| = I(f)\,|df|$. Como $\lambda = c/f$, $|d\lambda/df| = c/f^2$, y entonces $I(f, T) = I(\lambda, T)\,\dfrac{c}{f^2}$. No alcanza con reemplazar $\lambda$ por $c/f$.
+
+### Ejemplo 1 · Lo que sale por el agujero {.unnumbered}
+
+*Guía 2, adicional 1.* Una cavidad a 6000 K tiene un orificio circular de 1 cm **de diámetro**. ¿Qué potencia sale entre 5500 Å y 5510 Å?
+
+**Paso 1. Es una franja angosta:** $\Delta\lambda = 10\ \text{Å} = 10^{-9}$ m, centrada en 5505 Å.
+
+**Paso 2. El exponente.** $x = \dfrac{0{,}0144}{5{,}505\times10^{-7}\cdot6000} = 4{,}36$.
+
+**Paso 3. Planck.** $I = \dfrac{2\pi hc^2}{\lambda^5(e^x - 1)} = 9{,}6\times10^{13}$ W/m³.
+
+**Paso 4. Por la franja y por el área.** El radio es 0,5 cm: $A = \pi(0{,}005)^2 = 7{,}85\times10^{-5}$ m².
+
+$$
+P = 9{,}6\times10^{13}\cdot10^{-9}\cdot7{,}85\times10^{-5} = \boxed{7{,}6\ \text{W}}
+$$
+
+La guía da 7,53 W. La diferencia es el redondeo de las constantes, que entran en un exponente.
+
+```{python}
+#| echo: true
+def planck(lam, T):
+    return 2 * np.pi * h * c**2 / lam**5 / np.expm1(h * c / (lam * kB * T))
+
+I = planck(5505e-10, 6000)
+print(f"I = {I:.3e} W/m³,  P = {I * 1e-9 * np.pi * 0.005**2:.2f} W")
+```
+
+### Ejemplo 2 · Una estrella gigante {.unnumbered}
+
+*Guía 2, adicional 5.* Una estrella irradia 100 veces la potencia del Sol y está a 2900 K. El pico del Sol está en 499,6 nm. ¿Cuánto mide, en radios solares?
+
+**Paso 1. La temperatura del Sol**, por Wien: $T_\odot = \dfrac{2{,}898\times10^{-3}}{499{,}6\times10^{-9}} = 5801$ K.
+
+**Paso 2. Potencia total**, con el área de una esfera: $P = 4\pi R^2\,\sigma T^4$. Al dividir, $4\pi\sigma$ se va:
+
+$$
+100 = \left(\frac{R}{R_\odot}\right)^2\left(\frac{2900}{5801}\right)^4
+\quad\Longrightarrow\quad
+\frac{R}{R_\odot} = 10\left(\frac{5801}{2900}\right)^2 = \boxed{40}
+$$
+
+Está a la mitad de temperatura: cada metro cuadrado emite 16 veces menos. Para dar 100 veces más necesita $1600$ veces más superficie.
+
+### Ejemplo 3 · ¿Sirve Rayleigh-Jeans? {.unnumbered}
+
+*Guía 2, adicionales 3 y 4.* a) A 4000 K, ¿qué error cometés con Rayleigh-Jeans en 10 µm? b) ¿Y a $10^6$ K en 100 nm?
+
+**a)** $x = \dfrac{0{,}0144}{10^{-5}\cdot4000} = 0{,}36$. No es mucho menor que 1. El cociente entre las dos fórmulas es
+
+$$
+\frac{I_{RJ}}{I_{\text{Planck}}} = \frac{e^x - 1}{x} = \frac{0{,}433}{0{,}36} = 1{,}20 \quad\Longrightarrow\quad \boxed{\text{error de } 20\ \%}
+$$
+
+**b)** $x = \dfrac{0{,}0144}{10^{-7}\cdot10^6} = 0{,}144$, y el cociente da 1,076: **7,6 % de más**. Sirve como estimación. Fijate que 100 nm es ultravioleta y aun así Rayleigh-Jeans casi anda: lo que decide no es $\lambda$, es $\lambda T$.
+
+```{python}
+#| echo: true
+for lam, T in ((10e-6, 4000), (100e-9, 1e6)):
+    x = h * c / (lam * kB * T)
+    print(f"x = {x:.3f},  Rayleigh-Jeans da {(np.expm1(x) / x - 1) * 100:.1f} % de más")
+```
+
+::: {.callout-warning}
+### ⚠️ Ojo con el resumen y con la guía resuelta
+**En `Resumen_F4___1ra_parte.pdf`:**
+
+- **Qué dice** (2.4): $\lambda_{\text{máx}}T = 2{,}898\times10^{3}$ m·K. **Qué va:** $10^{-3}$. **Por qué:** con $10^3$, el pico del Sol caería en medio **metro**, una onda de radio.
+- **Qué dice** (2.5): Wien es $u(f, T) = A\,f\,e^{-\alpha f/T}$. **Qué va:** $A\,f^3\,e^{-\alpha f/T}$. **Por qué:** es el límite de Planck, que lleva $f^3$.
+- **Qué dice** (tips): valor medio en $(\lambda_2 - \lambda_1)/2$, por $[\lambda_2 - \lambda_2]$. **Qué va:** el centro es $(\lambda_1 + \lambda_2)/2$ y el ancho es $\lambda_2 - \lambda_1$.
+- **Qué dice** (nota a mano, pág. 6): $I$ con $\lambda^4$ en Planck. **Qué va:** $\lambda^5$.
+
+**En `Guía 2.pdf`** (la segunda vuelta es "Guía 2 de nuevo"):
+
+- **Ejercicio 1, pág. 44.** Da 30,15 W porque usa 1 cm como **radio**. Es el diámetro. La primera vuelta, que da 7,53 W, está bien.
+- **Ejercicio 6, pág. 8** (primera vuelta). *Dice* 478 K y 6,06 µm. *Va* **446 K y 6,5 µm**: $T = (0{,}1\cdot150^2/\sigma)^{1/4}$. La conclusión no cambia: es infrarrojo, no se ve.
+- **Ejercicio 3, pág. 45.** Pone $x = 359\,694$ y concluye que hay que usar Wien. Es $x = 0{,}3597$: se corrieron seis lugares al pasar los µm. La primera vuelta está bien.
+:::
+
+## Efecto fotoeléctrico {#sec-fotoelectrico}
+
+### El problema
+
+Iluminás un metal y **saltan electrones**. Lenard lo midió en 1902 y encontró cosas que la teoría de ondas no puede explicar:
+
+| Lo que se mide | Lo que diría una onda |
+|:--|:--|
+| Por debajo de cierta frecuencia $f_u$ no sale ninguno, por más intensa que sea la luz | Con luz intensa siempre tendría que alcanzar |
+| La energía máxima de los electrones **no depende de la intensidad** | Más intensidad, más campo eléctrico, más empujón |
+| La energía máxima crece con la frecuencia | La frecuencia no tendría que importar |
+| Salen al instante, aun con luz muy débil | Habría que esperar a que junten energía |
+
+### La idea de Einstein (1905)
+
+La luz llega en fotones de energía $hf$, y **un fotón le da toda su energía a un solo electrón**. O todo o nada.
+
+El electrón usa una parte para escaparse del metal. Esa parte es la **función trabajo** $\phi$: la energía mínima para arrancar un electrón de la superficie. Lo que sobra le queda como energía cinética.
+
+```{python}
+#| label: fig-pozo
+#| fig-cap: "El fotón paga $\\phi$ y lo que sobra es $K_{máx}$. Si $hf$ no llega al escalón, el electrón no sale."
+D2.pozo_metal()
+```
+
+$$
+\boxed{K_{\text{máx}} = hf - \phi}
+$$
+
+¿Por qué "máxima"? Porque $\phi$ es lo que paga el que estaba en la superficie. Los de más adentro pagan más y salen con menos. Los hay desde $K = 0$ hasta $K_{\text{máx}}$.
+
+El caso justo, $K_{\text{máx}} = 0$, da la **frecuencia umbral** y la **longitud de onda de corte**:
+
+$$
+f_u = \frac{\phi}{h} \qquad\qquad \lambda_u = \frac{hc}{\phi}
+$$
+
+Hay efecto si $f \ge f_u$, o lo que es lo mismo, si $\lambda \le \lambda_u$. **Las desigualdades son al revés**: en eso se equivoca mucha gente.
+
+| Metal | Na | Al | Pb | Zn | Fe | Cu | Ag | Pt |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $\phi$ (eV) | 2,46 | 4,08 | 4,14 | 4,31 | 4,50 | 4,70 | 4,73 | 6,35 |
+
+Tabla 40.1 de Serway. Son valores típicos y cambian con la superficie: usá siempre el que dé el enunciado.
+
+Ahora la lista de rarezas se explica sola. Más intensidad son **más fotones**, no fotones más fuertes: salen más electrones, con la misma $K_{\text{máx}}$. Y es instantáneo porque alcanza con un solo fotón.
+
+### El experimento de Millikan {#sec-millikan}
+
+¿Cómo se mide $K_{\text{máx}}$? Frenando a los electrones con una fuente.
+
+```{python}
+#| label: fig-circuito
+#| fig-cap: "El circuito que piden dibujar. Que no falten: amperímetro en serie, voltímetro en paralelo, fuente **variable** y llave **inversora** para poder frenar."
+D2.circuito()
+```
+
+Con el colector **positivo**, los electrones van solos hacia él. A partir de cierta tensión llegan **todos** los que se emiten: la corriente no puede crecer más. Es la **corriente de saturación** $i_s$.
+
+Con la llave invertida, el colector es **negativo** y los frena. Subís la tensión hasta que ni el más rápido llega y la corriente se anula. Ese valor es el **potencial de frenado** $V_s$:
+
+$$
+\boxed{eV_s = K_{\text{máx}} = hf - \phi}
+$$
+
+En electronvolts es inmediato: si $K_{\text{máx}} = 2$ eV, entonces $V_s = 2$ V.
+
+### Los dos gráficos que se toman
+
+```{python}
+#| label: fig-iv
+#| fig-cap: "Mirá dónde corta cada curva el eje horizontal y a qué altura se aplana. Son dos informaciones independientes."
+D2.curvas_iv()
+```
+
+| La curva dice | Depende de | Por qué |
+|:--|:--|:--|
+| Dónde corta ($-V_s$) | la **frecuencia** | $eV_s = hf - \phi$ |
+| Dónde satura ($i_s$) | **cuántos fotones** llegan | un fotón absorbido, un electrón arrancado |
+
+**El caso b) tiene trampa.** Con la **misma intensidad** y más frecuencia, cada fotón trae más energía, así que **llegan menos**:
+
+$$
+I = n_1hf_1 = n_2hf_2, \quad f_2 > f_1 \quad\Longrightarrow\quad n_2 < n_1 \quad\Longrightarrow\quad i_{s2} < i_{s1}
+$$
+
+Las curvas se cruzan: la de $f_2$ arranca más a la izquierda y satura más abajo.
+
+### La recta
+
+De $eV_s = hf - \phi$ sale una recta en $f$:
+
+$$
+V_s = \frac{h}{e}\,f - \frac{\phi}{e}
+$$
+
+```{python}
+#| label: fig-recta
+#| fig-cap: "Las rectas son paralelas. La pendiente es universal y da $h$; lo que cambia con el metal es dónde corta."
+D2.recta_millikan()
+```
+
+Millikan la midió en 1916 convencido de que Einstein estaba equivocado, y le dio una recta perfecta.
+
+### ¿La función trabajo de quién? {#sec-colector}
+
+*Se tomó el 19/12/2025 y el 15/07/2026, y es el adicional 11 de la guía.* La recta de Millikan da $\phi$. ¿Es la del emisor o la del **colector**? La respuesta sorprende: **la del colector**.
+
+**La idea, en forma elemental.** El voltímetro mide la diferencia de potencial **entre los bornes de la fuente**. Lo que frena al electrón es la diferencia entre **las superficies**. Esas dos no son iguales, porque los metales son distintos y conectarlos ya genera una diferencia: el **potencial de contacto**. Es la misma clase de efecto que hace funcionar una termocupla.
+
+```{python}
+#| label: fig-contacto
+#| fig-cap: "Energía del electrón entre las placas. La fuente sube el colector una altura $eV_s$. Para entrar, el electrón además tiene que pasar el borde del colector, que está $\\phi_C$ más arriba. $\\phi_E$ queda tapada."
+D2.contacto()
+```
+
+**La cuenta.** Medí todas las energías desde el nivel de los electrones del emisor.
+
+1. El electrón absorbe el fotón: tiene $hf$.
+2. Al salir le queda $K_{\text{máx}} = hf - \phi_E$. Esto sigue siendo cierto.
+3. Entre una superficie y la otra tiene que subir $eV_s + \phi_C - \phi_E$: lo que pone la fuente, más la diferencia entre los dos metales.
+4. El más rápido llega justo cuando gasta todo:
+
+$$
+hf - \phi_E = eV_s + \phi_C - \phi_E
+\quad\Longrightarrow\quad
+\boxed{eV_s = hf - \phi_C}
+$$
+
+$\phi_E$ se cancela. Eso sí: para que **haya** electrones, el fotón tiene que superar $\phi_E$. La frecuencia umbral para arrancarlos la sigue poniendo el emisor.
+
+En los problemas comunes el enunciado da una sola $\phi$ y no hace falta distinguir.
+
+::: {.callout-important}
+### Receta: fotoeléctrico
+1. Pasá la luz a energía: $hf = 1240/\lambda$, con $\lambda$ en nm.
+2. Compará con $\phi$. Si $hf < \phi$, **no hay efecto** y ahí termina el problema.
+3. $K_{\text{máx}} = hf - \phi$ y $V_s = K_{\text{máx}}/e$.
+4. ¿Preguntan por cantidad o por corriente? Entra la intensidad: $n = I/hf$.
+5. ¿Preguntan la velocidad? $K \ll 511$ keV, así que alcanza con $\frac12mu^2$.
+:::
+
+### Ejemplo 4 · Aluminio iluminado {.unnumbered}
+
+*Guía 2, adicional 8.* Sobre aluminio ($\phi = 4{,}2$ eV) incide luz de $2\times10^{-7}$ m. Hallá la energía del electrón más rápido y del más lento, el potencial de frenado, la longitud de onda de corte y, si la intensidad es 2 W/m², cuántos fotones llegan.
+
+**Paso 1. El fotón.** $hf = 1240/200 = 6{,}2$ eV. Supera a 4,2: hay efecto.
+
+**Paso 2. El más rápido.** $K_{\text{máx}} = 6{,}2 - 4{,}2 = \boxed{2\ \text{eV}}$. **El más lento:** $\boxed{0}$, el que gastó todo en salir.
+
+**Paso 3.** $V_s = \boxed{2\ \text{V}}$.
+
+**Paso 4. Corte.** $\lambda_u = 1240/4{,}2 = \boxed{295\ \text{nm}}$. Con 200 nm estamos por debajo, coherente con que haya efecto ✔.
+
+**Paso 5. Fotones.** Acá sí van joules, porque la intensidad está en watts:
+
+$$
+n = \frac{I}{hf} = \frac{2}{6{,}2\cdot1{,}6\times10^{-19}} = \boxed{2{,}0\times10^{18}\ \text{fotones por m}^2\text{ y por segundo}}
+$$
+
+::: {.callout-warning}
+### ⚠️ Ojo con la guía resuelta
+**`Guía 2.pdf`, pág. 48.** *Qué dice:* que ese electrón de 2 eV sale a $7{,}64\times10^{-25}$ m/s. *Qué va:* $8{,}4\times10^{5}$ m/s. *Por qué:* $u = \sqrt{2K/m} = \sqrt{2\cdot3{,}2\times10^{-19}/9{,}1\times10^{-31}}$. Con el valor de la guía, en toda la edad del universo no llegaría a recorrer un micrón.
+
+**`Experimentos E Fotoelectrico.pdf`, "Datos".** Las funciones trabajo (5; 4,29; 2,095) están en joules. **Son electronvolts**: salen de dividir 1240 eV·nm.
+:::
+
+### Ejemplo 5 · El del final: Millikan con dos frecuencias {.unnumbered}
+
+*Final del 15/07/2026, ejercicio 3b (1,25 puntos).* Dibujá el circuito y el gráfico de corriente contra tensión para dos radiaciones con $I_2 = I_1$ y $f_2 > f_1$, ambas mayores que la umbral. *El gráfico sin explicación no vale.*
+
+El circuito es la @fig-circuito y el gráfico, el panel b) de la @fig-iv. Una explicación completa, para escribir en el examen:
+
+1. **Dónde cortan.** $eV_s = hf - \phi$. Como $f_2 > f_1$, $V_{s2} > V_{s1}$ en módulo: la curva 2 empieza más a la izquierda.
+2. **Dónde saturan.** $I = nhf$. Con $I_1 = I_2$ y $f_2 > f_1$ queda $n_1 > n_2$. Cada fotón absorbido arranca un electrón, así que $i_{s1} > i_{s2}$.
+3. **Por qué se aplanan.** Con el colector suficientemente positivo ya se recogen todos los electrones emitidos. Más tensión no arranca más.
+
+El punto 2 supone que la fracción de fotones que logra arrancar un electrón es la misma para las dos frecuencias. Así lo toma la cátedra.
+
+### Medir $h$ con un LED {#sec-led}
+
+*Segunda fecha de diciembre de 2024, ejercicio 4b (1,5 puntos): "¿cómo se obtiene la expresión que permite calcular la constante de Planck?"*
+
+Es el mismo truco, y con un componente que conocés. En un LED, cada electrón que cruza la juntura cae de la banda de conducción a la de valencia. Entre las dos hay un salto de energía $E_g$, y esa energía sale como **un fotón**:
+
+$$
+E_g = hf = \frac{hc}{\lambda}
+$$
+
+Por otro lado, para que el LED empiece a prender, la fuente tiene que darle a cada electrón esa misma energía: $eV_g = E_g$, donde $V_g$ es la **tensión umbral**. Igualando:
+
+$$
+\boxed{h = \frac{eV_g\,\lambda}{c}}
+$$
+
+Se mide $V_g$ en la curva de corriente contra tensión y $\lambda$ con un espectrómetro. Mejor todavía: se repite con LEDs de varios colores y se saca $h$ de la pendiente de $V_g$ contra $1/\lambda$, que es $hc/e$. Es una estimación, porque la tensión a la que "prende" no está perfectamente definida. Un LED rojo de 620 nm da $V_g \approx 1240/620 = 2$ V. Las bandas se explican en la unidad 9.
+
+## Rayos X: el fotoeléctrico al revés {#sec-rx}
+
+En el fotoeléctrico entra un fotón y sale un electrón. En un **tubo de rayos X** pasa lo contrario: tirás electrones contra un metal y salen fotones.
+
+Un filamento caliente suelta electrones. Una tensión $V$, de decenas de kV, los acelera: llegan al blanco con $K = eV$. Ahí los núcleos los desvían y los frenan de golpe, y una carga que se frena emite. Es la **radiación de frenado**, o *Bremsstrahlung*.
+
+Cada electrón frena a su manera, en uno o en muchos choques, así que salen fotones de todas las energías: un espectro **continuo**. Pero hay un tope. Ningún fotón puede llevarse más de lo que traía el electrón:
+
+$$
+hf_{\text{máx}} = eV \quad\Longrightarrow\quad \boxed{\lambda_{\text{mín}} = \frac{hc}{eV}}
+$$
+
+```{python}
+#| label: fig-rx
+#| fig-cap: "Forma esquemática del espectro continuo. Mirá el borde izquierdo: es abrupto y depende solo de la tensión, no del metal."
+D2.rayos_x()
+```
+
+Con números: a 35 kV, $\lambda_{\text{mín}} = 12\,400/35\,000 = 0{,}354$ Å.
+
+En física clásica ese borde no tiene explicación. Con fotones es una línea: **es el electrón que perdió toda su energía en un solo choque**. Encima del continuo aparecen picos que sí dependen del metal: el **espectro característico**. Necesita átomos con niveles, así que va en la unidad 4.
+
+## Efecto Compton {#sec-compton}
+
+### El problema
+
+En 1922 Compton mandó rayos X de una sola $\lambda_0$ contra grafito y midió lo que salía desviado. Apareció **otra** longitud de onda, más larga.
+
+![El aparato: el cristal separa las longitudes de onda. Figura 40.14 de Serway.](../soporte/img/aparato-compton.png){#fig-aparato}
+
+![Lo que midió. Un pico se queda en $\lambda_0$ y el otro se corre, más cuanto mayor es el ángulo. Figura 40.15 de Serway, reordenada.](../soporte/img/curvas-compton.png){#fig-curvas-compton}
+
+Una onda clásica sacude a los electrones **a su misma frecuencia**, y estos reemiten a esa frecuencia. No hay manera de que salga otra.
+
+### La idea
+
+Es un **choque de bolas de billar** entre un fotón y un electrón. El fotón le da parte de su energía al electrón, y sale con menos. Menos energía es más $\lambda$.
+
+```{python}
+#| label: fig-compton
+#| fig-cap: "El electrón está libre y en reposo. $\\theta$ es el ángulo del fotón y $\\varphi$ el del electrón, los dos medidos desde la dirección inicial."
+D2.compton()
+```
+
+Diferencia clave con el fotoeléctrico: acá el fotón **no desaparece**. Sale otro, con menos energía.
+
+### La demostración {#sec-demo-compton}
+
+*El 11/07/2025 decía: "de usar la fórmula de Compton, para que la respuesta sea considerada, la fórmula deberá demostrarse". Aprendela.*
+
+**Paso 1. Energía.** El electrón arranca con $mc^2$ y termina con $K_e + mc^2$. Los $mc^2$ se van:
+
+$$
+E_0 + mc^2 = E' + K_e + mc^2 \quad\Longrightarrow\quad K_e = E_0 - E' \tag{1}
+$$
+
+**Paso 2. Momento.** Es un vector: $\vec p_0 = \vec p\,' + \vec p_e$. Las tres flechas forman un triángulo.
+
+```{python}
+#| label: fig-momentos
+#| fig-cap: "Como $\\vec p_e = \\vec p_0 - \\vec p\\,'$, su módulo sale por el teorema del coseno. Así el ángulo del electrón ni aparece."
+D2.momentos()
+```
+
+Multiplicado por $c^2$, y con $pc = E$ para los fotones:
+
+$$
+(p_ec)^2 = E_0^2 + E'^2 - 2E_0E'\cos\theta \tag{2}
+$$
+
+**Paso 3. El electrón es relativista:** $(p_ec)^2 = K_e^2 + 2K_e\,mc^2$. Metele la (1):
+
+$$
+(p_ec)^2 = \underbrace{E_0^2 - 2E_0E' + E'^2}_{(E_0 - E')^2} + 2(E_0 - E')\,mc^2 \tag{3}
+$$
+
+**Paso 4. Igualá (2) y (3).** Se cancelan $E_0^2$ y $E'^2$:
+
+$$
+-2E_0E'\cos\theta = -2E_0E' + 2(E_0 - E')\,mc^2
+\quad\Longrightarrow\quad
+E_0E'(1 - \cos\theta) = (E_0 - E')\,mc^2
+$$
+
+**Paso 5. Dividí por $E_0E'\,mc^2$:**
+
+$$
+\boxed{\frac{1}{E'} - \frac{1}{E_0} = \frac{1 - \cos\theta}{mc^2}} \tag{4}
+$$
+
+**Paso 6. Pasá a $\lambda$.** Multiplicá por $hc$ y usá $\lambda = hc/E$:
+
+$$
+\boxed{\lambda' - \lambda_0 = \frac{h}{mc}(1 - \cos\theta)}
+$$
+
+::: {.callout-note collapse="true"}
+### La versión por componentes, por si la preferís
+En $x$: $E_0 = E'\cos\theta + p_ec\cos\varphi$. En $y$: $0 = E'\,\text{sen}\,\theta - p_ec\,\text{sen}\,\varphi$.
+
+Despejá los términos del electrón, elevá al cuadrado y sumá:
+
+$$
+(p_ec)^2(\cos^2\varphi + \text{sen}^2\varphi) = (E_0 - E'\cos\theta)^2 + (E'\,\text{sen}\,\theta)^2 = E_0^2 - 2E_0E'\cos\theta + E'^2
+$$
+
+Es la ecuación (2). De ahí en más es igual.
+:::
+
+### Qué dice la fórmula
+
+La combinación $\lambda_C = \dfrac{h}{mc}$ es la **longitud de onda Compton**. Para el electrón, $\lambda_C = \dfrac{12\,400\ \text{eV·Å}}{511\,000\ \text{eV}} = 0{,}0243$ Å.
+
+```{python}
+#| label: fig-corrimiento
+#| fig-cap: "El corrimiento depende **solo del ángulo**, no de la $\\lambda$ que mandaste. El máximo posible es 0,0486 Å, cuando el fotón rebota hacia atrás."
+D2.corrimiento()
+```
+
+**¿Por qué con luz visible no se ve?** Porque el corrimiento es siempre de centésimas de ångström. Lo que cambia es contra qué lo comparás:
+
+| Radiación | $\lambda_0$ | Corrimiento máximo relativo |
+|:--|:--|:--|
+| visible | 5000 Å | 0,001 % |
+| ultravioleta | 500 Å | 0,01 % |
+| rayos X | 1 Å | 5 % |
+| rayos gamma | 0,01 Å | casi 500 % |
+
+**¿Y el pico que no se mueve?** Son fotones que chocaron contra electrones muy atados. Un electrón atado arrastra a todo el átomo, así que en la fórmula va la masa del átomo. Para el carbono es unas 22 000 veces mayor: el corrimiento existe pero es indetectable, y $\lambda' \approx \lambda_0$ para todo $\theta$.
+
+### Las fórmulas que salen de ahí {#sec-compton-util}
+
+Llamá $\varepsilon = \dfrac{E_0}{mc^2}$, la energía del fotón comparada con la del electrón en reposo. De la (4):
+
+$$
+E' = \frac{E_0}{1 + \varepsilon(1 - \cos\theta)} \qquad\qquad K_e = E_0 - E' = E_0\,\frac{\varepsilon(1 - \cos\theta)}{1 + \varepsilon(1 - \cos\theta)}
+$$
+
+**La mayor transferencia** es con $\theta = 180°$, donde $1 - \cos\theta = 2$:
+
+$$
+\frac{K_{e,\text{máx}}}{E_0} = \frac{2\varepsilon}{1 + 2\varepsilon} < 1
+$$
+
+Nunca llega a 1: el fotón **no puede entregar toda su energía** a un electrón libre.
+
+**Demostración (guía 2, adicional 12).** Suponé que un electrón libre y quieto absorbe un fotón $E$. La energía dice $E = K$. El momento dice $E = \sqrt{K^2 + 2K\,mc^2}$. Elevando al cuadrado queda $K^2 = K^2 + 2K\,mc^2$, o sea, $K = 0$: no había fotón. **Absurdo.**
+
+Entonces, ¿cómo existe el fotoeléctrico? Porque ahí el electrón **no está libre**: el metal se lleva el momento que sobra.
+
+**El ángulo del electrón** sale de dividir las componentes:
+
+$$
+\tan\varphi = \frac{E'\,\text{sen}\,\theta}{E_0 - E'\cos\theta} = \frac{1}{(1 + \varepsilon)\tan(\theta/2)}
+$$
+
+La segunda forma se obtiene dividiendo arriba y abajo por $E'$, reemplazando $E_0/E'$, y usando $\frac{\text{sen}\,\theta}{1 - \cos\theta} = \frac{1}{\tan(\theta/2)}$.
+
+::: {.callout-important}
+### Receta: Compton
+1. Dibujá antes y después, con $\theta$ y $\varphi$.
+2. Con el dato de ángulo, usá la (4) para sacar la energía del fotón que falta. Trabajá en energías, no en $\lambda$.
+3. $K_e = E_0 - E'$.
+4. $p_ec = \sqrt{K_e^2 + 2K_e\,mc^2}$, con $mc^2 = 511$ keV. **Nunca** $p_ec = K_e$: eso es para fotones.
+5. $\varphi$: del momento en $y$, $p_ec\,\text{sen}\,\varphi = E'\,\text{sen}\,\theta$.
+6. Controlá con el momento en $x$.
+:::
+
+### Ejemplo 6 · El de final: un tercio de la energía {.unnumbered}
+
+*Final del 11/07/2025, ejercicio 1 (2,25 puntos).* $E_{\text{inc}}$ es la energía de un fotón que choca con un electrón libre en reposo. Si $E_{\text{inc}} < E_0$ es imposible que le transfiera un tercio de su energía; si $E_{\text{inc}} \ge E_0$, es posible. Con $E_{\text{inc}} = 4E_0$ y el fotón dispersado a 60°, hallá la energía cinética, el momento y el ángulo del electrón.
+
+**Paso 1. Qué es $E_0$ acá.** No es una energía en reposo: es el mínimo para poder ceder un tercio. En ese mínimo, el tercio se logra en el **mejor caso**, $\theta = 180°$:
+
+$$
+\frac{2\varepsilon}{1 + 2\varepsilon} = \frac13 \quad\Longrightarrow\quad 6\varepsilon = 1 + 2\varepsilon \quad\Longrightarrow\quad \varepsilon = \frac14
+$$
+
+Entonces $E_0 = \frac14mc^2 = 127{,}75$ keV, y el fotón incidente tiene $E_{\text{inc}} = 4E_0 = mc^2 = 511$ keV. Quedó $\varepsilon = 1$.
+
+**Paso 2. El fotón que sale**, con $\cos60° = 0{,}5$:
+
+$$
+E' = \frac{511}{1 + 1\cdot0{,}5} = 340{,}7\ \text{keV}
+$$
+
+**Paso 3. El electrón.** $K_e = 511 - 340{,}7 = \boxed{170{,}3\ \text{keV}}$.
+
+$$
+p_ec = \sqrt{170{,}3^2 + 2\cdot170{,}3\cdot511} = \boxed{450{,}7\ \text{keV}}
+$$
+
+**Paso 4. El ángulo.** $\text{sen}\,\varphi = \dfrac{340{,}7\cdot\text{sen}\,60°}{450{,}7} = 0{,}6547$, entonces $\boxed{\varphi = 40{,}9°}$.
+
+**Control, en $x$:** $340{,}7\cos60° + 450{,}7\cos40{,}9° = 170{,}3 + 340{,}7 = 511$ ✔.
+
+En el examen, antes del paso 1 va **la demostración completa**.
+
+```{python}
+#| echo: true
+def compton(E0, grados, mc2=511.0):                 # energías en keV
+    t = np.radians(grados)
+    E1 = E0 / (1 + E0 / mc2 * (1 - np.cos(t)))
+    K = E0 - E1
+    fi = np.degrees(np.arctan2(E1 * np.sin(t), E0 - E1 * np.cos(t)))
+    return E1, K, np.sqrt(K**2 + 2 * K * mc2), fi
+
+def mostrar(E1, K, pc, fi):
+    print(f"E' = {E1:.1f},  K = {K:.1f},  pc = {pc:.1f} keV,  phi = {fi:.1f} grados")
+
+mostrar(*compton(511, 60))
+```
+
+### Ejemplo 7 · Compton medido con un imán {.unnumbered}
+
+*Recuperatorio del integrador, segundo cuatrimestre de 2025, ejercicio 1 (2,5 puntos). También cayó en la segunda fecha de diciembre de 2023.* El electrón que sale con la **máxima** energía cinética posible entra en un campo $B = 11{,}89\times10^{-3}$ T, perpendicular a su velocidad, y describe un círculo de 5 cm de radio. ¿Cuál es la longitud de onda de los fotones incidentes?
+
+"Máxima" quiere decir $\theta = 180°$: el choque es de frente y todo pasa sobre una recta.
+
+**Paso 1. El radio da el momento.** $p_e = eBR$ vale aunque sea relativista. En electronvolts la $e$ se simplifica: $p_ec = cBR = 3\times10^8\cdot11{,}89\times10^{-3}\cdot0{,}05 = 178{,}4$ keV.
+
+**Paso 2. Energía cinética.** $K_e = \sqrt{178{,}4^2 + 511^2} - 511 = 30{,}2$ keV.
+
+**Paso 3. Conservación.** El fotón rebota, así que su momento final va para el otro lado:
+
+$$
+\begin{aligned}
+E_0 - E' &= K_e = 30{,}2 &&\text{(energía)}\\
+E_0 + E' &= p_ec = 178{,}4 &&\text{(momento)}
+\end{aligned}
+$$
+
+Sumando, $E_0 = 104{,}3$ keV, y $\lambda_0 = \dfrac{12\,400}{104\,300} = \boxed{0{,}119\ \text{Å}}$.
+
+**Control.** $\varepsilon = 0{,}204$ y $\dfrac{2\varepsilon}{1 + 2\varepsilon}\cdot104{,}3 = 30{,}2$ keV ✔.
+
+La resolución de la cátedra llega a lo mismo con $\lambda' - \lambda_0 = 2\lambda_C$ y una cuadrática. Con energías no hace falta ni la fórmula de Compton.
+
+::: {.callout-warning}
+### ⚠️ Ojo con la guía resuelta
+**`Guía 2.pdf`, pág. 32, problema 27 del libro.** *Qué dice:* el momento del electrón es 477 eV/$c$. *Qué va:* **22,1 keV/$c$**. *Por qué:* iguala $p_ec$ con $K_e$, que solo vale para fotones. Además, el fotón rebota hacia atrás y su momento cambia de signo, así que los dos **se suman**: $11{,}27 + 10{,}80 = 22{,}07$ keV. Con el triángulo da lo mismo: $\sqrt{0{,}477^2 + 2\cdot0{,}477\cdot511} = 22{,}08$ keV ✔.
+:::
+
+## Crear y aniquilar pares {#sec-pares}
+
+### De luz a materia
+
+Un fotón con energía suficiente puede desaparecer y dejar en su lugar **un electrón y un positrón**. El positrón es la **antipartícula** del electrón: misma masa, carga opuesta. Tienen que salir los dos para que la carga siga siendo cero.
+
+Uno diría que alcanza con $2mc^2 = 1{,}022$ MeV. Es casi cierto, y el "casi" es lo que se toma.
+
+### En el vacío no se puede {#sec-vacio}
+
+*Guía 2, adicional 13.* Suponé que sí: $\gamma \to e^- + e^+$. Usá la masa invariante de la unidad 1, $(Mc^2)^2 = E_{\text{tot}}^2 - (p_{\text{tot}}c)^2$, que es igual antes y después:
+
+- **Antes** hay un fotón, con $E = pc$: da $0$.
+- **Después** hay dos partículas con masa: da al menos $(2mc^2)^2$.
+
+$0 \ne (2mc^2)^2$: **absurdo**. En palabras: el fotón trae demasiado momento para su energía. Hace falta un **tercer cuerpo** que se lleve el sobrante: un núcleo o un electrón.
+
+### Cuánta energía hace falta {#sec-umbral-par}
+
+```{python}
+#| label: fig-pares
+#| fig-cap: "Las tres condiciones umbral. El tercer cuerpo cambia mucho la cuenta: si es liviano, sale disparado y se lleva energía."
+D2.pares()
+```
+
+En el umbral, los productos salen juntos: contalos como **una sola partícula**. Sea $M$ la masa del tercer cuerpo, quieto al principio. El bloque final tiene masa $M + 2m$.
+
+Energía: $E_{\text{bloque}} = E_\gamma + Mc^2$. Momento: $p_{\text{bloque}}c = E_\gamma$. Van al triángulo:
+
+$$
+(E_\gamma + Mc^2)^2 = E_\gamma^2 + (M + 2m)^2c^4
+$$
+
+$E_\gamma^2$ se cancela. Desarrollá los cuadrados:
+
+$$
+2E_\gamma Mc^2 = 4Mm\,c^4 + 4m^2c^4
+\quad\Longrightarrow\quad
+\boxed{E_\gamma = 2mc^2\left(1 + \frac{m}{M}\right)}
+$$
+
+| Tercer cuerpo | $m/M$ | Energía umbral |
+|:--|:--|:--|
+| un electrón | 1 | $4mc^2 = 2{,}044$ MeV |
+| un protón | 1/1836 | $1{,}0006\cdot1{,}022 = 1{,}0226$ MeV |
+| un núcleo pesado | casi 0 | $\approx 2mc^2 = 1{,}022$ MeV |
+
+### Ejemplo 8 · El de recuperatorio: dos sistemas {.unnumbered}
+
+*Recuperatorio del integrador plus, segundo cuatrimestre de 2025, ejercicio 2 (3 puntos), y guía 2, adicional 14.* Un fotón crea un par junto a un electrón. Calculá su energía umbral en el laboratorio y en el centro de masa. ¿Cómo se relacionan? Justificá analíticamente.
+
+**Laboratorio.** Es la cuenta de recién con $M = m$: el bloque son tres masas.
+
+$$
+(E_\gamma + mc^2)^2 = E_\gamma^2 + (3mc^2)^2 \;\Longrightarrow\; 2E_\gamma\,mc^2 = 8(mc^2)^2 \;\Longrightarrow\; \boxed{E_\gamma = 4mc^2}
+$$
+
+**Centro de masa.** El momento total es cero: el electrón viene de frente con $p_ec = E'_\gamma$, y al final los tres quedan **quietos**.
+
+$$
+E'_\gamma + E_e = 3mc^2, \qquad E_e^2 = E'^2_\gamma + (mc^2)^2
+$$
+
+Despejá $E_e = 3mc^2 - E'_\gamma$ y elevá al cuadrado: $9(mc^2)^2 - 6E'_\gamma mc^2 + E'^2_\gamma = E'^2_\gamma + (mc^2)^2$. Queda
+
+$$
+\boxed{E'_\gamma = \tfrac43\,mc^2 = 0{,}681\ \text{MeV}}
+$$
+
+**La relación.** Son la misma cosa vista desde dos sistemas. La velocidad del centro de masa es
+
+$$
+\beta = \frac{p_{\text{tot}}c}{E_{\text{tot}}} = \frac{4mc^2}{4mc^2 + mc^2} = \frac45
+$$
+
+Y la energía de un fotón cambia de un sistema a otro con el **efecto Doppler relativista**, que sale de $E' = \gamma_v(E - vp)$ con $pc = E$:
+
+$$
+E'_\gamma = E_\gamma\sqrt{\frac{1 - \beta}{1 + \beta}} = 4mc^2\sqrt{\frac{0{,}2}{1{,}8}} = \frac{4mc^2}{3}\ ✔
+$$
+
+El centro de masa se aleja del fotón a $0{,}8c$, así que lo ve corrido al rojo.
+
+### Ejemplo 9 · La temperatura de una explosión {.unnumbered}
+
+*Final del 11/12/2023, ejercicio 2 (2,5 puntos).* Una explosión estelar lejana se modela como un cuerpo negro. Los fotones de la longitud de onda **más emitida** inciden sobre un electrón libre y en reposo en la Tierra, y crean un par electrón-positrón justo en la condición umbral. ¿Qué temperatura tiene la explosión? *La condición umbral debe justificarse.*
+
+**Paso 1. El umbral**, junto a un electrón quieto: $E_\gamma = 4mc^2 = 2{,}044$ MeV. En el examen va la demostración, que es la parte de laboratorio del ejemplo 8.
+
+**Paso 2. Pasá a longitud de onda.**
+
+$$
+\lambda = \frac{hc}{4mc^2} = \frac{12\,400\ \text{eV·Å}}{2{,}044\times10^6\ \text{eV}} = 6{,}07\times10^{-3}\ \text{Å} = 6{,}07\times10^{-13}\ \text{m}
+$$
+
+**Paso 3. Esa es $\lambda_{\text{máx}}$.** Con la ley de Wien:
+
+$$
+T = \frac{2{,}898\times10^{-3}}{6{,}07\times10^{-13}} = \boxed{4{,}8\times10^9\ \text{K}}
+$$
+
+### Aniquilación: de materia a luz {#sec-aniquilacion}
+
+Es el proceso inverso: un electrón y un positrón se encuentran y se convierten en fotones. **Mínimo dos.** Con uno solo es imposible por lo mismo de antes: parate en el centro de masa, donde el momento total es cero. Un fotón solo tendría $p = E/c \ne 0$.
+
+Si estaban quietos, salen dos fotones en sentidos opuestos, de 0,511 MeV cada uno. En eso se basa la tomografía por emisión de positrones (PET).
+
+::: {.callout-important}
+### Receta: aniquilación en dos fotones
+1. Sumá la energía total $E$ (con las masas) y el momento total $pc$.
+2. **¿Salen sobre la misma recta, en sentidos opuestos?** $E_1 + E_2 = E$ y $E_1 - E_2 = pc$. Entonces $E_{1,2} = \dfrac{E \pm pc}{2}$.
+3. **¿Salen con ángulos iguales?** Cada uno lleva $E/2$, y $\cos\theta = pc/E$.
+:::
+
+### Ejemplo 10 · El de electrónicos: aniquilación y Compton {.unnumbered}
+
+*Final de **electrónicos** del 12/12/2024, ejercicio 2 (2,5 puntos).* Un electrón a $0{,}8c$ se aniquila con un positrón quieto. Salen dos fotones sobre la misma recta, en sentidos opuestos. El que va hacia adelante choca en grafito con un electrón libre en reposo, y la longitud de onda se **duplica**. Hallá a) el ángulo del fotón; b) el momento y el ángulo del electrón.
+
+```{python}
+#| label: fig-electronicos
+#| fig-cap: "Son dos problemas encadenados. El dato que pasa de uno al otro es $E_1$."
+D2.aniquila_y_dispersa()
+```
+
+**Paso 1. Lo que hay antes.** $\gamma = 1/\sqrt{1 - 0{,}64} = 5/3$.
+
+- Energía: $E = \frac53mc^2 + mc^2 = \frac83mc^2$.
+- Momento: $pc = \gamma\beta\,mc^2 = \frac53\cdot0{,}8\,mc^2 = \frac43mc^2$.
+
+**Paso 2. Los dos fotones.**
+
+$$
+E_1 = \frac{\frac83 + \frac43}{2}\,mc^2 = 2mc^2 = 1{,}022\ \text{MeV}
+\qquad
+E_2 = \frac{\frac83 - \frac43}{2}\,mc^2 = \frac23mc^2
+$$
+
+El que va hacia adelante es el de $2mc^2$.
+
+**Paso 3. Compton.** Si $\lambda$ se duplica, la energía baja a la mitad: $E' = mc^2$. En la (4), con todo en unidades de $mc^2$:
+
+$$
+\frac11 - \frac12 = 1 - \cos\theta \quad\Longrightarrow\quad \cos\theta = \frac12 \quad\Longrightarrow\quad \boxed{\theta = 60°}
+$$
+
+**Paso 4. El electrón.** $K_e = 2mc^2 - mc^2 = mc^2$, y entonces
+
+$$
+p_ec = \sqrt{1 + 2}\;mc^2 = \sqrt3\,mc^2 = \boxed{0{,}885\ \text{MeV}}, \quad p_e = 4{,}73\times10^{-22}\ \text{kg·m/s}
+$$
+
+$$
+\text{sen}\,\varphi = \frac{E'\,\text{sen}\,\theta}{p_ec} = \frac{\sqrt3/2}{\sqrt3} = \frac12 \quad\Longrightarrow\quad \boxed{\varphi = 30°}
+$$
+
+Los números son redondos si trabajás en unidades de $mc^2$. Si pasás por $\lambda$ y redondeás, te da algo como 60,06° y 30,3°: es el mismo resultado.
+
+```{python}
+#| echo: true
+m = 511.0;  g = 1 / np.sqrt(1 - 0.8**2)
+E, pc = (g + 1) * m, g * 0.8 * m
+E1, E2 = (E + pc) / 2, (E - pc) / 2
+print(f"E1 = {E1:.1f} keV,  E2 = {E2:.1f} keV")
+mostrar(*compton(E1, 60))
+```
+
+## Absorción: cuánto frena una pared {#sec-absorcion}
+
+### Cuál de los tres procesos ocurre
+
+Un fotón que entra en la materia puede hacer fotoeléctrico, Compton o un par. Cada uno tiene cierta **probabilidad**, que depende de la energía y del material.
+
+| Proceso | Qué le pasa al fotón | Condición umbral | Dónde importa |
+|:--|:--|:--|:--|
+| Fotoeléctrico | desaparece; sale un electrón | sí, $hf \ge \phi$ | energías bajas, átomos pesados |
+| Compton | sale otro, con menos energía | no | energías intermedias |
+| Par | desaparece; salen $e^-$ y $e^+$ | sí, unos 1,022 MeV | energías altas, átomos pesados |
+
+### La ley
+
+Una lámina finita de espesor $dx$ saca del haz una fracción fija de los fotones que llegan. Esa fracción es $\mu\,dx$:
+
+$$
+dI = -\mu I\,dx \quad\Longrightarrow\quad \int_{I_0}^{I}\frac{dI}{I} = -\mu\int_0^x dx \quad\Longrightarrow\quad \ln\frac{I}{I_0} = -\mu x
+$$
+
+$$
+\boxed{I = I_0\,e^{-\mu x}}
+$$
+
+$\mu$ es el **coeficiente de absorción lineal**. Va en 1/mm o 1/cm, y depende del material y de $\lambda$. Es la misma ecuación que la descarga de un capacitor, con $1/\mu$ en el papel de $\tau = RC$.
+
+El **espesor hemirreductor** $x_{1/2}$ es el que deja pasar la mitad: $\frac12 = e^{-\mu x_{1/2}}$, entonces
+
+$$
+\boxed{x_{1/2} = \frac{\ln2}{\mu}}
+$$
+
+Dos espesores hemirreductores dejan pasar un cuarto; tres, un octavo. La intensidad nunca llega exactamente a cero.
+
+### Ejemplo 11 · Dos haces en la misma placa {.unnumbered}
+
+*Guía 2, adicional 20.* Dos haces de igual intensidad, de 0,3 Å ($\mu = 0{,}3$ mm⁻¹) y de 0,5 Å ($\mu = 0{,}72$ mm⁻¹), atraviesan una placa. A la salida, el primero tiene el doble de intensidad que el segundo. ¿Qué espesor tiene la placa?
+
+```{python}
+#| label: fig-absorcion
+#| fig-cap: "La de menor longitud de onda atraviesa más. El espesor que se busca es donde una curva vale el doble que la otra."
+D2.absorcion()
+```
+
+$$
+e^{-0{,}3x} = 2\,e^{-0{,}72x} \quad\Longrightarrow\quad -0{,}3x = \ln2 - 0{,}72x \quad\Longrightarrow\quad x = \frac{\ln2}{0{,}42} = \boxed{1{,}65\ \text{mm}}
+$$
+
+La guía lo redondea a 1,7 mm.
+
+## ¿Onda o partícula? {#sec-dualidad}
+
+La luz se difracta, y eso es de ondas. Y también choca como una bola de billar. El profesor lo resume así:
+
+- Si los efectos de la radiación están **distribuidos** en el espacio, usá el modelo de **onda**. Ejemplo: el patrón que deja una ranura.
+- Si están **localizados**, usá el de **fotón**. Ejemplo: el detector que mide ese patrón, que funciona con efecto fotoeléctrico.
+
+Los dos modelos son **complementarios**: en un mismo experimento hacen falta los dos, pero cada pregunta se contesta con uno. Los une $h$: a la izquierda va lo de partícula y a la derecha lo de onda.
+
+$$
+E = hf \qquad\qquad p = \frac{h}{\lambda}
+$$
+
+La unidad 3 arranca con la pregunta que se hizo De Broglie: si la luz, que era onda, también es partícula, ¿un electrón también es una onda?
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**Fotón:** $E = hf = hc/\lambda$ · $p = E/c = h/\lambda$ · $hc = 1240$ eV·nm · $I = nhf$.
+
+**Cuerpo negro:** $e = \sigma T^4$ · $\lambda_{\text{máx}}T = 2{,}898\times10^{-3}$ m·K · Planck: $I = \frac{2\pi hc^2}{\lambda^5}\frac{1}{e^x - 1}$ con $x = hc/\lambda k_BT$ · $x \ll 1$: Rayleigh-Jeans · $x \gg 1$: Wien.
+
+**Fotoeléctrico:** $K_{\text{máx}} = hf - \phi = eV_s$ · $\lambda_u = hc/\phi$ · lo que se mide es $\phi$ del colector.
+
+**Rayos X:** $\lambda_{\text{mín}} = hc/eV$.
+
+**Compton:** $\lambda' - \lambda_0 = \lambda_C(1 - \cos\theta)$, con $\lambda_C = 0{,}0243$ Å · $\frac{1}{E'} - \frac{1}{E_0} = \frac{1 - \cos\theta}{mc^2}$ · $K_e = E_0 - E'$.
+
+**Par:** $E_\gamma = 2mc^2(1 + m/M)$ · junto a un electrón, $4mc^2$ en el laboratorio y $\frac43mc^2$ en el centro de masa.
+
+**LED:** $h = eV_g\lambda/c$.
+
+**Aniquilación:** mínimo dos fotones · sobre la recta, $E_{1,2} = (E \pm pc)/2$.
+
+**Absorción:** $I = I_0e^{-\mu x}$ · $x_{1/2} = \ln2/\mu$.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Decir que con más intensidad los electrones salen más rápido. Salen **más**, no más rápido.
+- Olvidar que con la misma intensidad y más frecuencia llegan **menos** fotones: la corriente de saturación baja.
+- Dibujar el circuito sin la llave inversora: así no se puede frenar.
+- Usar la fórmula de Compton sin demostrarla cuando la nota lo pide.
+- Escribir $p_ec = K_e$ para el electrón.
+- Decir que el par necesita "exactamente $2mc^2$". Eso es el límite para un tercer cuerpo muy pesado.
+- Confundir $\lambda_{\text{máx}}$ del cuerpo negro (dónde está el pico) con un valor máximo de $\lambda$.
+- Usar el diámetro como si fuera el radio, y °C en lugar de K.
+:::

@@ -1,0 +1,44 @@
+project:
+  type: book
+  execute-dir: project   # los capítulos corren parados en la carpeta del libro
+  output-dir: _book
+  render:
+    - "*.qmd"
+    - "capitulos/*.qmd"
+    - "!capitulos/*.src.qmd"   # fuentes de las pestañas de código, si se usan
+
+book:
+  title: "Física IV"
+  subtitle: "Teoría para el final de electrónicos"
+  date: today
+  date-format: "MMMM YYYY"
+  chapters:
+    - index.qmd
+    - part: "De Newton a los cuantos"
+      chapters:
+        - capitulos/01-dinamica-relativista.qmd
+        - capitulos/02-fotones.qmd
+  appendices:
+    - capitulos/90-machete.qmd
+  search: true
+  page-navigation: true
+
+lang: es
+number-sections: true
+toc: true
+toc-depth: 3
+
+execute:
+  freeze: auto        # solo vuelve a ejecutar los capítulos cuyo .qmd cambió
+  echo: false        # las celdas que muestran su código llevan echo: true
+  warning: false
+
+format:
+  html:
+    html-math-method: mathjax      # por internet; no usar copia local
+    css: soporte/estilo.css
+    theme: cosmo
+    fig-format: svg
+    code-overflow: scroll
+
+jupyter: python3

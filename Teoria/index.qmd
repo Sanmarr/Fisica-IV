@@ -1,0 +1,53 @@
+# Cómo usar este libro {.unnumbered}
+
+Es la teoría de Física IV (93.61, ITBA) para el **final de electrónicos**, el que cambia física nuclear por física estadística. Arranca desde cero: no hace falta acordarse de nada de la cursada. **No** cubre la guía 8 (física nuclear).
+
+| Capítulo | Contenido | Estado |
+|:--|:--|:--|
+| [1 · Dinámica relativista](capitulos/01-dinamica-relativista.qmd) | momento y energía cuando algo va rápido; choques y umbrales | listo |
+| [2 · Fotones](capitulos/02-fotones.qmd) | cuerpo negro, fotoeléctrico, Compton, pares, absorción | listo |
+| 3 · Ondas de materia | De Broglie, Davisson-Germer, incertidumbre | pendiente |
+| 4 · Bohr y rayos X | niveles, correcciones, Franck-Hertz, espectro de RX | pendiente |
+| 5 · Schrödinger en 1D | pozos, escalón, barrera, ecuaciones trascendentes | pendiente |
+| 6 · Operadores | autovalores, superposición, demostraciones | pendiente |
+| 7 · Átomo de hidrógeno y spin | números cuánticos, Zeeman, spin-órbita, láser | pendiente |
+| 8 · Estadística | Maxwell-Boltzmann, Fermi-Dirac, energía de Fermi | pendiente |
+| 9 · Conducción y bandas | modelo clásico y cuántico, conductores, semiconductores | pendiente |
+| 10 · Partículas, lo justo | antipartículas, momento magnético del neutrón | pendiente |
+| [A · Machete](capitulos/90-machete.qmd) | las fórmulas, en tablas | crece con cada unidad |
+
+## Qué tomaron en los finales de electrónicos {.unnumbered}
+
+Son los tres que hay en el material. Los puntos son sobre 10.
+
+| Tema | 10/07/2024 | 12/12/2024 | 10/12/2026 |
+|:--|:-:|:-:|:-:|
+| Relatividad y fotones (1 y 2) | 3 | 2,5 | – |
+| Potenciales en 1D (5) | 2,5 | 3 | 2,5 |
+| Demostraciones de cuántica (5 y 6) | 1,25 | 1,5 | – |
+| Experimentos y rayos X (4) | 1,25 | 1,5 | – |
+| Spin y momento magnético (7) | – | – | 2,5 |
+| Estadística, conducción y bandas (8 y 9) | 2 | 1,5 | 2,5 |
+| Partículas (10) | – | – | 2,5 |
+
+Lo único que apareció en los tres es **un potencial en 1D** y **algo de estadística o conducción**.
+
+Los ejercicios de las guías y los finales van en **otro libro**. Acá hay ejemplos resueltos, intercalados con la explicación, y ningún capítulo termina con ejercicios.
+
+## De dónde sale cada cosa {.unnumbered}
+
+- Las clases manuscritas del profesor (`TeoriaFisica4.pdf`), que marcan qué entra y en qué orden.
+- El libro de la materia: Serway y Jewett, *Física para ciencias e ingeniería*, vol. 2, capítulos 39 a 46. Las figuras que salen de ahí lo dicen en el epígrafe.
+- Las guías de actividades y los finales. Donde encontré un error, está marcado con ⚠️.
+
+::: {.callout-note collapse="true"}
+### Para compilar
+Con todo instalado (ver el `README.md` de la raíz), parado en la carpeta del libro:
+
+```bash
+source .venv/bin/activate
+quarto render
+```
+
+Se abre `_book/index.html`. Solo se vuelven a ejecutar los capítulos cuyo `.qmd` cambió.
+:::
