@@ -1,0 +1,63 @@
+project:
+  type: book
+  execute-dir: project   # los capítulos corren parados en la carpeta del libro
+  output-dir: _book
+  render:
+    - "*.qmd"
+    - "capitulos/*.qmd"
+    - "!capitulos/*.src.qmd"   # fuentes de las pestañas de código, si se usan
+
+book:
+  title: "Física IV"
+  subtitle: "Ejercicios y finales"
+  date: today
+  date-format: "MMMM YYYY"
+  chapters:
+    - index.qmd
+    - part: "Ejercicios"
+      chapters:
+        - capitulos/01-guia-1.qmd
+        - capitulos/02-guia-2.qmd
+        - capitulos/03-guia-3.qmd
+        - capitulos/04-guia-4.qmd
+        - capitulos/05-guia-5.qmd
+        - capitulos/06-guia-6.qmd
+        - capitulos/07-guia-7.qmd
+        - capitulos/08-estadistica.qmd
+    - part: "Finales de electrónicos"
+      chapters:
+        - capitulos/11-electronicos-2024-07.qmd
+        - capitulos/12-electronicos-2024-12.qmd
+        - capitulos/13-electronicos-2026-12.qmd
+    - part: "Finales comunes, sin nuclear"
+      chapters:
+        - capitulos/14-comunes-2021-2023.qmd
+        - capitulos/15-comunes-2024.qmd
+        - capitulos/16-comunes-2025.qmd
+        - capitulos/17-comunes-2026.qmd
+    - part: "Recuperatorios"
+      chapters:
+        - capitulos/18-recuperatorios-2025.qmd
+  search: true
+  page-navigation: true
+
+lang: es
+number-sections: false     # los títulos ya traen su número
+toc: true
+toc-depth: 3
+
+execute:
+  freeze: auto        # solo vuelve a ejecutar los capítulos cuyo .qmd cambió
+  echo: false        # las celdas que muestran su código llevan echo: true
+  warning: false
+
+format:
+  html:
+    html-math-method: mathjax      # por internet; no usar copia local
+    css: soporte/estilo.css
+    include-after-body: soporte/estado-ejercicios.html
+    theme: cosmo
+    fig-format: svg
+    code-overflow: scroll
+
+jupyter: python3

@@ -1,0 +1,286 @@
+---
+title: "Guía 3 · Ondas de materia e incertidumbre"
+subtitle: "Once adicionales y diez del Serway"
+---
+
+La segunda vuelta empieza en la pág. 34 de `Guía 3.pdf`. Si tenés poco tiempo: 1, 5, 7 y 9. La mitad de los "estimar con incertidumbre" de los finales son el 7 con otros números.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| [1 · Neutrones en un cristal](#ej-1) | Bragg y De Broglie | [Unidad 3, ejemplo 2 (Neutrones en un cristal)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-2-neutrones-en-un-cristal) |
+| [2 · Davisson-Germer con 500 eV](#ej-2) | criterio | [Unidad 3, Davisson y Germer: electrones que se difractan](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-davisson) |
+| [3 · La λ cambia adentro](#ej-3) | escalón hacia abajo | [Unidad 3, Davisson y Germer: electrones que se difractan](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-davisson); [Unidad 5, ejemplo 7 (Davisson-Germer como escalón)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-7-davisson-germer-como-escalón) |
+| [4 · Debye-Scherrer](#ej-4) | Bragg con ángulo doble | [Unidad 3, ejemplo 4 (Un haz rápido en un polvo de cristales)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-4-un-haz-rápido-en-un-polvo-de-cristales) |
+| [5 · Una rendija y la incertidumbre](#ej-5) | estimar | [Unidad 3, Estimar con incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-estimar) |
+| [6 · El microscopio](#ej-6) | explicar | [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre) |
+| [7 · Energía mínima al encerrar](#ej-7) | estimar | [Unidad 3, Estimar con incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-estimar); [Unidad 3, ejemplo 6 (Un nucleón en el plomo)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-6-un-nucleón-en-el-plomo) |
+| [8 · El oscilador no se queda quieto](#ej-8) | minimizar | [Unidad 3, ejemplo 8 (El oscilador no se queda quieto)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-8-el-oscilador-no-se-queda-quieto) |
+| [9 · Cinco desigualdades](#ej-9) | propagar incertidumbres | [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre); [Unidad 3, Estimar con incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-estimar) |
+| [10 · Láser pulsado](#ej-10) | $\Delta E\,\Delta t$ | [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre); [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser) |
+| [11 · Medir revoluciones con un láser](#ej-11) | incertidumbre y fotoeléctrico | [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre); [Unidad 2, Efecto fotoeléctrico](../../../Teoria/_book/capitulos/02-fotones.html#sec-fotoelectrico) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## 1 · Neutrones en un cristal {#ej-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 1.** Sobre un cristal cuya distancia entre planos atómicos (plano principal) es $d = 1{,}8$ Å se lleva a cabo una experiencia como la que realizaron Davisson y Germer. Se hacen incidir neutrones térmicos sobre dicho cristal observándose el primer máximo de difracción en $\varphi = 22°$ (el ángulo es medido respecto del plano principal).
+
+a) Calcular la energía cinética de dichos neutrones.
+
+b) Considerar ahora que incide un segundo haz de neutrones térmicos sobre el cristal. Para estos se observa que el segundo máximo de difracción se presenta en $\varphi = 30°$. Calcular la energía cinética de los neutrones que componen el segundo haz.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\lambda = 1{,}35$ Å y $\boxed{K = 0{,}045\ \text{eV} = 7{,}2\times10^{-21}\ \text{J}}$
+
+b) $\lambda = 0{,}90$ Å y $\boxed{K = 0{,}101\ \text{eV} = 1{,}62\times10^{-20}\ \text{J}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, págs. 4 a 6; `Primera Parte/Guía 3.pdf`, pág. 34; `Primera Parte/Exámenes.pdf`, pág. 123 (⚠️).
+
+**📘 Teoría:** [Unidad 3, ejemplo 2 (Neutrones en un cristal)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-2-neutrones-en-un-cristal).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la masa
+**Qué dice** (`Exámenes.pdf`, pág. 123): $K = 82{,}7$ eV. **Qué va:** 0,045 eV. **Por qué:** usa la masa del electrón, y son **neutrones**. Para controlarlo: un neutrón térmico anda por los 0,025 eV.
+:::
+
+## 2 · Davisson-Germer con 500 eV {#ej-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 2.** ¿Consideraría hacer un experimento como el de Davisson-Germer con electrones con energías cinéticas de 500 eV?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+**No conviene**. $\lambda = 0{,}55$ Å queda chica frente a los 2,15 Å del níquel: el primer máximo sale a unos 15°, cerca del haz. Además, con esa energía los electrones penetran, y el experimento es de superficie.
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, pág. 7; `Primera Parte/Guía 3.pdf`, pág. 34; `Primera Parte/Exámenes.pdf`, pág. 123.
+
+**📘 Teoría:** [Unidad 3, Davisson y Germer: electrones que se difractan](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-davisson).
+:::
+
+## 3 · La λ cambia adentro {#ej-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 3.** En el experimento de Davisson-Germer, ¿cómo se puede explicar la diferencia entre la longitud de onda de De Broglie de los electrones incidentes (que viajan hacia el cristal de níquel) con la longitud de onda de De Broglie de los electrones al ingresar al cristal?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Al entrar al metal la energía potencial **baja**, así que la cinética **sube** y $\lambda = h/\sqrt{2mK}$ **se achica**. Es como la refracción de la luz.
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, pág. 8 (⚠️); `Primera Parte/Guía 3.pdf`, pág. 35.
+
+**📘 Teoría:** [Unidad 3, Davisson y Germer: electrones que se difractan](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-davisson); [Unidad 5, ejemplo 7 (Davisson-Germer como escalón)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-7-davisson-germer-como-escalón).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el dibujo
+La pág. 8 compara con la luz y escribe "viaja más lento". Con el **electrón** es al revés: adentro va más **rápido**. Lo que se parece a la luz es que la longitud de onda se achica.
+:::
+
+## 4 · Debye-Scherrer {#ej-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 4.** El método de difracción de electrones más utilizado es el método de Debye-Scherrer. Vinculado con ese método, en la carpeta Complementos de teoría hay dos documentos: una nota técnica clásica (Difracción de electrones-TP) y un PowerPoint con datos experimentales.
+
+a) Con esa información, contestar las preguntas del PowerPoint, realizar los cálculos y gráficos solicitados y escribir una conclusión.
+
+b) Un haz de electrones de 60 keV pasa a través de una hoja policristalina, delgada, de plata. La distancia interatómica de los cristales de plata es de 4,08 Å. Calcular el radio del patrón de difracción de primer orden de los planos principales de Bragg, sobre una pantalla situada a 40 cm detrás de la hoja.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Los documentos no están en la carpeta del proyecto.
+
+b) $\lambda = 0{,}0487$ Å (relativista) y $r = L\tan2\theta \approx \dfrac{L\lambda}{d} = \boxed{0{,}477\ \text{cm}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, págs. 9 y 10 (solo el a). El b está en la Teoría, unidad 3, ejemplo 4.
+
+**📘 Teoría:** [Unidad 3, ejemplo 4 (Un haz rápido en un polvo de cristales)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-4-un-haz-rápido-en-un-polvo-de-cristales).
+:::
+
+## 5 · Una rendija y la incertidumbre {#ej-5 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 5.** Un haz de electrones de longitud de onda $\lambda$ incide normalmente sobre una delgada rendija de ancho $d$. A una distancia $L \gg d$ se ubica una pantalla plana de modo que queda ubicada perpendicular a la dirección inicial de incidencia del haz. Estimar, a partir del principio de incertidumbre, el diámetro que tendrá dicho haz sobre la pantalla en función de los datos: $\lambda$, $d$ y $L$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $\Delta y = d$ y $\Delta p_y = 2p\,\text{sen}\theta$: $\boxed{D \ge \dfrac{\lambda L}{4\pi d}}$. Cuanto más angosta la rendija, más se abre el haz.
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, págs. 11 a 14; `Primera Parte/Guía 3.pdf`, pág. 35; `Primera Parte/Exámenes.pdf`, pág. 123.
+
+**📘 Teoría:** [Unidad 3, Estimar con incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-estimar).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el factor
+Es una **estimación**: si tomás $\Delta p_y = p\,\text{sen}\theta$ sale el doble. La difracción de verdad, con el primer mínimo en $\text{sen}\theta = \lambda/d$, da $D = 2\lambda L/d$. Lo que no cambia es $D \propto \lambda L/d$, y eso es lo que se evalúa.
+:::
+
+## 6 · El microscopio {#ej-6 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 6.** Se pretende determinar la posición y la cantidad de movimiento de un electrón libre. Para ello, se utilizará un microscopio. Analice el proceso de medición involucrado y relaciónelo con el principio de incertidumbre. (Problema de pizarrón de Bohr.)
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+La resolución del microscopio da $\Delta x = \dfrac{\lambda}{2\,\text{sen}\theta}$. El fotón que entra en la lente empuja al electrón con un momento que se desconoce en $\Delta p_x = \dfrac{2h}{\lambda}\text{sen}\theta$. Entonces $\boxed{\Delta x\,\Delta p_x \approx h}$: lo que ganás en uno lo perdés en el otro.
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, págs. 15 a 17; `Primera Parte/Guía 3.pdf`, pág. 36.
+
+**📘 Teoría:** [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre).
+:::
+
+## 7 · Energía mínima al encerrar {#ej-7 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 7.** Un objeto cuántico de masa $m$ se confina a un movimiento unidimensional de longitud $L$. Haciendo uso del principio de incertidumbre, estimar el menor valor de energía cinética (no relativista) que puede tener el objeto cuántico. Considerar que $\Delta x \approx L$ y $\Delta p_x \approx p_x$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{K \ge \dfrac{h^2}{32\pi^2mL^2}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, pág. 18; `Primera Parte/Exámenes.pdf`, pág. 124.
+
+**📘 Teoría:** [Unidad 3, Estimar con incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-estimar); [Unidad 3, ejemplo 6 (Un nucleón en el plomo)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-6-un-nucleón-en-el-plomo).
+:::
+
+## 8 · El oscilador no se queda quieto {#ej-8 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 8.** Un objeto cuántico de masa $m$ realiza un movimiento oscilatorio armónico siendo su frecuencia de oscilación $f = \dfrac{1}{2\pi}\sqrt{\dfrac km}$, donde $k$ es la constante elástica correspondiente. A partir del principio de incertidumbre demostrar que la energía mínima de dicho objeto cuántico es $E_{min} = hf/2$. Considerar que $\Delta p_x \approx p_x$ y que $\Delta x \approx x$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Se minimiza $E(x) = \dfrac{h^2}{32\pi^2mx^2} + \dfrac12kx^2$. El mínimo está en $x^4 = \dfrac{h^2}{16\pi^2km}$ y vale $\boxed{E_{min} = \dfrac{hf}2}$.
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, págs. 19 y 20; `Primera Parte/Guía 3.pdf`, págs. 36 y 37; `Primera Parte/Exámenes.pdf`, pág. 124.
+
+**📘 Teoría:** [Unidad 3, ejemplo 8 (El oscilador no se queda quieto)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-8-el-oscilador-no-se-queda-quieto).
+:::
+
+## 9 · Cinco desigualdades {#ej-9 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 9.** Para demostrar todas las desigualdades que se indican a continuación, utilice el principio de incertidumbre.
+
+a) Un objeto cuántico libre se desplaza a lo largo del eje $x$, siendo $\lambda_{DB}$ su longitud de onda de De Broglie. Demostrar que $\Delta x\,\Delta\lambda_{DB} \ge \lambda_{DB}^2/4\pi$.
+
+b) Un objeto cuántico de masa $m$ ($\Delta m = 0$) se mueve en una circunferencia de radio $R$ ($\Delta R = 0$). Demostrar que $\Delta L\,\Delta\theta \ge h/4\pi$, donde $L$ es el módulo del momento angular y $\theta$ es el ángulo barrido.
+
+c) Un objeto cuántico libre de masa $m$ ($\Delta m = 0$) se desplaza a lo largo del eje $x$ con una velocidad $v$ mucho menor que la de la luz. Demostrar que $\Delta x\,\Delta K \ge hv/4\pi$, donde $K$ es la energía cinética.
+
+d) Un átomo se desexcita emitiendo un fotón de frecuencia $f$. Demostrar que $\Delta f\,\Delta t \ge 1/4\pi$.
+
+e) Considere un fotón de frecuencia $f$. Demostrar que $\Delta f\,\Delta x \ge c/4\pi$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Siempre lo mismo: derivar la relación entre las dos magnitudes, quedarse con el módulo y reemplazar en Heisenberg.
+
+a) $\Delta p = \dfrac{h}{\lambda^2}\Delta\lambda$
+
+b) $\Delta x = R\,\Delta\theta$ y $\Delta p = \Delta L/R$
+
+c) $\Delta K = \dfrac pm\Delta p = v\,\Delta p$
+
+d) $\Delta E = h\,\Delta f$
+
+e) $\Delta p = \dfrac hc\Delta f$
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, págs. 21 a 23; `Primera Parte/Guía 3.pdf`, págs. 37 y 38.
+
+**📘 Teoría:** [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre); [Unidad 3, Estimar con incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-estimar).
+:::
+
+## 10 · Láser pulsado {#ej-10 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 10.** Se desea construir un láser pulsado que emita radiación electromagnética con una longitud de onda central $\lambda_0$ y con una dispersión de longitudes de onda $\Delta\lambda$. A partir del principio de incertidumbre estimar la duración mínima que deberá tener el pulso. ¿Cómo se podría justificar entonces que un láser continuo como el de helio-neón sea más monocromático que uno pulsado?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{\Delta t \ge \dfrac{\lambda_0^2}{4\pi c\,\Delta\lambda}}$. En el continuo $\Delta t \to \infty$ y entonces $\Delta\lambda \to 0$: puede ser casi de un solo color.
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, pág. 24; `Primera Parte/Guía 3.pdf`, pág. 38; `Primera Parte/Exámenes.pdf`, pág. 125.
+
+**📘 Teoría:** [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre); [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser).
+:::
+
+## 11 · Medir revoluciones con un láser {#ej-11 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 3, adicional 11.** Considere un dispositivo para medir la velocidad de rotación del eje de una turbina. El mismo está constituido, esquemáticamente, por un disco solidario al eje, que posee una ranura cuya abertura angular es $\alpha$. Esta permite que, una vez por vuelta, llegue la luz emitida por un láser supuesto monocromático, de longitud de onda $\lambda_0$, a una celda fotoeléctrica cuyo material fotosensible tiene una longitud de onda umbral $\lambda_u$, tal que $\lambda_u > \lambda_0$.
+
+a) Tomando en cuenta la teoría del efecto fotoeléctrico y el principio de incertidumbre, ¿existe algún impedimento, desde un punto de vista teórico, para su funcionamiento a muy altas velocidades? Fundamente su respuesta.
+
+b) Si su respuesta al punto anterior fue afirmativa, encuentre una expresión para la máxima velocidad angular, por encima de la cual este dispositivo puede dejar de funcionar correctamente.
+
+![El dispositivo (figura de la guía).](../soporte/img/g3-11.png){#fig-ranura width=60%}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) **Sí.** La ranura corta la luz en pulsos de $\Delta t = \alpha/\omega$. Si gira muy rápido el pulso es muy corto y $\Delta\lambda$ crece. Cuando $\lambda_0 + \Delta\lambda$ pasa a $\lambda_u$, parte de la luz ya no arranca electrones.
+
+b) $\boxed{\omega_{máx} = \dfrac{4\pi c\,\alpha\,(\lambda_u - \lambda_0)}{\lambda_0^2}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 3.pdf`, págs. 25 y 26; `Primera Parte/Guía 3.pdf`, pág. 39; `Primera Parte/Exámenes.pdf`, pág. 125.
+
+**📘 Teoría:** [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre); [Unidad 2, Efecto fotoeléctrico](../../../Teoria/_book/capitulos/02-fotones.html#sec-fotoelectrico).
+:::
+
+## Del Serway, capítulo 40 {#serway .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Los 10 problemas del libro que pide la guía.** El enunciado completo está en `LibroF4.pdf`, en la página que indica la tabla (es la del PDF, no la impresa). Las resoluciones son de `Guía 3.pdf`; donde hay un guion, no la encontré.
+
+| Nº | Qué pide | Enunciado | Tu resolución |
+|:--|:--|:--|:--|
+| 41 | Microscopio con resolución de $10^{-11}$ m: energía de electrones y de fotones | pág. 74 | págs. 28 y 43 (⚠️ b) |
+| 43 | Davisson-Germer: espaciado del níquel | pág. 74 | págs. 29 y 43 |
+| 45 | Electrones de 20 GeV: $\gamma$, $p$ y $\lambda$ | pág. 74 | págs. 29, 30 y 44 |
+| 47 | Cociente $\lambda_\gamma/\lambda_e$ a igual energía | pág. 74 | págs. 30, 44 y 45 |
+| 49 | Velocidad de fase de una partícula libre no relativista | pág. 74 | pág. 31 |
+| 50 | Velocidad de grupo de una partícula relativista | pág. 74 | págs. 27 y 31 |
+| 55 | Incertidumbre en la posición: electrón y bala | pág. 75 | págs. 31, 32 y 46 |
+| 57 | Incertidumbre en la energía del muón | pág. 75 | págs. 32 y 46 |
+| 68 | Demostrar $\lambda_C/\lambda = \sqrt{(E/m_ec^2)^2 - 1}$ | pág. 76 | pág. 32 |
+| 70 | $\Delta m/m$ del pión neutro | pág. 76 | págs. 32, 33 y 46 |
+
+: {tbl-colwidths="[8,54,18,20]"}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultados
+Los impares son los que publica el libro (`LibroF4.pdf`, págs. 329 a 333); los pares los calculé yo.
+
+- **41.** 14,8 keV; 124 keV
+- **43.** 0,218 nm
+- **45.** $3{,}91\times10^4$; 20,0 GeV/$c$; $6{,}20\times10^{-17}$ m, mucho menor que el núcleo
+- **47.** $\dfrac{\gamma}{\gamma - 1}\dfrac uc$; 1,60; no cambia con un protón; 2000; tiende a 1; tiende a $\infty$
+- **49.** $u/2$, distinta de $u$
+- **50.** $v_g = \dfrac{dE}{dp} = u$
+- **55.** 1,16 mm; $5{,}28\times10^{-32}$ m
+- **57.** $3\times10^{-29}$ J
+- **68.** Demostración.
+- **70.** $2{,}8\times10^{-8}$
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con las resoluciones
+- **41 b** (pág. 43): dice 12,4 eV. Son **124 keV**, como en la pág. 28.
+- **55**: el apéndice del libro da la bala en **mm**, y la cuenta sale en **m** ($5{,}28\times10^{-32}$ m), como en las págs. 32 y 46.
+- **48**: está resuelto en la pág. 45 aunque la guía no lo pide. Es el ejercicio 3 del [recuperatorio plus del 1.er cuatrimestre](18-recuperatorios-2025.qmd#r8-3).
+:::

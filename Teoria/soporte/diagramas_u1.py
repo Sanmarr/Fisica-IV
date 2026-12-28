@@ -197,35 +197,6 @@ def circular():
     return _fin()
 
 
-def neumann():
-    """Selector de velocidades y arco de circunferencia fuera de las placas."""
-    c = Lienzo((-0.6, 11.4), (-2.4, 2.6), 0.66)
-    _campo(c, np.arange(0.2, 8.2, 1.0), (-1.4, 1.4))
-    c.cable((1.2, 0.35), (4.2, 0.35), lw=3)
-    c.cable((1.2, -0.35), (4.2, -0.35), lw=3)
-    c.texto(2.7, 0.75, "$V$ entre placas, separación $d$", fontsize=9)
-    c.cable((0.2, 0), (4.2, 0), color=AZUL, lw=1.8)
-    bola(c, 0.1, 0, "$e^-$", 0.24)
-    r, L = 4.6, 3.6
-    x = np.linspace(0, L, 80)
-    y = -(r - np.sqrt(r ** 2 - x ** 2))
-    c.ax.plot(4.2 + x, y, color=AZUL, lw=1.8)
-    c.cable((4.2, 0), (7.8, 0), color=GRIS, lw=1, ls="--")
-    c.cable((7.8, -2.1), (7.8, 1.8), lw=2.6)
-    c.texto(7.8, 2.15, "placa", fontsize=9)
-    c.flecha((6.0, 0.35), (7.75, 0.35), GRIS, 1)
-    c.flecha((6.0, 0.35), (4.25, 0.35), GRIS, 1)
-    c.texto(6.0, 0.62, "$\\ell$", color=GRIS)
-    c.flecha((8.1, -0.9), (8.1, 0), NARANJA, 1.4)
-    c.flecha((8.1, -0.9), (8.1, y[-1]), NARANJA, 1.4)
-    c.texto(8.4, -0.85, "$y$", color=NARANJA, fontsize=12)
-    c.texto(8.9, 1.3, "adentro: $E$ y $B$", ha="left", fontsize=9)
-    c.texto(8.9, 0.8, "afuera: solo $B$", ha="left", fontsize=9)
-    c.texto(2.7, -0.85, "va derecho", color=AZUL, fontsize=9)
-    c.texto(5.6, -1.0, "arco de radio $r$", color=AZUL, fontsize=9)
-    return _fin()
-
-
 # ---------------------------------------------------------------- choques y desintegraciones
 def choque_pegado():
     c = Lienzo((0, 11.4), (-0.9, 1.3), 0.7)
@@ -260,20 +231,6 @@ def meson():
     c.ax.add_patch(Arc((6, 0), 3.2, 3.2, theta1=-19.4, theta2=0, color=GRIS))
     c.texto(7.85, 0.28, "$\\theta$", fontsize=9)
     c.texto(7.85, -0.28, "$\\theta$", fontsize=9)
-    return _fin()
-
-
-def pion():
-    c = Lienzo((0, 11.4), (-0.9, 1.3), 0.7)
-    bola(c, 2.2, 0, "$\\pi^-$", 0.38)
-    c.texto(2.2, -0.68, "quieto", color=GRIS, fontsize=9)
-    separador(c, 4.4, -0.8, 1.0)
-    foton(c, (7.0, 0), (5.2, 0), "$\\bar{\\nu}$", dy=0.38)
-    bola(c, 8.0, 0, "$\\mu^-$", 0.34, NARANJA, NARANJA_SUAVE)
-    c.flecha((8.4, 0), (9.8, 0), NARANJA, 2)
-    c.texto(9.1, 0.38, "$p_\\mu = p_\\nu$", color=NARANJA)
-    c.texto(2.2, 1.1, "antes", color=GRIS)
-    c.texto(7.6, 1.1, "después", color=GRIS)
     return _fin()
 
 

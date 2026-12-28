@@ -1,0 +1,462 @@
+---
+title: "Guía 2 · Fotones"
+subtitle: "Veinte adicionales y diecinueve del Serway"
+---
+
+Cuerpo negro (1 a 7), fotoeléctrico (8 a 11), pares y aniquilación (12 a 18) y absorción (19 y 20). La segunda vuelta empieza en la pág. 44 de `Guía 2.pdf` y tiene **varios errores de cuenta**: están marcados uno por uno. Si tenés poco tiempo: 8, 9, 14, 17 y 18.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| **Cuerpo negro** | | |
+| [1 · Lo que sale por el agujero](#ej-1) | Planck | [Unidad 2, ejemplo 1 (Lo que sale por el agujero)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-1-lo-que-sale-por-el-agujero) |
+| [2 · Duplicar la radiancia](#ej-2) | Wien y Stefan | [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck) |
+| [3 · El error de Rayleigh-Jeans](#ej-3) | comparar dos fórmulas | [Unidad 2, ejemplo 3 (¿Sirve Rayleigh-Jeans?)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-3-sirve-rayleigh-jeans); [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck) |
+| [4 · ¿Sirve Rayleigh-Jeans?](#ej-4) | cuándo vale la aproximación | [Unidad 2, ejemplo 3 (¿Sirve Rayleigh-Jeans?)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-3-sirve-rayleigh-jeans) |
+| [5 · Una estrella gigante](#ej-5) | Stefan, Wien, Planck | [Unidad 2, ejemplo 2 (Una estrella gigante)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-2-una-estrella-gigante) |
+| [6 · La esfera azul](#ej-6) | Stefan y Wien | [Unidad 2, Cuerpo negro: de dónde sale $h$](../../../Teoria/_book/capitulos/02-fotones.html#sec-cuerpo-negro); [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck) |
+| [7 · De Planck a Wien](#ej-7) | límite de una fórmula | [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck) |
+| **Fotoeléctrico** | | |
+| [8 · Aluminio iluminado](#ej-8) | fotoeléctrico completo | [Unidad 2, ejemplo 4 (Aluminio iluminado)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-4-aluminio-iluminado) |
+| [9 · Dos células](#ej-9) | umbral | [Unidad 2, Efecto fotoeléctrico](../../../Teoria/_book/capitulos/02-fotones.html#sec-fotoelectrico) |
+| [10 · Lo que la célula no ve](#ej-10) | Planck y umbral | [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck); [Unidad 2, Efecto fotoeléctrico](../../../Teoria/_book/capitulos/02-fotones.html#sec-fotoelectrico) |
+| [11 · ¿La función trabajo de quién?](#ej-11) | potencial de contacto | [Unidad 2, ¿La función trabajo de quién?](../../../Teoria/_book/capitulos/02-fotones.html#sec-colector) |
+| **Pares y aniquilación** | | |
+| [12 · Un electrón libre no absorbe](#ej-12) | demostración por el absurdo | [Unidad 2, Efecto Compton](../../../Teoria/_book/capitulos/02-fotones.html#sec-compton) |
+| [13 · En el vacío no hay pares](#ej-13) | demostración por el absurdo | [Unidad 2, En el vacío no se puede](../../../Teoria/_book/capitulos/02-fotones.html#sec-vacio) |
+| [14 · Umbral de pares en dos sistemas](#ej-14) | umbral, Doppler | [Unidad 2, ejemplo 8 (El de recuperatorio: dos sistemas)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-8-el-de-recuperatorio-dos-sistemas); [Unidad 2, Cuánta energía hace falta](../../../Teoria/_book/capitulos/02-fotones.html#sec-umbral-par) |
+| [15 · Un par junto a un núcleo](#ej-15) | conservar $E$ y $p$ | [Unidad 2, Crear y aniquilar pares](../../../Teoria/_book/capitulos/02-fotones.html#sec-pares) |
+| [16 · Por lo menos dos fotones](#ej-16) | demostración por el absurdo | [Unidad 2, Aniquilación: de materia a luz](../../../Teoria/_book/capitulos/02-fotones.html#sec-aniquilacion) |
+| [17 · Antiprotón contra protón](#ej-17) | aniquilación en vuelo | [Unidad 2, Aniquilación: de materia a luz](../../../Teoria/_book/capitulos/02-fotones.html#sec-aniquilacion) |
+| [18 · Un par que viaja junto](#ej-18) | aniquilación en vuelo | [Unidad 2, Aniquilación: de materia a luz](../../../Teoria/_book/capitulos/02-fotones.html#sec-aniquilacion) |
+| **Absorción** | | |
+| [19 · La ley de absorción](#ej-19) | demostración corta | [Unidad 2, Absorción: cuánto frena una pared](../../../Teoria/_book/capitulos/02-fotones.html#sec-absorcion) |
+| [20 · Dos haces en la misma placa](#ej-20) | absorción | [Unidad 2, ejemplo 11 (Dos haces en la misma placa)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-11-dos-haces-en-la-misma-placa) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## 1 · Lo que sale por el agujero {#ej-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 1.** Sobre una de las paredes de un radiador de cavidad se practica un pequeño orificio circular de 1 cm de diámetro. La temperatura de dicha cavidad es 6000 K. Evaluar la potencia $P$ radiada a través del pequeño orificio en el intervalo de longitudes de onda [5500 Å, 5510 Å].
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{P \approx 7{,}5\ \text{W}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 2 (⚠️); `Primera Parte/Guía 2.pdf`, pág. 44 (⚠️).
+
+**📘 Teoría:** [Unidad 2, ejemplo 1 (Lo que sale por el agujero)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-1-lo-que-sale-por-el-agujero).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el radio
+**Qué dice** (págs. 2 y 44): usa $\pi\,(0{,}01\ \text{m})^2$ y llega a 30,15 W. **Qué va:** $\pi\,(0{,}005\ \text{m})^2$ y 7,5 W. **Por qué:** 1 cm es el **diámetro**. El resto está bien; por eso da justo cuatro veces más.
+:::
+
+## 2 · Duplicar la radiancia {#ej-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 2.** La radiancia espectral $I(\lambda, T)$ (intensidad por unidad de longitud de onda) que emite un radiador de cavidad para cierta temperatura es máxima en $\lambda_{máx} = 6500$ Å. Se aumenta la temperatura de dicha cavidad de manera tal que la radiancia $e_{Total}$ (intensidad total emitida por el radiador de cavidad) se duplica. ¿Para qué valor de $\lambda$ la nueva radiancia espectral será máxima?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\lambda' = \dfrac{6500}{\sqrt[4]2} = \boxed{5466\ \text{Å}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 3; `Primera Parte/Guía 2.pdf`, pág. 44.
+
+**📘 Teoría:** [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck).
+:::
+
+## 3 · El error de Rayleigh-Jeans {#ej-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 3.** Un radiador de cavidad tiene un espectro de cuerpo negro a una temperatura de 4000 K. Estimar el error que se comete al calcular $I(\lambda, T)\,d\lambda$ en el rango de longitudes de onda [9,9; 10,1] μm cuando se emplea el modelo de Rayleigh-Jeans.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Rayleigh-Jeans da 2081 W/m² y Planck 1729 W/m²: **un 20 % de más**.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 4; `Primera Parte/Guía 2.pdf`, pág. 45 (⚠️ con error).
+
+**📘 Teoría:** [Unidad 2, ejemplo 3 (¿Sirve Rayleigh-Jeans?)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-3-sirve-rayleigh-jeans); [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la segunda vuelta
+**Qué dice** (pág. 45): $hc/\lambda k_BT = 359\,694$, y de ahí que conviene Wien. **Qué va:** $0{,}36$. **Por qué:** tomó la longitud de onda en picómetros; son **micrómetros**. Con 0,36, que es menor que 1, Rayleigh-Jeans es una aproximación razonable y no un disparate.
+:::
+
+## 4 · ¿Sirve Rayleigh-Jeans? {#ej-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 4.** Un cuerpo negro está a una temperatura $T = 10^6$ K. Se quiere calcular $I(\lambda, T)\,d\lambda$ en un rango de longitudes de onda en el entorno de los 100 nm. ¿Usaría para el cálculo la $I(\lambda, T)$ del modelo de Rayleigh-Jeans?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\dfrac{hc}{\lambda k_BT} = 0{,}144$, bastante menor que 1. **Sí, aceptando un error del 8 %**. Si pedís más precisión, usá Planck.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 5 (concluye que no); `Primera Parte/Guía 2.pdf`, pág. 46 (concluye que podría funcionar).
+
+**📘 Teoría:** [Unidad 2, ejemplo 3 (¿Sirve Rayleigh-Jeans?)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-3-sirve-rayleigh-jeans).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con las dos respuestas
+Las dos páginas hacen la misma cuenta (0,144) y concluyen distinto. Lo que decide es **cuánto error aceptás**: a 100 nm Rayleigh-Jeans se pasa un 7,6 %. En el examen escribí el número y el criterio, no solo "sí" o "no".
+:::
+
+## 5 · Una estrella gigante {#ej-5 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 5.** Una estrella gigante irradia 100 veces la potencia del Sol. La temperatura de su superficie es de 2900 K. Sabiendo que el pico de emisión espectral del Sol está ubicado en $\lambda = 499{,}6$ nm, calcular el radio de la estrella (en función del radio del Sol). Se sabe, además, que esta estrella tiene una densidad de energía de $1{,}4\times10^{-7}$ J/m³ en el rango espectral entre 50 μm y 51 μm. ¿Considera apropiado modelar a la estrella como un cuerpo negro?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$T_\odot = 5800$ K y $\boxed{R = 40\,R_\odot}$. Un cuerpo negro a 2900 K tendría $1{,}47\times10^{-7}$ J/m³ en ese rango, casi lo medido: **sí**, es un buen modelo.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, págs. 6 y 7; `Primera Parte/Guía 2.pdf`, pág. 46 (solo el radio).
+
+**📘 Teoría:** [Unidad 2, ejemplo 2 (Una estrella gigante)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-2-una-estrella-gigante).
+:::
+
+## 6 · La esfera azul {#ej-6 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 6.** Una esfera, de color azul (el color fue determinado en función de la luz blanca que, proveniente de una fuente de luz, la esfera puede dispersar) y radio $r = 2$ cm, está a cierta temperatura y, por lo tanto, emite radiación electromagnética. La intensidad de esta radiación, detectada a 3 m de distancia, es $I_{det} = 100$ mW/m². ¿De qué color se verá a la esfera?
+
+*Nota:* tener presente, en función de la temperatura de la esfera, en qué rango del espectro electromagnético se encuentra la radiación emitida.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$T = 446$ K y $\lambda_{máx} = 6{,}5$ μm: lo que **emite** es infrarrojo y no se ve. **Se ve azul si la iluminan con luz blanca, y negra a oscuras**.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 47; `Primera Parte/Guía 2.pdf`, pág. 8 (⚠️).
+
+**📘 Teoría:** [Unidad 2, Cuerpo negro: de dónde sale $h$](../../../Teoria/_book/capitulos/02-fotones.html#sec-cuerpo-negro); [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la distancia
+**Qué dice** (pág. 8): 478 K. **Qué va:** 446 K, y con $\lambda_{máx} = 6{,}5$ μm. La conclusión es la misma: infrarrojo.
+:::
+
+## 7 · De Planck a Wien {#ej-7 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 7.**
+
+a) Wilhelm Wien, a partir de razonamientos fundamentalmente de termodinámica, obtuvo una función $I(\lambda)$ que describía el espectro de emisión de un cuerpo negro. La curva teórica que surge de este modelo y la experimental presentaban un muy buen ajuste en la región del UV. A partir de la $I(\lambda)$ que obtuvo Planck, obtener la que propuso Wien con su modelo.
+
+b) Considere que un cuerpo negro está a una temperatura de $T = 10^3$ K. Se quiere calcular su densidad de energía en un rango de longitudes de onda en torno de los 300 nm. ¿Usaría para el cálculo la radiancia espectral que se obtiene con el modelo de Wien?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Si $\dfrac{hc}{\lambda k_BT} \gg 1$, el $-1$ no cuenta: $\boxed{I(\lambda) = \dfrac{2\pi hc^2}{\lambda^5}\,e^{-hc/\lambda k_BT}}$
+
+b) $\dfrac{hc}{\lambda k_BT} = 48$: **sí**, el error es despreciable.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, págs. 9 y 10.
+
+**📘 Teoría:** [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck).
+:::
+
+## 8 · Aluminio iluminado {#ej-8 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 8.** Sobre una superficie de aluminio incide luz de longitud de onda $2\times10^{-7}$ m. Se requieren 4,2 eV para extraer un electrón del aluminio. De los fotoelectrones emitidos, ¿cuál será la energía cinética
+
+a) del más rápido;
+
+b) del más lento?
+
+c) ¿Cuál será el potencial de frenado?
+
+d) ¿Cuál es la longitud de onda de corte para el aluminio?
+
+e) Si la intensidad de la luz incidente es de 2 W/m², ¿cuál es el número promedio de fotones por unidad de tiempo y por unidad de superficie que inciden sobre la superficie de aluminio?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{2\ \text{eV}}$
+
+b) $\boxed{0}$
+
+c) $\boxed{2\ \text{V}}$
+
+d) $\boxed{2952\ \text{Å}}$
+
+e) $\boxed{2{,}01\times10^{18}\ \text{fotones/m}^2\text{s}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, págs. 14 y 15; `Primera Parte/Guía 2.pdf`, pág. 48.
+
+**📘 Teoría:** [Unidad 2, ejemplo 4 (Aluminio iluminado)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-4-aluminio-iluminado).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la velocidad
+**Qué dice** (pág. 48): $v = 7{,}64\times10^{-25}$ m/s para el electrón de 2 eV. **Qué va:** $8{,}4\times10^5$ m/s. Ese $10^{-25}$ es el momento, en kg m/s. La velocidad no la piden, así que no cambia nada.
+:::
+
+## 9 · Dos células {#ej-9 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 9.** Luz de longitud de onda 4500 Å incide sobre dos células fotoeléctricas denominadas 1 y 2. La longitud de onda umbral de la célula 1 es 6000 Å. La función trabajo de la célula 2 es el doble de la correspondiente a la célula 1. Calcular el potencial de frenado para ambas células fotoeléctricas.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Célula 1: $\boxed{V_s = 0{,}69\ \text{V}}$. Célula 2: $\varphi = 4{,}13$ eV y el fotón trae 2,76 eV: **no emite**, así que no hay potencial de frenado.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 16.
+
+**📘 Teoría:** [Unidad 2, Efecto fotoeléctrico](../../../Teoria/_book/capitulos/02-fotones.html#sec-fotoelectrico).
+:::
+
+## 10 · Lo que la célula no ve {#ej-10 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 10.** La radiación emitida por un cuerpo negro a $T = 2900$ K es detectada con una célula fotoeléctrica (función trabajo 0,124 eV). Estimar la intensidad de radiación que la celda no es capaz de detectar por tener una función trabajo no nula.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+No detecta $\lambda > hc/\varphi = 10$ μm. Integrando Rayleigh-Jeans desde ahí: $\dfrac{2\pi ck_BT}{3\lambda_c^3} = \boxed{2{,}5\times10^4\ \text{W/m}^2}$, el 0,6 % del total.
+
+Es una **estimación**: con Planck, integrando con la computadora, da $2{,}1\times10^4$ W/m².
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 17; `Primera Parte/Guía 2.pdf`, pág. 49.
+
+**📘 Teoría:** [Unidad 2, Tres fórmulas para una curva](../../../Teoria/_book/capitulos/02-fotones.html#sec-planck); [Unidad 2, Efecto fotoeléctrico](../../../Teoria/_book/capitulos/02-fotones.html#sec-fotoelectrico).
+:::
+
+## 11 · ¿La función trabajo de quién? {#ej-11 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 11.** Considerar el circuito clásico que se utiliza para el experimento del efecto fotoeléctrico. Lo que se termina calculando experimentalmente, ¿es la función trabajo del emisor o del colector?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+La del **colector**. Emisor y colector están unidos por un cable, y la diferencia de potencial de contacto entre los dos metales hace que la del emisor se cancele: $eV_s = hf - \varphi_{col}$.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 18 (dice colector, con otra justificación); el razonamiento de la cátedra está en la resolución del [15/07/2026, ejercicio 3](17-comunes-2026.qmd#f260715-3).
+
+**📘 Teoría:** [Unidad 2, ¿La función trabajo de quién?](../../../Teoria/_book/capitulos/02-fotones.html#sec-colector).
+:::
+
+## 12 · Un electrón libre no absorbe {#ej-12 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 12.** Demostrar que un electrón libre no puede absorber un fotón.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Conservar $E$ da $E_\gamma = K$. Conservar $p$ da $E_\gamma = \sqrt{K^2 + 2Kmc^2}$. Las dos juntas solo valen si $K = 0$, o sea **si no había fotón**.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 19.
+
+**📘 Teoría:** [Unidad 2, Efecto Compton](../../../Teoria/_book/capitulos/02-fotones.html#sec-compton).
+:::
+
+## 13 · En el vacío no hay pares {#ej-13 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 13.** Un fotón gamma puede crear un par electrón-positrón. Demostrar que, sin la presencia de un tercer cuerpo, el proceso no es posible (esto significa que un fotón no puede producir un par partícula-antipartícula en el vacío).
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Se llega a $m^2c^4 = 0$, que es **absurdo**. El tercer cuerpo hace falta para llevarse el momento.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 20.
+
+**📘 Teoría:** [Unidad 2, En el vacío no se puede](../../../Teoria/_book/capitulos/02-fotones.html#sec-vacio).
+:::
+
+## 14 · Umbral de pares en dos sistemas {#ej-14 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 14. También en el recuperatorio plus del 2.º cuatrimestre de 2025.** Un fotón gamma puede crear un par electrón-positrón: a) en la vecindad de un electrón en reposo; b) en la vecindad de un núcleo. Demostrar que la energía umbral es: a) $4mc^2$ y b) aproximadamente $2mc^2$. c) Calcular la energía del fotón para producir un par electrón-positrón en presencia de un electrón en el sistema centro de masa. ¿Cómo se relacionan las respuestas a y c?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{4mc^2 = 2{,}044\ \text{MeV}}$
+
+b) $2mc^2\left(1 + \dfrac{m}{M}\right) \approx \boxed{2mc^2 = 1{,}022\ \text{MeV}}$
+
+c) $\boxed{\tfrac43mc^2}$. Se relacionan por el **Doppler** relativista: es el mismo fotón visto desde un sistema que se mueve a $0{,}8c$, y $\sqrt{1{,}8/0{,}2} = 3$.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, págs. 21 a 25 (dos veces); `Primera Parte/Guía 2.pdf`, págs. 49 y 50.
+
+**📘 Teoría:** [Unidad 2, ejemplo 8 (El de recuperatorio: dos sistemas)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-8-el-de-recuperatorio-dos-sistemas); [Unidad 2, Cuánta energía hace falta](../../../Teoria/_book/capitulos/02-fotones.html#sec-umbral-par).
+:::
+
+## 15 · Un par junto a un núcleo {#ej-15 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 15.** Un par electrón-positrón se produce en presencia de un núcleo (inicialmente en reposo), de modo que el positrón está en reposo y el electrón tiene una energía cinética de 1 MeV moviéndose en la dirección de vuelo del fotón productor. Si se desprecia la energía cinética transferida al núcleo, encontrar la energía del fotón incidente y la cantidad de movimiento transferida al núcleo.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{E_\gamma = 2{,}02\ \text{MeV}}$ y $\boxed{p_N = 0{,}60\ \text{MeV}/c}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 26.
+
+**📘 Teoría:** [Unidad 2, Crear y aniquilar pares](../../../Teoria/_book/capitulos/02-fotones.html#sec-pares).
+:::
+
+## 16 · Por lo menos dos fotones {#ej-16 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 16.** Demostrar que en la aniquilación de un par electrón-positrón se pueden producir al menos dos fotones.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+En el centro de masa el momento total es 0. Un solo fotón tendría $p = E/c \ne 0$: **absurdo**. Con dos, opuestos y de igual energía, cierra.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 27.
+
+**📘 Teoría:** [Unidad 2, Aniquilación: de materia a luz](../../../Teoria/_book/capitulos/02-fotones.html#sec-aniquilacion).
+:::
+
+## 17 · Antiprotón contra protón {#ej-17 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 17.** Un antiprotón que tiene una energía cinética de 2/3 GeV choca con otro protón que se encuentra en reposo en el laboratorio. Se aniquilan, dando lugar a dos fotones, que se mueven en la misma dirección que la del antiprotón incidente, pero en sentidos opuestos. La energía en reposo del protón y antiprotón es aproximadamente de 1 GeV. Calcular las energías que poseen los fotones.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{2\ \text{GeV}}$ hacia adelante y $\boxed{\tfrac23\ \text{GeV}}$ hacia atrás.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 28; `Finales.pdf`, págs. 79 y 80 (con una segunda parte: los mismos fotones vistos desde otro sistema).
+
+**📘 Teoría:** [Unidad 2, Aniquilación: de materia a luz](../../../Teoria/_book/capitulos/02-fotones.html#sec-aniquilacion).
+:::
+
+## 18 · Un par que viaja junto {#ej-18 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 18.** Un electrón y un positrón que viajan juntos en la misma dirección y sentido a $0{,}866c$ se aniquilan. Calcular:
+
+a) las longitudes de onda de los dos fotones producidos si ambos se mueven a lo largo de la línea de movimiento del par original;
+
+b) las energías de los dos fotones y el ángulo de dispersión, si los fotones producidos forman ángulos de dispersión iguales.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{6{,}5\times10^{-3}\ \text{Å}}$ y $\boxed{9{,}05\times10^{-2}\ \text{Å}}$
+
+b) $\boxed{1{,}022\ \text{MeV}}$ cada uno, a $\boxed{30°}$.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, págs. 29 y 30.
+
+**📘 Teoría:** [Unidad 2, Aniquilación: de materia a luz](../../../Teoria/_book/capitulos/02-fotones.html#sec-aniquilacion).
+:::
+
+## 19 · La ley de absorción {#ej-19 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 19.** Un haz paralelo y monocromático de rayos X incide perpendicularmente sobre la superficie de un material de espesor $x$. Si la intensidad de los rayos X que inciden sobre la superficie es $I_0$ y $\mu$ es el coeficiente de absorción lineal del material, demostrar que la intensidad de los rayos X que atraviesan la superficie sigue la ley $I = I_0e^{-\mu x}$. ¿A qué se llama espesor hemirreductor?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Cada capa se lleva una fracción fija: $dI = -\mu I\,dx$, y se integra. El hemirreductor es el espesor que deja pasar **la mitad**: $\boxed{x_{1/2} = \dfrac{\ln2}{\mu}}$.
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 36.
+
+**📘 Teoría:** [Unidad 2, Absorción: cuánto frena una pared](../../../Teoria/_book/capitulos/02-fotones.html#sec-absorcion).
+:::
+
+## 20 · Dos haces en la misma placa {#ej-20 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 2, adicional 20.** Sobre un material inciden dos radiaciones de rayos X de igual intensidad, una de 0,3 Å ($\mu_a = 0{,}3$ mm⁻¹) y otra de $0{,}5\times10^{-10}$ m ($\mu_b = 0{,}72$ mm⁻¹). Hallar el espesor del material, si en la radiación emergente el haz de rayos X de $0{,}3\times10^{-10}$ m tiene doble intensidad que el haz de 0,5 Å.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$x = \dfrac{\ln2}{\mu_b - \mu_a} = \boxed{1{,}65\ \text{mm}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 2.pdf`, pág. 37.
+
+**📘 Teoría:** [Unidad 2, ejemplo 11 (Dos haces en la misma placa)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-11-dos-haces-en-la-misma-placa).
+:::
+
+## Del Serway, capítulo 40 {#serway .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Los 19 problemas del libro que pide la guía.** El enunciado completo está en `LibroF4.pdf`, en la página que indica la tabla (es la del PDF, no la impresa). Las resoluciones son de `Guía 2.pdf`; donde hay un guion, no la encontré.
+
+| Nº | Qué pide | Enunciado | Tu resolución |
+|:--|:--|:--|:--|
+| 3 | Rayo ($10^4$ K) y explosión nuclear ($10^7$ K): $\lambda_{máx}$ y región | pág. 71 | págs. 11 y 53 |
+| 5 | Fotones por segundo que entran al ojo | pág. 72 | pág. 53 (⚠️ pág. 11) |
+| 7 | Temperatura de Betelgeuse (970 nm) y de Rigel (145 nm) | pág. 72 | pág. 12 |
+| 11 | Fotones por segundo que salen del orificio de un horno a 7500 K | pág. 72 | pág. 12 |
+| 14 | De Planck a Rayleigh-Jeans | pág. 72 | pág. 13 |
+| 17 | Molibdeno ($\varphi = 4{,}20$ eV): corte y potencial de frenado | pág. 72 | pág. 31 |
+| 19 | Función trabajo con luz verde; frenado con amarilla | pág. 72 | pág. 31 |
+| 20 | Litio, berilio y mercurio con 400 nm | pág. 72 | pág. 31 |
+| 23 | Carga que adquiere una esfera de cobre con UV | pág. 73 | págs. 32 y 54 |
+| 25 | Corrimiento Compton a 55° | pág. 73 | pág. 32 |
+| 27 | Compton a 180° con 0,110 nm | pág. 73 | pág. 32 (⚠️) |
+| 29 | Ángulo para que el electrón se lleve lo mismo que el fotón | pág. 73 | pág. 33 (⚠️ págs. 54 y 55) |
+| 33 | Compton a 37° con 300 keV | pág. 73 | págs. 34 y 35 |
+| 35 | Fotón incidente a partir de la rapidez del electrón | pág. 73 | pág. 34 (solo a) |
+| 37 | Qué radiación es ionizante | pág. 73 | pág. 38 |
+| 64 | Deducir la fórmula de Compton | pág. 75 | págs. 38 y 39 |
+| 65 | $\varphi$, $h/e$ y corte a partir de un gráfico | pág. 75 | pág. 40 (⚠️ $h/e$) |
+| 75 | De Planck a Stefan | pág. 76 | págs. 41 y 55 |
+| 76 | De Planck a Wien | pág. 76 | pág. 42 (planteo) y 56 |
+
+: {tbl-colwidths="[8,54,18,20]"}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultados
+Los impares son los que publica el libro (`LibroF4.pdf`, págs. 329 a 333); los pares los calculé yo.
+
+- **3.** $\sim10^{-7}$ m, ultravioleta; $\sim10^{-10}$ m, rayos X y gamma
+- **5.** 5710
+- **7.** 2990 K; 20 000 K
+- **11.** $1{,}30\times10^{15}$ por segundo
+- **14.** Demostración: $e^x - 1 \approx x$.
+- **17.** 295 nm y 1,02 PHz; 2,69 V
+- **19.** 1,89 eV; 0,216 V
+- **20.** Solo el litio: 0,8 eV.
+- **23.** $8{,}34\times10^{-12}$ C
+- **25.** $1{,}04\times10^{-3}$ nm
+- **27.** 22,1 keV/$c$; 478 eV
+- **29.** 70,0°
+- **33.** $4{,}89\times10^{-4}$ nm; 268 keV; 31,8 keV
+- **35.** 0,101 nm; 80,8°
+- **37.** $\lambda < 124$ nm: ultravioleta lejano, X y gamma
+- **64.** Demostración.
+- **65.** 1,7 eV; $4{,}2\times10^{-15}$ V s; 730 nm
+- **75.** $\sigma = \dfrac{2\pi^5k_B^4}{15c^2h^3} = 5{,}67\times10^{-8}$ W/m²K⁴
+- **76.** $\lambda_{máx}T = \dfrac{hc}{4{,}965\,k_B} = 2{,}898\times10^{-3}$ m K
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con las resoluciones
+- **5** (pág. 11): da 22 853 fotones porque usa el diámetro de la pupila como radio. La pág. 53 lo corrige: 5713.
+- **27** (pág. 32): dice $p = 477$ eV/$c$. Son **22,1 keV/$c$**: en el choque hacia atrás los momentos se **suman**, $p_e = (E + E')/c$.
+- **29** (págs. 54 y 55): da 33,6° porque toma 0,0016 nm como la longitud de onda del fotón **dispersado**. Es la del incidente; va 70°, como en la pág. 33.
+- **33** (pág. 34): "31,544 keV + 0,511 eV" tiene mal la unidad: son 511 keV. La energía cinética, 31,8 keV en el libro, está bien salvo redondeo.
+- **65** (pág. 40): quedó con "no da". La pendiente se lee entre dos puntos de la recta; multiplicar un solo punto por su frecuencia no alcanza.
+:::

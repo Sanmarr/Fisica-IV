@@ -1,0 +1,389 @@
+---
+title: "Conducción y bandas"
+subtitle: "Por qué el cobre conduce, el vidrio no, y el silicio depende"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import numpy as np
+import diagramas_u9 as D9
+```
+
+Al terminar esta unidad vas a poder:
+
+- deducir la conductividad de un metal con el modelo clásico;
+- decir qué explica ese modelo y, sobre todo, **en qué falla**;
+- contar qué se le cambia para arreglarlo con mecánica cuántica;
+- explicar de dónde salen las bandas de energía;
+- definir conductor, aislante y semiconductor según la teoría de bandas.
+
+```{python}
+#| label: fig-mapa-u9
+#| fig-cap: "El recorrido. En naranja, lo que se tomó en los finales de electrónicos."
+D9.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+| Dónde | Qué | Puntos |
+|:--|:--|:-:|
+| **Electrónicos**, 10/12/2026, ej. 2a | modelo clásico: conductividad, qué explica, qué fallas tiene | 1,5 |
+| **Electrónicos**, 10/12/2026, ej. 2b | qué es un conductor según la teoría de bandas | 1 |
+| **Electrónicos**, 10/07/2024, ej. 4a | caracterizar a un semiconductor según la teoría de bandas | 1 |
+
+Es de lo más rendidor del programa: **dos de los tres finales de electrónicos** lo tomaron, y son respuestas que se pueden llevar preparadas. Hay una para cada pregunta: [conducción](#sec-respuesta-drude), [conductor](#sec-tres) y [semiconductor](#sec-semiconductor).
+:::
+
+**En el libro (Serway):** secciones 43.4 a 43.7, y 27.3 para el modelo clásico. En clase, la 17 y la 18.
+
+## El modelo clásico {#sec-drude}
+
+### Lo que hay que explicar: la ley de Ohm
+
+Dentro de un material, la ley de Ohm se escribe punto a punto:
+
+$$
+\boxed{\vec J = \sigma\,\vec E}
+$$
+
+| Símbolo | Qué es | Unidad |
+|:--|:--|:--|
+| $J$ | densidad de corriente, $I/A$ | A/m² |
+| $E$ | campo eléctrico | V/m |
+| $\sigma$ | **conductividad** | (Ω·m)⁻¹ |
+| $\rho = 1/\sigma$ | resistividad | Ω·m |
+
+Es la $V = IR$ de siempre, con $R = \rho L/A$. Lo que sigue es deducir $\sigma$ a partir de lo que hacen los electrones.
+
+### Las hipótesis (Drude, 1900)
+
+1. Cada átomo del metal suelta uno o dos electrones, que quedan **libres**. Forman un **gas de electrones** que se mueve entre los iones de la red.
+2. Es un gas **clásico**: cumple Maxwell-Boltzmann. Los electrones van en todas las direcciones con rapidez $v_{rms} = \sqrt{3k_BT/m}$.
+3. Chocan contra los iones. Entre choque y choque recorren en promedio $L$, el **camino libre medio**, en un tiempo $\tau$, el **tiempo libre medio**: $L = v_{rms}\,\tau$.
+4. Después de cada choque salen para cualquier lado: **se olvidan** de la velocidad que traían.
+
+```{python}
+#| label: fig-caminata
+#| fig-cap: "Sin campo, los choques lo llevan de un lado a otro y en promedio no avanza. Con campo, cada tramo se tuerce un poco y aparece una deriva, contraria a E porque la carga es negativa."
+D9.caminata()
+```
+
+### Deducción de la conductividad {#sec-deduccion-sigma}
+
+**Paso 1. Corriente y velocidad de deriva.** En un tiempo $\Delta t$ cruzan una sección $A$ los electrones que están a menos de $v_d\Delta t$. Son $n\,A\,v_d\Delta t$, con $n$ electrones libres por unidad de volumen:
+
+$$
+\boxed{J = n\,e\,v_d}
+$$
+
+**Paso 2. La aceleración.** Entre choques, la única fuerza es la eléctrica: $a = \dfrac{eE}{m}$.
+
+**Paso 3. El promedio.** La velocidad después de un tiempo $t$ sin chocar es $\vec v = \vec v_i + \vec a\,t$. Promediá sobre todos los electrones. $\langle\vec v_i\rangle = 0$, porque salen para cualquier lado, y $\langle t\rangle = \tau$. Lo que queda es la **velocidad de deriva**:
+
+$$
+v_d = a\,\tau = \frac{eE}{m}\,\tau
+$$
+
+```{python}
+#| label: fig-diente
+#| fig-cap: "Un electrón: el campo lo acelera, el choque lo reinicia. El promedio no es cero, y es proporcional al campo."
+D9.diente()
+```
+
+**Paso 4. Reemplazar.** Con $\tau = L/v_{rms}$:
+
+$$
+J = n\,e\cdot\frac{eE\tau}{m} = \underbrace{\frac{n\,e^2\,\tau}{m}}_{\sigma}\,E \quad\Longrightarrow\quad \boxed{\sigma = \frac{n\,e^2\,\tau}{m} = \frac{n\,e^2L}{m\,v_{rms}} = \frac{n\,e^2L}{\sqrt{3\,m\,k_BT}}}
+$$
+
+$\sigma$ **no depende de $E$**: por eso $J$ es proporcional a $E$. **Salió la ley de Ohm.**
+
+En el lenguaje de los circuitos: el choque es un rozamiento. El electrón no acelera para siempre, llega a una velocidad límite, y la energía que gana del campo se la deja a la red. Eso es el efecto Joule.
+
+### Ejemplo 1 · El modelo contra el experimento {.unnumbered}
+
+*Ejemplo 12.1 de clase.* Un alambre de cobre de 2 mm × 2 mm lleva 10 A a 300 K. Tomá un electrón libre por átomo, y como camino libre medio la distancia entre átomos, 2,6 Å. **a)** Compará $v_{rms}$ con $v_d$. **b)** Hallá $\tau$. **c)** Hallá $\sigma$ y comparala con la medida, $59\times10^6$ (Ω·m)⁻¹.
+
+**a)** Térmica: $v_{rms} = \sqrt{3k_BT/m} = 1{,}17\times10^5$ m/s, de la unidad 8.
+
+De deriva: con $J = \dfrac{10}{4\times10^{-6}} = 2{,}5\times10^6$ A/m² y $n = 8{,}49\times10^{28}$ m⁻³,
+
+$$
+v_d = \frac{J}{ne} = \frac{2{,}5\times10^6}{8{,}49\times10^{28}\cdot1{,}6\times10^{-19}} = \boxed{1{,}84\times10^{-4}\ \text{m/s}}
+$$
+
+¡0,18 mm **por segundo**! La térmica es 600 millones de veces mayor. La deriva es un temblor apenas perceptible en el promedio. La lámpara se prende enseguida porque lo que viaja rápido es el campo, no los electrones.
+
+**b)** $\tau = \dfrac{L}{v_{rms}} = \dfrac{2{,}6\times10^{-10}}{1{,}17\times10^5} = \boxed{2{,}2\times10^{-15}\ \text{s}}$
+
+**c)** $\sigma = \dfrac{ne^2\tau}{m} = \dfrac{8{,}49\times10^{28}\cdot(1{,}6\times10^{-19})^2\cdot2{,}2\times10^{-15}}{9{,}11\times10^{-31}} = \boxed{5{,}3\times10^6\ (\Omega\text{·m})^{-1}}$
+
+**Da unas 11 veces menos que la medida.**
+
+### Las fallas
+
+```{python}
+#| label: fig-resistividad
+#| fig-cap: "El modelo dice que ρ crece como la raíz de T, porque v_rms crece así. Lo que se mide en un metal, cerca de temperatura ambiente, es una recta."
+D9.resistividad()
+```
+
+### La respuesta para el examen {#sec-respuesta-drude}
+
+*Final de **electrónicos** del 10/12/2026, ejercicio 2a (1,5 puntos).* "Explicar la conducción en metales con el modelo clásico, obtener una expresión de la conductividad, qué explica y qué fallas tiene."
+
+La explicación son las cuatro hipótesis, y la expresión, los cuatro pasos de arriba. Lo que falta:
+
+| | |
+|:--|:--|
+| ✔ **Explica** | la **ley de Ohm**: $\sigma$ no depende de $E$ |
+| ✔ **Explica** | que haya resistencia y efecto Joule: los choques |
+| ✘ **Falla 1** | el **valor**: con $L$ igual a la distancia entre átomos da unas 10 veces menos que lo medido |
+| ✘ **Falla 2** | la **temperatura**: predice $\rho \propto \sqrt T$ y se mide $\rho = \rho_0[1 + \alpha(T - T_0)]$, lineal |
+| ✘ **Falla 3** | el **calor específico**: los electrones deberían aportar $\frac32k_B$ cada uno, y casi no aportan |
+| ✘ **Falla 4** | no dice por qué unos materiales conducen y otros no |
+
+**¿Por qué falla?** Porque trata a los electrones como bolitas clásicas. Son fermiones y son ondas.
+
+## El arreglo cuántico {#sec-cuantico}
+
+La fórmula $\sigma = \dfrac{ne^2L}{m\,v}$ **se conserva**. Lo que cambia es qué se pone en $v$ y en $L$.
+
+**Cambio 1: la velocidad.** Por la exclusión, solo los electrones cercanos a $E_F$ tienen adónde moverse. Son los que conducen, y su velocidad es la **de Fermi**, no la térmica:
+
+$$
+v_{rms} \;\longrightarrow\; v_F = 1{,}57\times10^6\ \text{m/s (cobre)} \qquad\qquad \boxed{\sigma = \frac{n\,e^2L}{m\,v_F}}
+$$
+
+Es 13 veces mayor. ¡Solo con esto la conductividad da **peor**! Con $L = 2{,}6$ Å quedaría unas 150 veces por debajo de la medida.
+
+**Cambio 2: el camino libre medio.** El electrón es una **onda**, y una onda atraviesa una red perfecta sin desviarse. No choca contra cada ion. Lo dispersa lo que **rompe la regularidad**:
+
+- las **vibraciones** de la red (los cuantos de esas vibraciones se llaman **fonones**);
+- las **impurezas** y los **defectos** del cristal.
+
+Por eso $L$ es mucho mayor que la distancia entre átomos.
+
+### Ejemplo 2 · El camino libre medio de verdad {.unnumbered}
+
+*De clase.* Con la conductividad medida del cobre, ¿cuánto vale $L$? ¿Y $\tau$?
+
+$$
+L = \frac{m\,v_F\,\sigma}{n\,e^2} = \frac{9{,}11\times10^{-31}\cdot1{,}57\times10^6\cdot5{,}9\times10^7}{8{,}49\times10^{28}\cdot(1{,}6\times10^{-19})^2} = 3{,}9\times10^{-8}\ \text{m} = \boxed{390\ \text{Å}}
+$$
+
+$$
+\tau = \frac{L}{v_F} = \boxed{2{,}5\times10^{-14}\ \text{s}}
+$$
+
+**El electrón pasa por delante de unos 150 átomos sin enterarse.**
+
+**Y la temperatura también se arregla.** $v_F$ casi no depende de $T$. Lo que cambia es $L$: a más temperatura, más vibran los iones y más dispersan. La cantidad de fonones crece en proporción a $T$, así que $L \propto 1/T$ y $\rho \propto T$. **Lineal**, como se mide.
+
+Quedan sin explicar los aislantes. Para eso hacen falta las bandas.
+
+| | Clásico | Cuántico |
+|:--|:--|:--|
+| El electrón es | una bolita | una onda y un fermión |
+| Estadística | Maxwell-Boltzmann | Fermi-Dirac |
+| ¿Quiénes conducen? | todos | los cercanos a $E_F$ |
+| Velocidad | $v_{rms} = 1{,}2\times10^5$ m/s | $v_F = 1{,}6\times10^6$ m/s |
+| Choca contra | cada ion | vibraciones, impurezas, defectos |
+| $L$ en el cobre | 2,6 Å | 390 Å |
+| $\rho(T)$ | $\sqrt T$ ✘ | lineal ✔ |
+
+## De niveles a bandas {#sec-bandas}
+
+### Muchos átomos juntos
+
+Un átomo aislado tiene niveles de energía bien separados. ¿Qué pasa al acercar dos? Los electrones de uno sienten al otro. Por exclusión, no pueden quedar los dos en el mismo estado del sistema, y **cada nivel se separa en dos**. (Es lo que le pasa a dos circuitos LC iguales al acoplarlos: la resonancia se parte en dos.)
+
+Con $N$ átomos, cada nivel se separa en $N$. En un sólido hay $10^{23}$, metidos en unos pocos eV. Quedan tan juntos que forman una **banda continua**.
+
+```{python}
+#| label: fig-bandas-n
+#| fig-cap: "Dos niveles de un átomo, y cómo se abren al sumar átomos."
+D9.bandas_n()
+```
+
+- **Banda permitida:** energías que un electrón puede tener.
+- **Banda prohibida** o brecha (*gap*): energías que ningún electrón del cristal puede tener.
+
+Cuánto se abre depende de la distancia. Los electrones de afuera se superponen mucho, y sus bandas son anchas. Los de adentro casi no se enteran.
+
+```{python}
+#| label: fig-separacion
+#| fig-cap: "Esquema: lejos, son niveles atómicos. Al acercarse se ensanchan en bandas. En algunos materiales llegan a superponerse."
+D9.separacion()
+```
+
+El mismo resultado sale por el otro camino: resolver Schrödinger con un **potencial periódico**, el que forman los iones en fila. Las ondas de ciertas energías se reflejan en cada ion y se anulan, como en la ley de Bragg. Esas son las prohibidas. La cátedra lo menciona pero no lo pide.
+
+### La clave: una banda llena no conduce
+
+Conducir es que el campo le dé a los electrones **un poquito** de energía. Para aceptarla, el electrón necesita un **estado vacío apenas más arriba**.
+
+- En una banda **a medio llenar**, el vacío está ahí nomás. Hay corriente.
+- En una banda **llena**, no hay ninguno. Por cada electrón que va para un lado hay otro que va para el otro, y no se puede cambiar el reparto. **La corriente es cero**, por más electrones que haya.
+
+Una botella llena hasta el tope, inclinada: el agua no se mueve. Con un poco de aire, sí.
+
+**¿Cuánto es "un poquito"?** Un campo le entrega al electrón, entre choques, una energía muchísimo menor que 1 eV. No alcanza para saltar una brecha.
+
+## Conductor, aislante, semiconductor {#sec-tres}
+
+La banda llena de más arriba es la **banda de valencia**. La que le sigue, vacía o a medio llenar, es la **banda de conducción**. La distancia entre las dos es la brecha, $E_g$.
+
+```{python}
+#| label: fig-tres
+#| fig-cap: "Lo que decide es cuánto está llena la última banda, y qué tan lejos está la siguiente."
+D9.tres_materiales()
+```
+
+| | Conductor | Aislante | Semiconductor |
+|:--|:--|:--|:--|
+| Última banda a 0 K | **a medio llenar**, o superpuesta con otra vacía | llena | llena |
+| Brecha $E_g$ | no importa | grande, 5 a 10 eV | **chica, ~1 eV** |
+| Portadores a 300 K | ~10²⁸ m⁻³ | casi ninguno | algunos (~10¹⁶ m⁻³ en Si puro) |
+| Al calentar | conduce **peor** | — | conduce **mejor** |
+| Ejemplos | Cu, Na, Al | diamante, vidrio | Si, Ge, GaAs |
+
+### ¿Qué es un conductor?
+
+*Final de **electrónicos** del 10/12/2026, ejercicio 2b (1 punto).*
+
+> Es un material cuya banda ocupada de mayor energía está **parcialmente llena** (o llena, pero **superpuesta** con una banda vacía). El nivel de Fermi queda **dentro** de una banda permitida. Por eso hay estados vacíos inmediatamente por encima de los ocupados, y un campo eléctrico, por pequeño que sea, puede dar a los electrones cercanos a $E_F$ la energía para pasar a ellos. Se mueven y hay corriente.
+
+Los dos casos, con ejemplos:
+
+- **Sodio:** su último electrón es uno solo en 3s. La banda 3s tiene lugar para dos por átomo: queda **por la mitad**.
+- **Magnesio:** tiene dos electrones 3s, así que la banda 3s estaría llena y debería ser aislante. No lo es porque la 3p, vacía, se **superpone** con ella.
+
+### ¿Qué es un semiconductor? {#sec-semiconductor}
+
+*Final de **electrónicos** del 10/07/2024, ejercicio 4a (1 punto).*
+
+> Es un material que a 0 K tiene la banda de valencia **llena** y la de conducción **vacía**, como un aislante, pero con una brecha **pequeña**, del orden de 1 eV. A temperatura ambiente, la agitación térmica hace que algunos electrones salten a la banda de conducción y dejen **huecos** en la de valencia. Conducen **los dos**. La cantidad de portadores crece mucho con la temperatura, y también se puede controlar agregando impurezas (**dopaje**).
+
+Conviene acompañarla con el dibujo de las bandas, y explicarlo.
+
+## Semiconductores, un poco más {#sec-mas-semi}
+
+### Cuánto pesa la brecha
+
+La fracción de electrones que salta la brecha va, aproximadamente, como
+
+$$
+\boxed{e^{-E_g/2k_BT}}
+$$
+
+El 2 aparece porque en un semiconductor puro el nivel de Fermi queda **en el medio** de la brecha: hay que subir $E_g/2$ desde ahí. Es la cola de Fermi-Dirac.
+
+### Ejemplo 3 · Silicio y diamante {.unnumbered}
+
+Compará los dos a 300 K, con $E_g = 1{,}14$ y $5{,}47$ eV. ¿Cuánto cambia el silicio si sube 10 °C?
+
+- Silicio: $e^{-1{,}14/(2\cdot0{,}02585)} = e^{-22} = 2{,}7\times10^{-10}$.
+- Diamante: $e^{-5{,}47/(2\cdot0{,}02585)} = e^{-106} \approx 10^{-46}$.
+
+El mismo tipo de estructura, y una diferencia de **36 órdenes de magnitud**, porque la brecha está en un exponente.
+
+Con el silicio a 310 K: $\dfrac{e^{-E_g/2k_B\cdot310}}{e^{-E_g/2k_B\cdot300}} = \boxed{2{,}0}$. **Los portadores se duplican cada 10 °C.** Es la regla que ya usás para las corrientes de fuga.
+
+### Metal y semiconductor: al revés
+
+| Al subir $T$ | Portadores | Choques | Resistencia |
+|:--|:--|:--|:--|
+| Metal | no cambian | aumentan | **sube** |
+| Semiconductor puro | aumentan **exponencialmente** | aumentan | **baja** |
+
+Un termistor NTC es exactamente eso.
+
+### Huecos
+
+Cuando un electrón salta, deja un lugar vacío en la banda de valencia. El de al lado puede ocuparlo, y entonces el vacío se corre. Es más fácil seguir al **hueco** que a todos los demás: se comporta como una partícula de carga $+e$.
+
+```{python}
+#| label: fig-hueco
+#| fig-cap: "El asiento vacío en una fila de cine: la gente se corre a la derecha, y el vacío va a la izquierda."
+D9.hueco()
+```
+
+La corriente total suma las dos: $\sigma = e\,(n\,\mu_n + p\,\mu_p)$, donde $\mu = v_d/E$ es la movilidad (acá $\mu$ no es momento magnético). Es la misma $\sigma = ne\,(e\tau/m)$ de Drude.
+
+### Dopaje
+
+Agregar una impureza cada millones de átomos cambia todo.
+
+```{python}
+#| label: fig-dopaje
+#| fig-cap: "Las impurezas agregan niveles dentro de la brecha, tan cerca de una banda que a 300 K ya están ionizadas."
+D9.dopaje()
+```
+
+- **Tipo n:** se reemplaza un Si (4 electrones de valencia) por P o As (5). El que sobra queda en un nivel **donante** apenas debajo de la banda de conducción, y sube con casi nada. Conducen electrones.
+- **Tipo p:** se reemplaza por B o Al (3). Falta uno: hay un nivel **aceptor** apenas arriba de la banda de valencia, que captura un electrón y deja un hueco. Conducen huecos.
+
+**¿Por qué 0,05 eV?** El quinto electrón está atado a su átomo como en el **hidrógeno**, pero dentro del silicio. El material apantalla la atracción, y los 13,6 eV se vuelven centésimas de eV.
+
+Juntando p con n sale el diodo, y de ahí todo lo que ya conocés de electrónica.
+
+### Ejemplo 4 · Luz y brecha {.unnumbered}
+
+*Serway, problemas 43.40, 43.41 y 43.43.* Un fotón puede hacer saltar a un electrón solo si $hf \ge E_g$. Al revés, cuando un electrón vuelve y se junta con un hueco, sale un fotón de energía cercana a $E_g$.
+
+```{python}
+#| label: fig-fotones
+#| fig-cap: "El mismo salto, en los dos sentidos."
+D9.fotones()
+```
+
+$$
+\boxed{\lambda_{máx} = \frac{hc}{E_g} = \frac{1240\ \text{eV·nm}}{E_g}}
+$$
+
+**a) Silicio, $E_g = 1{,}14$ eV.** Longitud de onda máxima que absorbe: $\dfrac{1240}{1{,}14} = \boxed{1090\ \text{nm}}$, infrarrojo. La frecuencia mínima es $f = c/\lambda = 2{,}76\times10^{14}$ Hz.
+
+**b) ¿Sirve para una celda solar?** La mayor parte de la luz del Sol tiene $\lambda \le 1000$ nm, o sea, fotones de 1,24 eV o más. Como $1{,}14 < 1{,}24$, los absorbe: **sí**.
+
+**c) Un LED rojo de 650 nm** (GaAsP): $E_g = \dfrac{1240}{650} = \boxed{1{,}91\ \text{eV}}$. Más brecha, luz más azul. También más tensión para encenderlo: cerca de $E_g/e$, unos 1,9 V. Un LED azul pide unos 3 V.
+
+**¿Y el diamante?** $1240/5{,}47 = 227$ nm, ultravioleta. La luz visible no tiene energía para hacer saltar a nadie y pasa de largo: por eso es **transparente**.
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**Ohm puntual:** $J = \sigma E = n\,e\,v_d$ · $\rho = 1/\sigma$.
+
+**Modelo clásico:** $v_d = eE\tau/m$ · $L = v_{rms}\tau$ · $\sigma = \dfrac{ne^2\tau}{m} = \dfrac{ne^2L}{\sqrt{3mk_BT}}$.
+
+**Explica** la ley de Ohm. **Falla:** $\sigma$ 10 veces menor · $\rho \propto \sqrt T$ en vez de $T$ · calor específico · no distingue aislantes.
+
+**Cuántico:** la misma fórmula con $v_F$ y con $L \approx 390$ Å (Cu). Dispersan los fonones, las impurezas y los defectos, no los iones.
+
+**Bandas:** $N$ átomos ⇒ cada nivel se abre en $N$ ⇒ banda. Una banda llena no conduce.
+
+**Conductor:** última banda parcialmente llena, o superpuesta; $E_F$ dentro de una banda.
+
+**Aislante:** valencia llena, $E_g$ grande. **Semiconductor:** igual, con $E_g \sim 1$ eV; portadores $\sim e^{-E_g/2k_BT}$; electrones y huecos; se dopa.
+
+**Luz:** $\lambda = 1240/E_g$ nm, con $E_g$ en eV.
+
+**Números:** $E_g$: Si 1,14 · Ge 0,67 · diamante 5,47 eV. Cu: $\sigma = 5{,}9\times10^7$ (Ω·m)⁻¹.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Dar $\sigma$ sin deducirla.
+- Olvidar las fallas del modelo clásico. La pregunta las pide.
+- Confundir la velocidad térmica con la de deriva: difieren en un factor $10^9$.
+- Decir que un conductor "tiene más electrones". Un aislante tiene tantos como él, pero en bandas llenas.
+- Decir que en el modelo cuántico los electrones chocan contra los iones de la red.
+- Decir que en un semiconductor solo conducen electrones. También los huecos.
+- Decir que un semiconductor "conduce a medias" sin nombrar la brecha ni las bandas.
+- Decir que todo material conduce peor al calentarse. El semiconductor, mejor.
+:::

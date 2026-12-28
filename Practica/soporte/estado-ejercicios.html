@@ -1,0 +1,181 @@
+<!-- ============================================================
+  Estado de ejercicios para libros Quarto (componente reutilizable)
+  SOLO para libros de práctica (guías, parciales, finales). El de teoría no lo lleva.
+  Uso:
+    1. _quarto.yml -> format: html: include-after-body: soporte/estado-ejercicios.html
+    2. Marcar cada ejercicio en su encabezado, con un id fijo:
+         ## Ejercicio 1 · Título {#ej-1 .ejercicio}
+    3. En la portada, el resumen de todo el libro:
+         ::: {#estado-resumen}
+         :::
+    4. Cambiar LIBRO (abajo) por un nombre único para cada libro.
+  Los capítulos tienen que estar en capitulos/: los enlaces de la portada lo suponen.
+  Los estados se guardan en el navegador (localStorage); se pueden
+  exportar / importar desde el resumen de la portada.
+============================================================= -->
+<style>
+.est-barra { display:flex; align-items:center; gap:.45rem; margin:.2rem 0 .8rem; flex-wrap:wrap; font-size:.9rem; }
+.est-barra .est-lbl { color:#6c757d; }
+.est-btn { width:1.35rem; height:1.35rem; border-radius:50%; border:2px solid #adb5bd; cursor:pointer; padding:0; }
+.est-btn.sel { outline:3px solid #212529; outline-offset:2px; }
+.est-btn[data-e="blanco"]   { background:#ffffff; }
+.est-btn[data-e="amarillo"] { background:#ffd43b; border-color:#e0b000; }
+.est-btn[data-e="verde"]    { background:#40c057; border-color:#2b8a3e; }
+.est-btn[data-e="rojo"]     { background:#fa5252; border-color:#c92a2a; }
+.est-txt { color:#495057; font-style:italic; }
+.est-coment { width:100%; min-height:4.5rem; margin:.1rem 0 .9rem; padding:.45rem .6rem; border:1px solid #fa5252;
+              border-radius:.35rem; background:#fff5f5; font-size:.9rem; }
+.est-punto { display:inline-block; width:.62rem; height:.62rem; border-radius:50%; margin-right:.35rem;
+             border:1px solid #adb5bd; vertical-align:middle; }
+.est-punto.amarillo { background:#ffd43b; border-color:#e0b000; }
+.est-punto.verde    { background:#40c057; border-color:#2b8a3e; }
+.est-punto.rojo     { background:#fa5252; border-color:#c92a2a; }
+.est-filtro { border:1px solid #dee2e6; border-radius:.5rem; padding:.55rem .8rem; margin:0 0 1.2rem; background:#f8f9fa;
+              display:flex; gap:.9rem; flex-wrap:wrap; align-items:center; font-size:.9rem; }
+.est-filtro label { cursor:pointer; user-select:none; }
+.est-filtro .est-cnt { color:#6c757d; }
+.est-oculto { display:none !important; }
+.est-tabla td, .est-tabla th { padding:.25rem .6rem; vertical-align:top; }
+.est-tabla .est-c { color:#c92a2a; font-size:.85rem; white-space:pre-wrap; }
+.est-acciones { display:flex; gap:.5rem; margin:.6rem 0; flex-wrap:wrap; }
+.est-acciones button { font-size:.85rem; }
+</style>
+<script>
+(function () {
+  const LIBRO = "fisica4-practica";
+  const CLAVE = "estado-ejercicios:v1:" + LIBRO;
+  const ESTADOS = ["blanco", "amarillo", "verde", "rojo"];
+  const NOMBRE = { blanco: "sin probar", amarillo: "a medias", verde: "resuelto", rojo: "no me salió" };
+
+  const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; } };
+  const guardar = (d) => localStorage.setItem(CLAVE, JSON.stringify(d));
+  const pagina = () => decodeURIComponent(location.pathname.split("/").pop() || "index.html");
+  const texto = (h) => { const c = h.cloneNode(true); c.querySelectorAll(".header-section-number, .anchorjs-link").forEach(x => x.remove()); return c.textContent.trim(); };
+
+  function ejercicios() {
+    return [...document.querySelectorAll("main section.ejercicio, main .ejercicio")]
+      .filter(el => el.tagName === "SECTION" || /^H[1-6]$/.test(el.tagName))
+      .map(el => {
+        const sec = el.tagName === "SECTION" ? el : el.closest("section") || el;
+        const h = sec.querySelector("h1,h2,h3,h4,h5,h6") || el;
+        return { sec, h, id: pagina() + "#" + sec.id, titulo: texto(h) };
+      })
+      .filter((x, i, a) => a.findIndex(y => y.id === x.id) === i);
+  }
+
+  function enToc(id) {
+    const ancla = id.split("#")[1];
+    return document.querySelector('nav#TOC a[href="#' + CSS.escape(ancla) + '"]');
+  }
+
+  function pintar(e, est) {
+    e.barra.querySelectorAll(".est-btn").forEach(b => b.classList.toggle("sel", b.dataset.e === est));
+    e.barra.querySelector(".est-txt").textContent = NOMBRE[est];
+    e.coment.classList.toggle("est-oculto", est !== "rojo");
+    const a = enToc(e.id);
+    if (a) {
+      let p = a.querySelector(".est-punto");
+      if (!p) { p = document.createElement("span"); a.prepend(p); }
+      p.className = "est-punto " + est;
+    }
+  }
+
+  function montarEjercicios() {
+    const lista = ejercicios();
+    if (!lista.length) return [];
+    const datos = leer();
+    lista.forEach(e => {
+      const reg = datos[e.id] || { estado: "blanco", comentario: "" };
+      datos[e.id] = Object.assign(reg, { titulo: e.titulo, pagina: pagina() });   // catálogo para la portada
+      e.barra = document.createElement("div"); e.barra.className = "est-barra";
+      e.barra.innerHTML = '<span class="est-lbl">Mi estado:</span>' +
+        ESTADOS.map(s => `<button type="button" class="est-btn" data-e="${s}" title="${NOMBRE[s]}" aria-label="${NOMBRE[s]}"></button>`).join("") +
+        '<span class="est-txt"></span>';
+      e.coment = document.createElement("textarea"); e.coment.className = "est-coment";
+      e.coment.placeholder = "¿Qué no te salió? Anotá dónde te trabaste, para la próxima…";
+      e.coment.value = reg.comentario || "";
+      e.h.after(e.barra); e.barra.after(e.coment);
+      e.barra.addEventListener("click", ev => {
+        const b = ev.target.closest(".est-btn"); if (!b) return;
+        const d = leer(); d[e.id] = Object.assign(d[e.id] || {}, { estado: b.dataset.e, titulo: e.titulo, pagina: pagina(), fecha: new Date().toISOString() });
+        guardar(d); pintar(e, b.dataset.e); filtrar(); if (b.dataset.e === "rojo") e.coment.focus();
+      });
+      e.coment.addEventListener("input", () => {
+        const d = leer(); d[e.id] = Object.assign(d[e.id] || { estado: "rojo" }, { comentario: e.coment.value, titulo: e.titulo, pagina: pagina() });
+        guardar(d);
+      });
+      pintar(e, reg.estado);
+    });
+    guardar(datos);
+    return lista;
+  }
+
+  // ---------- filtro de la página ----------
+  let LISTA = [];
+  const visibles = new Set(ESTADOS);
+  function filtrar() {
+    const d = leer(); const cnt = { blanco: 0, amarillo: 0, verde: 0, rojo: 0 };
+    LISTA.forEach(e => {
+      const est = (d[e.id] && d[e.id].estado) || "blanco"; cnt[est]++;
+      const ver = visibles.has(est);
+      e.sec.classList.toggle("est-oculto", !ver);
+      const a = enToc(e.id); if (a) a.parentElement.classList.toggle("est-oculto", !ver);
+    });
+    document.querySelectorAll(".est-filtro [data-cnt]").forEach(x => x.textContent = "(" + cnt[x.dataset.cnt] + ")");
+  }
+  function montarFiltro() {
+    if (!LISTA.length) return;
+    const f = document.createElement("div"); f.className = "est-filtro";
+    f.innerHTML = "<strong>Mostrar:</strong>" + ESTADOS.map(s =>
+      `<label><input type="checkbox" data-f="${s}" checked> <span class="est-punto ${s}"></span>${NOMBRE[s]} <span class="est-cnt" data-cnt="${s}"></span></label>`).join("");
+    f.addEventListener("change", ev => { const s = ev.target.dataset.f; ev.target.checked ? visibles.add(s) : visibles.delete(s); filtrar(); });
+    const ancla = document.querySelector("main #title-block-header") || document.querySelector("main header");
+    ancla ? ancla.after(f) : document.querySelector("main").prepend(f);
+    filtrar();
+  }
+
+  // ---------- resumen de todo el libro (portada) ----------
+  function montarResumen() {
+    const caja = document.getElementById("estado-resumen"); if (!caja) return;
+    const filtro = new Set(ESTADOS);
+    const dibujar = () => {
+      const d = leer(); const ids = Object.keys(d);
+      const cnt = { blanco: 0, amarillo: 0, verde: 0, rojo: 0 }; ids.forEach(i => cnt[d[i].estado || "blanco"]++);
+      const filas = ids.filter(i => filtro.has(d[i].estado || "blanco"))
+        .sort((a, b) => a.localeCompare(b, "es", { numeric: true }))
+        .map(i => `<tr><td><span class="est-punto ${d[i].estado || "blanco"}"></span></td>
+          <td><a href="capitulos/${i}">${d[i].titulo || i}</a>${d[i].comentario ? `<div class="est-c">${d[i].comentario.replace(/</g, "&lt;")}</div>` : ""}</td></tr>`).join("");
+      caja.innerHTML = `<div class="est-filtro"><strong>Mostrar:</strong>` + ESTADOS.map(s =>
+          `<label><input type="checkbox" data-f="${s}" ${filtro.has(s) ? "checked" : ""}> <span class="est-punto ${s}"></span>${NOMBRE[s]} <span class="est-cnt">(${cnt[s]})</span></label>`).join("") + `</div>` +
+        (ids.length ? `<table class="table est-tabla"><tbody>${filas || '<tr><td colspan="2"><em>Nada con ese filtro.</em></td></tr>'}</tbody></table>`
+                    : `<p><em>Todavía no hay ejercicios registrados: aparecen acá cuando abrís cada capítulo.</em></p>`) +
+        `<div class="est-acciones"><button class="btn btn-outline-secondary btn-sm" data-a="exp">Exportar mi progreso</button>
+         <label class="btn btn-outline-secondary btn-sm">Importar<input type="file" accept=".json" hidden data-a="imp"></label>
+         <button class="btn btn-outline-danger btn-sm" data-a="borrar">Borrar todo</button></div>`;
+    };
+    caja.addEventListener("change", ev => {
+      const s = ev.target.dataset.f;
+      if (s) { ev.target.checked ? filtro.add(s) : filtro.delete(s); dibujar(); return; }
+      if (ev.target.dataset.a === "imp" && ev.target.files[0]) {
+        ev.target.files[0].text().then(t => { guardar(Object.assign(leer(), JSON.parse(t))); dibujar(); });
+      }
+    });
+    caja.addEventListener("click", ev => {
+      const a = ev.target.dataset.a;
+      if (a === "exp") {
+        const url = URL.createObjectURL(new Blob([JSON.stringify(leer(), null, 1)], { type: "application/json" }));
+        const l = document.createElement("a"); l.href = url; l.download = LIBRO + "-progreso.json"; l.click(); URL.revokeObjectURL(url);
+      } else if (a === "borrar" && confirm("¿Borrar todos los estados y comentarios de este libro?")) {
+        localStorage.removeItem(CLAVE); dibujar();
+      }
+    });
+    dibujar();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    LISTA = montarEjercicios();
+    montarFiltro();
+    montarResumen();
+  });
+})();
+</script>

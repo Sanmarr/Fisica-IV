@@ -1,0 +1,320 @@
+---
+title: "Guía de estadística"
+subtitle: "Dos ejemplos de clase y trece del Serway, capítulo 43"
+---
+
+**Es lo que cambia para vos** respecto del final común, y la guía más corta. Está resuelta entera en un solo archivo, menos el 38. En los finales de electrónicos se tomó: la energía de Fermi del cobre (12/12/2024), la función de Fermi-Dirac (10/07/2024) y la conducción clásica (10/12/2026). Si tenés poco tiempo: los dos ejemplos de clase, 31, 33 y 35.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| **Ejemplos de clase** | | |
+| [Ejemplo 12.1 · El cobre clásico](#ej-12-1) | Drude con números | [Unidad 9, ejemplo 1 (El modelo contra el experimento)](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#ejemplo-1-el-modelo-contra-el-experimento); [Unidad 9, El modelo clásico](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-drude) |
+| [Ejemplo 10.5 · El oro](#ej-10-5) | energía de Fermi | [Unidad 8, La energía de Fermi](../../../Teoria/_book/capitulos/08-estadistica.html#sec-energia-fermi) |
+| **Del Serway** | | |
+| [27 · Al revés: despejar la energía](#ej-27) | despejar de Fermi-Dirac | [Unidad 8, ejemplo 4 (Al revés: despejar la energía)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-4-al-revés-despejar-la-energía) |
+| [28 · De qué depende la energía de Fermi](#ej-28) | $E_F \propto n^{2/3}$ | [Unidad 8, La energía de Fermi](../../../Teoria/_book/capitulos/08-estadistica.html#sec-energia-fermi) |
+| [29 · ¿Cuántos se excitan?](#ej-29) | $k_BT/E_F$ | [Unidad 8, ejemplo 9 (¿Cuántos se excitan?)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-9-cuántos-se-excitan) |
+| [30 · La rapidez de Fermi](#ej-30) | $v_F$ contra $v_d$ | [Unidad 8, La energía de Fermi](../../../Teoria/_book/capitulos/08-estadistica.html#sec-energia-fermi); [Unidad 9, El arreglo cuántico](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-cuantico) |
+| [31 · Energía media](#ej-31) | $\tfrac35E_F$ | [Unidad 8, ejemplo 5 (Energía media)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-5-energía-media) |
+| [32 · Electrones en una franja](#ej-32) | $g(E)\,\Delta E\,V$ | [Unidad 8, ejemplo 6 (Cuántos electrones hay en una franja)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-6-cuántos-electrones-hay-en-una-franja) |
+| [33 · Sodio](#ej-33) | la cuenta del final | [Unidad 8, La energía de Fermi](../../../Teoria/_book/capitulos/08-estadistica.html#sec-energia-fermi) |
+| [34 · Encontrar lo imposible](#ej-34) | comparar dos $n$ | [Unidad 8, ejemplo 8 (Encontrar lo imposible)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-8-encontrar-lo-imposible) |
+| [35 · Apenas debajo de la energía de Fermi](#ej-35) | evaluar Fermi-Dirac | [Unidad 8, ejemplo 3 (Un estado apenas debajo de $E_F$)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-3-un-estado-apenas-debajo-de-e_f) |
+| [36 · En general](#ej-36) | evaluar Fermi-Dirac | [Unidad 8, La distribución de Fermi-Dirac](../../../Teoria/_book/capitulos/08-estadistica.html#sec-fermi-dirac) |
+| [38 · Lugares contra electrones](#ej-38) | $g(E)$ contra $n(E)$ | [Unidad 8, ejemplo 7 (Lugares contra electrones)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-7-lugares-contra-electrones) |
+| [39 · Demostrar los 3/5](#ej-39) | demostración | [Unidad 8, ejemplo 5 (Energía media)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-5-energía-media) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## Ejemplo 12.1 · El cobre clásico {#ej-12-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Ejemplo 12.1 de la guía de estadística: modelo clásico de electrones libres.**
+
+a) Demuestre que la velocidad térmica rms de los electrones a 300 K es varios órdenes de magnitud superior a la velocidad de deriva, $v_d$. Para encontrar $v_d$, suponga que un alambre de cobre cuya sección transversal mide 2 mm × 2 mm conduce una corriente de 10 A, y que cada átomo del cobre contribuye con 1 electrón libre. La densidad del cobre a temperatura ambiente es 8,96 g/cm³.
+
+b) Calcule $\tau$, el tiempo promedio entre colisiones para cobre a temperatura ambiente, suponiendo que el camino libre medio es la distancia interatómica, 2,6 Å.
+
+c) Calcule la conductividad del cobre a temperatura ambiente como prueba de la teoría clásica de los electrones libres para los gases, y compare este resultado con el valor medido.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $v_{rms} = 1{,}17\times10^5$ m/s contra $v_d = 1{,}84\times10^{-4}$ m/s: **casi mil millones de veces**.
+
+b) $\boxed{\tau = 2{,}2\times10^{-15}\ \text{s}}$
+
+c) $\boxed{\sigma = 5{,}3\times10^6\ (\Omega\,\text{m})^{-1}}$. La medida es $5{,}9\times10^7$: el modelo clásico da unas **once veces menos**.
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 2.
+
+**📘 Teoría:** [Unidad 9, ejemplo 1 (El modelo contra el experimento)](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#ejemplo-1-el-modelo-contra-el-experimento); [Unidad 9, El modelo clásico](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-drude).
+:::
+
+## Ejemplo 10.5 · El oro {#ej-10-5 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Ejemplo 10.5 de la guía de estadística.** Para el oro (19,32 g/cm³; 197 g/mol; un electrón libre por átomo), a 0 K:
+
+a) calcule la energía de Fermi;
+
+b) calcule la velocidad de Fermi;
+
+c) calcule la temperatura de Fermi.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$n = 5{,}90\times10^{28}$ m⁻³.
+
+a) $\boxed{E_F = 5{,}53\ \text{eV}}$
+
+b) $\boxed{v_F = 1{,}39\times10^6\ \text{m/s}}$
+
+c) $\boxed{T_F = 64\,000\ \text{K}}$
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 3.
+
+**📘 Teoría:** [Unidad 8, La energía de Fermi](../../../Teoria/_book/capitulos/08-estadistica.html#sec-energia-fermi).
+:::
+
+## 27 · Al revés: despejar la energía {#ej-27 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 27 (`LibroF4.pdf`, pág. 186).** Calcule la energía de un electrón de conducción en la plata a 800 K, suponiendo que la probabilidad de hallar un electrón en ese estado es 0,950. La energía de Fermi es 5,48 eV a esta temperatura.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{E = 5{,}28\ \text{eV}}$
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 4.
+
+**📘 Teoría:** [Unidad 8, ejemplo 4 (Al revés: despejar la energía)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-4-al-revés-despejar-la-energía).
+:::
+
+## 28 · De qué depende la energía de Fermi {#ej-28 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 28 (`LibroF4.pdf`, pág. 186).**
+
+a) Establezca de qué depende la energía de Fermi de acuerdo con la teoría de electrón libre de los metales y cómo la energía de Fermi depende de dicha cantidad.
+
+b) Demuestre que la ecuación 43.25 se puede expresar como $E_F = (3{,}65\times10^{-19})\,n_e^{2/3}$, donde $E_F$ está en electronvolts cuando $n_e$ está en electrones por metro cúbico.
+
+c) De acuerdo con la tabla 43.2, ¿en qué factor la concentración de electrones libres en el cobre supera la del potasio?
+
+d) ¿Cuál de estos metales tiene la mayor energía de Fermi?
+
+e) ¿En qué factor es mayor la energía de Fermi?
+
+f) Explique si este comportamiento está predicho por la ecuación 43.25.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Solo de $n$: $\boxed{E_F \propto n^{2/3}}$
+
+b) $\dfrac{h^2}{2m}\left(\dfrac3{8\pi}\right)^{2/3} = 5{,}84\times10^{-38}$ J m² $= 3{,}65\times10^{-19}$ eV m²
+
+c) $8{,}46/1{,}40 = 6{,}04$ veces
+
+d) El cobre, 7,05 eV contra 2,12 eV.
+
+e) 3,33 veces.
+
+f) Sí: $6{,}04^{2/3} = 3{,}32$.
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 5 (a y b; el resto no está).
+
+**📘 Teoría:** [Unidad 8, La energía de Fermi](../../../Teoria/_book/capitulos/08-estadistica.html#sec-energia-fermi).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la unidad
+La pág. 5 da $3{,}66\times10^{-19}\,n^{2/3}$: es la misma constante, con otro redondeo. Tené presente que está en **eV**, aunque el $10^{-19}$ haga pensar en joules.
+:::
+
+## 29 · ¿Cuántos se excitan? {#ej-29 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 29 (`LibroF4.pdf`, pág. 186).** Cuando la plata sólida empieza a fundirse, ¿cuál es la fracción aproximada de los electrones de conducción que están térmicamente excitados por arriba del nivel de Fermi?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $T = 1234$ K: $\dfrac{k_BT}{E_F} \approx \boxed{2\ \%}$
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 6.
+
+**📘 Teoría:** [Unidad 8, ejemplo 9 (¿Cuántos se excitan?)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-9-cuántos-se-excitan).
+:::
+
+## 30 · La rapidez de Fermi {#ej-30 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 30 (`LibroF4.pdf`, pág. 186).**
+
+a) Encuentre la rapidez representativa de un electrón de conducción en el cobre, tomando su energía cinética como igual a la energía de Fermi, 7,05 eV.
+
+b) Suponga que el cobre es un alambre conductor de corriente. ¿Cómo se compara la rapidez encontrada en el inciso (a) con una rapidez de arrastre típica de 0,1 mm/s de electrones en el alambre?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{v_F = 1{,}57\times10^6\ \text{m/s}}$
+
+b) Es $1{,}6\times10^{10}$ veces mayor: la corriente es un arrastre lentísimo montado sobre un movimiento muy rápido.
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 7.
+
+**📘 Teoría:** [Unidad 8, La energía de Fermi](../../../Teoria/_book/capitulos/08-estadistica.html#sec-energia-fermi); [Unidad 9, El arreglo cuántico](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-cuantico).
+:::
+
+## 31 · Energía media {#ej-31 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 31 (`LibroF4.pdf`, pág. 186).** La energía de Fermi del cobre a 300 K es 7,05 eV.
+
+a) ¿Cuál es la energía promedio de un electrón de conducción en cobre a 300 K?
+
+b) ¿A qué temperatura la energía promedio de una molécula en un gas ideal sería igual a la energía calculada en el inciso (a)?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\tfrac35E_F = \boxed{4{,}23\ \text{eV}}$
+
+b) $\boxed{32\,700\ \text{K}}$
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 8.
+
+**📘 Teoría:** [Unidad 8, ejemplo 5 (Energía media)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-5-energía-media).
+:::
+
+## 32 · Electrones en una franja {#ej-32 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 32 (`LibroF4.pdf`, pág. 186).** Considere un cubo de oro de 1,00 mm por lado. Calcule el número aproximado de electrones de conducción en este cubo, cuyas energías se encuentran en el intervalo de 4,000 a 4,025 eV.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{3{,}4\times10^{17}}$
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 9.
+
+**📘 Teoría:** [Unidad 8, ejemplo 6 (Cuántos electrones hay en una franja)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-6-cuántos-electrones-hay-en-una-franja).
+:::
+
+## 33 · Sodio {#ej-33 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 33 (`LibroF4.pdf`, pág. 186).** El sodio es un metal monovalente que tiene una densidad de 0,971 g/cm³ y una masa molar de 23,0 g/mol. Utilice esta información para calcular
+
+a) la densidad de los portadores de carga y
+
+b) la energía de Fermi del sodio.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{n = 2{,}54\times10^{28}\ \text{m}^{-3}}$
+
+b) $\boxed{E_F = 3{,}15\ \text{eV}}$
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 10.
+
+**📘 Teoría:** [Unidad 8, La energía de Fermi](../../../Teoria/_book/capitulos/08-estadistica.html#sec-energia-fermi).
+:::
+
+## 34 · Encontrar lo imposible {#ej-34 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 34 (`LibroF4.pdf`, pág. 186).** ¿Por qué es imposible la siguiente situación? Un metal hipotético tiene las siguientes propiedades: su energía de Fermi es 5,48 eV, su densidad es $4{,}90\times10^3$ kg/m³, su masa molar es 100 g/mol y tiene un electrón libre por átomo.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+La energía de Fermi pide $5{,}8\times10^{28}$ electrones/m³ y hay $2{,}95\times10^{28}$ átomos/m³: harían falta **casi 2 electrones libres por átomo**, no 1.
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 11.
+
+**📘 Teoría:** [Unidad 8, ejemplo 8 (Encontrar lo imposible)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-8-encontrar-lo-imposible).
+:::
+
+## 35 · Apenas debajo de la energía de Fermi {#ej-35 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 35 (`LibroF4.pdf`, pág. 186).** Para el cobre a 300 K calcule la probabilidad de que un estado con energía igual a 99,0 % de la energía de Fermi esté ocupado.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{f = 0{,}939}$
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 12.
+
+**📘 Teoría:** [Unidad 8, ejemplo 3 (Un estado apenas debajo de $E_F$)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-3-un-estado-apenas-debajo-de-e_f).
+:::
+
+## 36 · En general {#ej-36 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 36 (`LibroF4.pdf`, pág. 186).** Para un metal a temperatura $T$, calcule la probabilidad de que un estado con una energía igual a $\beta E_F$ esté ocupado, donde $\beta$ es una fracción entre 0 y 1.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{f = \dfrac1{e^{(\beta - 1)E_F/k_BT} + 1}}$, siempre mayor que ½ porque $\beta < 1$.
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 13.
+
+**📘 Teoría:** [Unidad 8, La distribución de Fermi-Dirac](../../../Teoria/_book/capitulos/08-estadistica.html#sec-fermi-dirac).
+:::
+
+## 38 · Lugares contra electrones {#ej-38 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 38 (`LibroF4.pdf`, pág. 186).**
+
+a) Considere un sistema de electrones confinados a una caja tridimensional. Calcule la razón entre el número de niveles de energía permitidos a 8,50 eV y el número a 7,05 eV.
+
+b) ¿Qué pasaría si? El cobre tiene una energía de Fermi de 7,05 eV a 300 K. Calcule la razón entre el número de niveles ocupados a una energía de 8,50 eV y el número a la energía de Fermi.
+
+c) ¿Cómo se compara su respuesta al inciso (b) con la obtenida en el inciso (a)?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{1{,}10}$
+
+b) $\boxed{9{,}6\times10^{-25}}$
+
+c) Arriba de $E_F$ **hay** lugares, incluso más que en $E_F$, pero están prácticamente todos vacíos.
+
+**📂 Tu resolución:** en `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 14 está solo el enunciado. Lo resolví en la Teoría, unidad 8, ejemplo 7.
+
+**📘 Teoría:** [Unidad 8, ejemplo 7 (Lugares contra electrones)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-7-lugares-contra-electrones).
+:::
+
+## 39 · Demostrar los 3/5 {#ej-39 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Serway, capítulo 43, problema 39 (`LibroF4.pdf`, pág. 186).** Demuestre que la energía cinética promedio de un electrón de conducción en un metal a 0 K es $E_{prom} = \tfrac35E_F$. *Sugerencia:* en general, la energía cinética promedio es
+
+$$
+E_{prom} = \frac1{n_e}\int_0^\infty E\,N(E)\,dE
+$$
+
+donde $n_e$ es la densidad de partículas, $N(E)\,dE$ está dada por la ecuación 43.22 y la integral está por encima de todos los valores posibles de la energía.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+A 0 K la integral llega hasta $E_F$: $\dfrac{\frac25E_F^{5/2}}{\frac23E_F^{3/2}} = \boxed{\dfrac35E_F}$
+
+**📂 Tu resolución:** `Fisica-Estadistica/Guía Física Estadística.pdf`, pág. 15.
+
+**📘 Teoría:** [Unidad 8, ejemplo 5 (Energía media)](../../../Teoria/_book/capitulos/08-estadistica.html#ejemplo-5-energía-media).
+:::

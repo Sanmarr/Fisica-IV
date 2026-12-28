@@ -1,0 +1,127 @@
+# Ejercicios y finales {.unnumbered}
+
+Es un libro para **practicar**: enunciados de las guías y de los finales, con el resultado y el lugar exacto donde está tu resolución. La cuenta desarrollada no está acá, está en tus PDF. La teoría está en el otro libro, y cada ejercicio dice a qué parte volver.
+
+| Capítulo | Ejercicios | Del Serway |
+|:--|:-:|:-:|
+| **Ejercicios** | | |
+| [Guía 1 · Dinámica relativista](capitulos/01-guia-1.qmd) | 9 | 12 |
+| [Guía 2 · Fotones](capitulos/02-guia-2.qmd) | 20 | 19 |
+| [Guía 3 · Ondas de materia e incertidumbre](capitulos/03-guia-3.qmd) | 11 | 10 |
+| [Guía 4 · Bohr y rayos X](capitulos/04-guia-4.qmd) | 14 | 19 |
+| [Guía 5 · Schrödinger en una dimensión](capitulos/05-guia-5.qmd) | 13 | 18 |
+| [Guía 6 · Operadores y superposición](capitulos/06-guia-6.qmd) | 18 | 1 |
+| [Guía 7 · Hidrógeno y spin](capitulos/07-guia-7.qmd) | 13 | 15 |
+| [Guía de estadística](capitulos/08-estadistica.qmd) | 14 |  |
+| **Finales de electrónicos** | | |
+| [Final de electrónicos · 10/07/2024](capitulos/11-electronicos-2024-07.qmd) | 4 |  |
+| [Final de electrónicos · 12/12/2024](capitulos/12-electronicos-2024-12.qmd) | 3 |  |
+| [Final de electrónicos · 10/12/2026](capitulos/13-electronicos-2026-12.qmd) | 4 |  |
+| **Finales comunes, sin nuclear** | | |
+| [Finales comunes · 2021 a 2023](capitulos/14-comunes-2021-2023.qmd) | 8 |  |
+| [Finales comunes · 2024](capitulos/15-comunes-2024.qmd) | 12 |  |
+| [Finales comunes · 2025](capitulos/16-comunes-2025.qmd) | 12 |  |
+| [Finales comunes · 2026](capitulos/17-comunes-2026.qmd) | 8 |  |
+| **Recuperatorios** | | |
+| [Recuperatorios · 2025](capitulos/18-recuperatorios-2025.qmd) | 11 |  |
+
+: {tbl-colwidths="[64,18,18]"}
+
+Los del Serway que pide cada guía van juntos en una tabla al final del capítulo, con qué pide cada uno, la página del libro y el resultado. **No** está la guía 8 ni nada de física nuclear.
+
+## Qué se toma {.unnumbered}
+
+Los números son los del ejercicio en cada final de electrónicos. En negrita, lo que apareció en los tres. La última columna cuenta en cuántos de los 16 finales comunes de este libro aparece el tema.
+
+| Tema (unidad) | [10/07/24](capitulos/11-electronicos-2024-07.qmd) | [12/12/24](capitulos/12-electronicos-2024-12.qmd) | [10/12/26](capitulos/13-electronicos-2026-12.qmd) | Comunes |
+|:--|:-:|:-:|:-:|:-:|
+| **Potenciales en 1D (5)** | 2 | 1 | 1 | 10 |
+| **Estadística, conducción y bandas (8 y 9)** | 4 | 3c | 2 | – |
+| Relatividad y fotones (1 y 2) | 1 | 2 | | 7 |
+| Demostraciones (5 y 6) | 3a | 3a | | 3 |
+| Experimentos y rayos X (4) | 3b | 3b | | 6 |
+| Spin y momento magnético (7) | | | 3 | 9 |
+| Partículas (10) | | | 4 | 2 |
+
+: {tbl-colwidths="[40,15,15,15,15]"}
+
+**Si tenés poco tiempo**, en este orden:
+
+1. [Pozo infinito con barrera](capitulos/13-electronicos-2026-12.qmd#ej-1). Es del último final de electrónicos, y casi igual cayó en julio de 2026 con la energía por debajo.
+2. [Hallar E a partir de R](capitulos/11-electronicos-2024-07.qmd#ej-2) y [Davisson-Germer como escalón](capitulos/12-electronicos-2024-12.qmd#ej-1). Son los otros dos potenciales: con estos tres tenés cubierto el tema.
+3. [Semiconductor y Fermi-Dirac](capitulos/11-electronicos-2024-07.qmd#ej-4) y [Conducción clásica y bandas](capitulos/13-electronicos-2026-12.qmd#ej-2). Se responden escribiendo, sin cuentas largas, y es lo que los comunes no toman.
+4. [Choque y quedan pegadas](capitulos/11-electronicos-2024-07.qmd#ej-1) y [Aniquilación y Compton](capitulos/12-electronicos-2024-12.qmd#ej-2).
+5. Las demostraciones: [autovalores reales](capitulos/11-electronicos-2024-07.qmd#ej-3) y [no degeneración](capitulos/12-electronicos-2024-12.qmd#ej-3).
+
+Son tres exámenes, así que tomalo como una guía y no como una garantía.
+
+## Cómo usarlo {.unnumbered}
+
+1. **Intentalo en papel**, con el libro cerrado.
+2. Abrí **Resultado y dónde está resuelto** y compará.
+3. Si no coincide, andá al PDF y a la página que dice **📂 Tu resolución**. Si lo que falla es la idea, seguí el link de **📘 Teoría**.
+4. Marcá cómo te fue.
+
+Los ⚠️ avisan dónde se equivocan las resoluciones o las respuestas impresas. Abrilos **después** de resolver, porque cuentan la respuesta.
+
+## Mi progreso {.unnumbered}
+
+⚪ **sin probar**, 🟡 **a medias**, 🟢 **resuelto** y 🔴 **no me salió** (en rojo se abre un cuadro para anotar dónde te trabaste). Arriba de cada capítulo hay un filtro por estado. Se guarda **en este navegador**: si cambiás de compu, usá *Exportar* e *Importar*. La tabla del Serway de cada guía cuenta como un solo ejercicio.
+
+::: {#estado-resumen}
+:::
+
+## De dónde sale cada cosa {.unnumbered}
+
+- **📄** es un enunciado real, con su examen o su guía. Los que hubo que reconstruir lo dicen ahí mismo.
+- **📂** nombra el PDF y la página *del PDF*, no la que está escrita en la hoja. Los nombres son los de tus archivos:
+
+| Si dice | Está en |
+|:--|:--|
+| `finales-electronicos/…` | la carpeta `Fisica-Estadistica/` |
+| `more/…183017Z/…` | la carpeta de `more/` que termina así |
+| `Finales.pdf`, `LibroF4.pdf` | la carpeta principal del material |
+| `Guía 1.pdf` a `Guía 4.pdf`, `Exámenes.pdf` | `Primera Parte/` |
+| `Guía 5.pdf` a `Guía 7.pdf` | `Segunda Parte/` |
+
+- Los links a la teoría abren el otro libro. Funcionan si `Teoria/` y `Practica/` están una al lado de la otra y **los dos compilados**.
+
+::: {.callout-note collapse="true"}
+### Más resoluciones, sin enunciado
+Estos dos PDF tienen resoluciones manuscritas de exámenes que no están en el material, así que acá no hay un ejercicio para cada una. Sirven si conseguís el enunciado. El número es la página donde empieza cada examen; las fechas son las que figuran en las hojas.
+
+**`Finales.pdf`**
+
+| Año | Dónde empieza cada uno |
+|:--|:--|
+| 2018 | 1C: 73 y 78; 2C: 29 |
+| 2019 | 1C: 35 y 67 |
+| 2021 | 1C: 83 (1.ª fecha) y 89 (2.ª) |
+| 2022 | febrero: 94 y 115; 1C: 41, 46, 52 (recuperatorio), 97, 100 y 104; 2C: 57, 63 (recuperatorio) y 110 |
+| 2023 | febrero: 116; 1C: 119; 2C: 2 (parcial), 8 (recuperatorio), 122 y 124 |
+| 2024 | febrero: 129; 1C: 13 (parcial), 20 (recuperatorio), 134, 139, 147 y 152; 2C: 24 (parcial), 143, 156, 163 y 186 |
+| 2025 | febrero: 167 y 183; julio: 168, 173 y 178 |
+
+**`Primera Parte/Exámenes.pdf`** (parciales de la primera parte)
+
+| Año | Dónde empieza cada uno |
+|:--|:--|
+| 2013 a 2016 | 2 (2013); 64 y 69 (2015); 61 (2016) |
+| 2017 y 2018 | 8, 56 y 58 (2017); 12 y 20 (2018) |
+| 2019 | 24 y 31 |
+| 2022 | 1C: 18, 37 y 106; 2C: 16, 43, 48 y 51 (recuperatorio) |
+| 2023 | 1C: 109 (recuperatorio); 2C: 7 y 74 |
+| 2024 | 1C: 78 y 114; 2C: 83, 89 y 127 (recuperatorio) |
+| 2025 | 1C: 95, 101 (recuperatorio), 115 y 121 (recuperatorio) |
+:::
+
+::: {.callout-note collapse="true"}
+### Para compilar
+Usa el entorno del libro de teoría. Con las dos carpetas al lado, desde `Practica/`:
+
+```bash
+source ../Teoria/.venv/bin/activate
+quarto render
+xdg-open _book/index.html
+```
+:::

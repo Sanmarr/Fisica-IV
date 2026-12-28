@@ -6,15 +6,15 @@ Es la teoría de Física IV (93.61, ITBA) para el **final de electrónicos**, el
 |:--|:--|:--|
 | [1 · Dinámica relativista](capitulos/01-dinamica-relativista.qmd) | momento y energía cuando algo va rápido; choques y umbrales | listo |
 | [2 · Fotones](capitulos/02-fotones.qmd) | cuerpo negro, fotoeléctrico, Compton, pares, absorción | listo |
-| 3 · Ondas de materia | De Broglie, Davisson-Germer, incertidumbre | pendiente |
-| 4 · Bohr y rayos X | niveles, correcciones, Franck-Hertz, espectro de RX | pendiente |
-| 5 · Schrödinger en 1D | pozos, escalón, barrera, ecuaciones trascendentes | pendiente |
-| 6 · Operadores | autovalores, superposición, demostraciones | pendiente |
-| 7 · Átomo de hidrógeno y spin | números cuánticos, Zeeman, spin-órbita, láser | pendiente |
-| 8 · Estadística | Maxwell-Boltzmann, Fermi-Dirac, energía de Fermi | pendiente |
-| 9 · Conducción y bandas | modelo clásico y cuántico, conductores, semiconductores | pendiente |
-| 10 · Partículas, lo justo | antipartículas, momento magnético del neutrón | pendiente |
-| [A · Machete](capitulos/90-machete.qmd) | las fórmulas, en tablas | crece con cada unidad |
+| [3 · Ondas de materia](capitulos/03-ondas-de-materia.qmd) | De Broglie, Davisson-Germer, incertidumbre | listo |
+| [4 · Bohr y rayos X](capitulos/04-bohr-y-rayos-x.qmd) | niveles, correcciones, Franck-Hertz, espectro de RX | listo |
+| [5 · Schrödinger en 1D](capitulos/05-schrodinger-1d.qmd) | pozos, escalón, barrera, ecuaciones trascendentes | listo |
+| [6 · Operadores](capitulos/06-operadores.qmd) | autovalores, superposición, demostraciones | listo |
+| [7 · Átomo de hidrógeno y spin](capitulos/07-hidrogeno-y-spin.qmd) | números cuánticos, Zeeman, spin-órbita, láser | listo |
+| [8 · Estadística](capitulos/08-estadistica.qmd) | Maxwell-Boltzmann, Fermi-Dirac, energía de Fermi | listo |
+| [9 · Conducción y bandas](capitulos/09-conduccion-y-bandas.qmd) | modelo clásico y cuántico, conductores, semiconductores | listo |
+| [10 · Partículas, lo justo](capitulos/10-particulas.qmd) | antipartículas, momento magnético del neutrón, virtuales, neutrinos | listo |
+| [A · Machete](capitulos/90-machete.qmd) | las fórmulas, en tablas | listo |
 
 ## Qué tomaron en los finales de electrónicos {.unnumbered}
 
@@ -31,6 +31,21 @@ Son los tres que hay en el material. Los puntos son sobre 10.
 | Partículas (10) | – | – | 2,5 |
 
 Lo único que apareció en los tres es **un potencial en 1D** y **algo de estadística o conducción**.
+
+## Por dónde empezar {.unnumbered}
+
+El orden de los capítulos es el de la materia: cada uno usa los anteriores. Con tiempo, leelo de corrido.
+
+Si el tiempo se acorta, este es el orden que más puntos cubre por hora:
+
+1. [Schrödinger en 1D](capitulos/05-schrodinger-1d.qmd): cayó siempre, y es el problema más largo.
+2. [Estadística](capitulos/08-estadistica.qmd) y [conducción](capitulos/09-conduccion-y-bandas.qmd): cayó siempre, y las respuestas se pueden llevar preparadas.
+3. [Fotones](capitulos/02-fotones.qmd), con lo necesario de [relatividad](capitulos/01-dinamica-relativista.qmd).
+4. Las demostraciones de [operadores](capitulos/06-operadores.qmd).
+5. [Spin](capitulos/07-hidrogeno-y-spin.qmd) y [partículas](capitulos/10-particulas.qmd): la mitad del último final, en preguntas cortas.
+6. [Ondas de materia](capitulos/03-ondas-de-materia.qmd) y [Bohr y rayos X](capitulos/04-bohr-y-rayos-x.qmd).
+
+Cada capítulo abre con una tabla de qué se tomó y cuántos puntos valía, y cierra con un machete.
 
 Los ejercicios de las guías y los finales van en **otro libro**. Acá hay ejemplos resueltos, intercalados con la explicación, y ningún capítulo termina con ejercicios.
 

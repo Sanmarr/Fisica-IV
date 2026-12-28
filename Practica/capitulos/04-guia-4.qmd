@@ -1,0 +1,333 @@
+---
+title: "Guía 4 · Bohr y rayos X"
+subtitle: "Catorce adicionales y diecinueve del Serway"
+---
+
+La segunda vuelta empieza en la pág. 40 de `Guía 4.pdf`. En dos ejercicios **la respuesta impresa en la guía está mal**: el 2b y el 4. Si tenés poco tiempo: 6, 7, 11, 13 y 14.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| [1 · Absorber y retroceder](#ej-1) | conservar $E$ y $p$ | [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones) |
+| [2 · Emitir y retroceder](#ej-2) | retroceso | [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones) |
+| [3 · Hidrogenoides](#ej-3) | demostración | [Unidad 4, El modelo de Bohr](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-bohr); [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones) |
+| [4 · Hidrógeno y tritio](#ej-4) | masa reducida | [Unidad 4, ejemplo 5 (Cómo se descubre el deuterio)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-5-cómo-se-descubre-el-deuterio) |
+| [5 · Leer dos energías](#ej-5) | niveles | [Unidad 4, ejemplo 2 (Encontrar los niveles)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-2-encontrar-los-niveles) |
+| [6 · El potencial mínimo](#ej-6) | excitar para emitir | [Unidad 4, ejemplo 3 (Electrones que excitan)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-3-electrones-que-excitan) |
+| [7 · De n = 4 al fundamental](#ej-7) | niveles, retroceso | [Unidad 4, El modelo de Bohr](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-bohr); [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones) |
+| [8 · Positronio](#ej-8) | masa reducida $m/2$ | [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones) |
+| [9 · Helio que parece hidrógeno](#ej-9) | $Z^2/n^2$ | [Unidad 4, El modelo de Bohr](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-bohr) |
+| [10 · ¿Qué línea aparece primero?](#ej-10) | $\mu Z^2$ | [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones) |
+| [11 · Reconocer elementos](#ej-11) | Moseley | [Unidad 4, ejemplo 9 (Reconocer elementos)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-9-reconocer-elementos) |
+| [12 · La λ del electrón que excita](#ej-12) | niveles y De Broglie | [Unidad 4, ejemplo 3 (Electrones que excitan)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-3-electrones-que-excitan); [Unidad 3, La hipótesis de De Broglie](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-de-broglie) |
+| [13 · Franck y Hertz](#ej-13) | un experimento | [Unidad 4, Franck y Hertz: niveles sin mirar la luz](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-franck-hertz) |
+| [14 · Auger en el zinc](#ej-14) | Auger | [Unidad 4, ejemplo 11 (Auger en el zinc)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-11-auger-en-el-zinc) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## 1 · Absorber y retroceder {#ej-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 1.** Al absorber un fotón, el átomo debe cambiar su estado inicial de movimiento modificando en consecuencia la energía del fotón capaz de excitarlo. Encontrar la expresión que permite calcular la energía exacta que debe poseer un fotón para excitar a un átomo de hidrógeno inicialmente en reposo desde $n_i$ hasta $n_j$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $\Delta E = E_j - E_i$, de $E_\gamma = \Delta E + \dfrac{E_\gamma^2}{2Mc^2}$: $\boxed{E_\gamma = Mc^2\left(1 - \sqrt{1 - \dfrac{2\Delta E}{Mc^2}}\right)} \approx \Delta E + \dfrac{\Delta E^2}{2Mc^2}$. Hace falta un poquito **más** que $\Delta E$.
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 2 (queda la ecuación planteada); `Primera Parte/Guía 4.pdf`, pág. 40.
+
+**📘 Teoría:** [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones).
+:::
+
+## 2 · Emitir y retroceder {#ej-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 2.**
+
+a) Sea un átomo de masa $M$ inicialmente en reposo. Suponga que se produce una transición electrónica desde el nivel $n_i$ al nivel $n_f$ ($n_i > n_f$) y considere que el átomo retrocede al emitir el correspondiente fotón. Halle una ecuación a partir de la cual se pueda calcular la energía del fotón emitido en función de $M$, $h$, $c$, $n_i$, $n_f$ y la constante $R$.
+
+b) Sea un átomo de hidrógeno en el cual se produce una transición electrónica desde el nivel $n_i = 3$ al nivel $n_f = 1$. Calcular la diferencia entre la longitud de onda del fotón emitido considerando la energía cinética de retroceso del átomo y la longitud de onda si se desprecia dicho retroceso.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $E_\gamma + \dfrac{E_\gamma^2}{2Mc^2} = hcR\left(\dfrac1{n_f^2} - \dfrac1{n_i^2}\right)$
+
+b) $\Delta\lambda = \lambda\,\dfrac{\Delta E}{2Mc^2} = \dfrac{h}{2Mc} = \boxed{6{,}6\times10^{-6}\ \text{Å}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 3 (a); `Primera Parte/Guía 4.pdf`, pág. 4 (b, ⚠️).
+
+**📘 Teoría:** [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la respuesta de la guía
+**Qué dice:** la guía, "del orden de 2 Å"; la resolución (pág. 4), 0,03 Å. **Qué va:** $6{,}6\times10^{-6}$ Å. **Por qué:** la corrección relativa es $\Delta E/2Mc^2 = 12{,}1/(1{,}9\times10^9) \approx 6\times10^{-9}$, y la calculadora pierde esas cifras al restar dos números casi iguales. Por eso conviene despejar $\Delta\lambda$ **antes** de poner números: queda $h/2Mc$, que ni siquiera depende de la transición.
+:::
+
+## 3 · Hidrogenoides {#ej-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 3.** Se denominan átomos hidrogenoides a aquellos formados por un núcleo de número atómico $Z$ y un único electrón. El helio simplemente ionizado o el litio doblemente ionizado son ejemplos de dicho tipo de átomos. Demuestre, empleando el modelo atómico de Bohr, que la energía se puede expresar para estos casos como $E_n = -13{,}6\,\dfrac{\mu}{m}\,\dfrac{Z^2}{n^2}$ (en eV), donde $\mu$ es la masa reducida del sistema, y $m$ es la masa del electrón.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Coulomb como fuerza centrípeta más $L = n\hbar$ dan $r_n = \dfrac{m}{\mu}\dfrac{a_0n^2}{Z}$, y $E = -\dfrac{k_eZe^2}{2r_n}$. La masa reducida $\mu = \dfrac{mM}{m + M}$ aparece porque los dos giran alrededor del centro de masa.
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, págs. 5 a 8 (dos veces; la segunda es más clara); `Primera Parte/Guía 4.pdf`, págs. 40 y 41.
+
+**📘 Teoría:** [Unidad 4, El modelo de Bohr](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-bohr); [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones).
+:::
+
+## 4 · Hidrógeno y tritio {#ej-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 4.** Un tubo de Plücker para realizar un análisis espectral contiene hidrógeno y cierta cantidad de tritio (isótopo natural del hidrógeno). Para una transición electrónica desde el nivel $n_i = 3$ al nivel $n_f = 2$, ¿cuánto vale la diferencia entre las longitudes de onda de los fotones emitidos por dichos elementos? (No considerar la energía cinética de retroceso de los átomos.)
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{\Delta\lambda = 2{,}4\ \text{Å}}$. La del tritio es la más corta.
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 9.
+
+**📘 Teoría:** [Unidad 4, ejemplo 5 (Cómo se descubre el deuterio)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-5-cómo-se-descubre-el-deuterio).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la respuesta de la guía
+**Qué dice la guía:** "del orden de 1,8 Å". **Qué va:** 2,4 Å. **Por qué:** 1,8 Å es la diferencia con el **deuterio**. Tu resolución (pág. 9) da 2,38 y anota "supongo que sí": está bien.
+:::
+
+## 5 · Leer dos energías {#ej-5 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 5.** Un átomo de hidrógeno en un estado de energía de enlace (energía necesaria para extraerle el electrón) de 0,85 eV realiza una transición a un estado con una energía de excitación (diferencia en energías entre el estado y el estado base) de 10,2 eV. Calcular la energía del fotón emitido cuando el átomo se desexcite (no tener en cuenta ninguna corrección).
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+De $n = 4$ a $n = 2$: $\boxed{2{,}55\ \text{eV}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 10.
+
+**📘 Teoría:** [Unidad 4, ejemplo 2 (Encontrar los niveles)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-2-encontrar-los-niveles).
+:::
+
+## 6 · El potencial mínimo {#ej-6 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 6.** Una muestra de hidrógeno en estado base es bombardeada por electrones que son acelerados por una diferencia de potencial $V_0$. Si se desea que la muestra pueda emitir la segunda línea de la serie de Balmer, calcular el menor $V_0$ (no tener en cuenta ninguna corrección).
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Hay que llegar a $n = 4$ **desde el fundamental**: $\boxed{12{,}75\ \text{V}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 11.
+
+**📘 Teoría:** [Unidad 4, ejemplo 3 (Electrones que excitan)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-3-electrones-que-excitan).
+:::
+
+## 7 · De n = 4 al fundamental {#ej-7 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 7.** Un átomo de hidrógeno es excitado desde el estado $n = 1$ hasta $n = 4$. Calcular:
+
+a) la energía que debe absorber el átomo;
+
+b) la energía de los diferentes fotones que pueden emitirse si el átomo regresa a $n = 1$;
+
+c) la velocidad de retroceso del átomo de hidrógeno supuesto inicialmente en reposo, si realiza la transición desde $n = 4$ hasta $n = 1$ en un solo salto cuántico (en los ítems a y b no tener en cuenta las correcciones por masa nuclear finita y energía cinética del átomo).
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{12{,}75\ \text{eV}}$
+
+b) $\boxed{0{,}66;\ 1{,}89;\ 2{,}55;\ 10{,}2;\ 12{,}09\ \text{y}\ 12{,}75\ \text{eV}}$: son seis.
+
+c) $v = \dfrac{E_\gamma}{Mc} = \boxed{4{,}07\ \text{m/s}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, págs. 12 y 13.
+
+**📘 Teoría:** [Unidad 4, El modelo de Bohr](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-bohr); [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones).
+:::
+
+## 8 · Positronio {#ej-8 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 8.** Considere el átomo denominado positronio. Para la transición electrónica desde el nivel $n_i = 3$ al nivel $n_f = 2$, ¿cuánto vale la longitud de onda del fotón emitido? (No considerar la energía cinética de retroceso del átomo de positronio.)
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Todas las energías son la mitad: $\boxed{\lambda = 13\,130\ \text{Å}}$, el doble que H$_\alpha$.
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 14.
+
+**📘 Teoría:** [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones).
+:::
+
+## 9 · Helio que parece hidrógeno {#ej-9 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 9.** La radiación de un ion de helio simplemente ionizado es aproximadamente igual en longitud de onda a la línea H$_\alpha$. Calcular entre qué estados ocurre la transición en el ion de helio (no tener en cuenta ninguna corrección).
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $Z = 2$, los niveles pares del helio coinciden con los del hidrógeno: $\boxed{6 \to 4}$, en lugar de $3 \to 2$.
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 15.
+
+**📘 Teoría:** [Unidad 4, El modelo de Bohr](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-bohr).
+:::
+
+## 10 · ¿Qué línea aparece primero? {#ej-10 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 10.** Un tubo de descarga contiene los gases H¹, H², He³⁺, He⁴⁺, Li⁶⁺⁺ y Li⁷⁺⁺. ¿Qué longitud de onda aparecerá primero si el potencial a través del tubo se incrementa partiendo desde cero? (No tener en cuenta la corrección por energía cinética del átomo.)
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+La que pide menos energía: $\boxed{\text{la primera de Lyman del H}^1}$ (1216 Å). Tiene el menor $Z$ y, entre los dos isótopos, la menor masa reducida.
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 16.
+
+**📘 Teoría:** [Unidad 4, Dos correcciones](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-correcciones).
+:::
+
+## 11 · Reconocer elementos {#ej-11 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 11.** En un experimento se miden las líneas $K_\alpha$ de varios elementos, produciéndose la siguiente información: Fe: 1,94 Å; Co: 1,79 Å; Ni: 1,66 Å; Cu: 1,54 Å. Calcular el número atómico de cada uno de estos elementos.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{26,\ 27,\ 28\ \text{y}\ 29}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 17.
+
+**📘 Teoría:** [Unidad 4, ejemplo 9 (Reconocer elementos)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-9-reconocer-elementos).
+:::
+
+## 12 · La λ del electrón que excita {#ej-12 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 12.** Un haz de electrones monoenergético incide sobre una muestra de átomos de hidrógeno, los cuales se hallan inicialmente en su estado fundamental. ¿Cuál debe ser la longitud de onda máxima de De Broglie de dichos electrones si se desea que los fotones emitidos de la muestra correspondan a la segunda línea de la serie de Balmer? No tome en cuenta en el cálculo la corrección por masa nuclear finita ni la energía cinética de retroceso del átomo.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $K = 12{,}75$ eV: $\boxed{\lambda = 3{,}43\ \text{Å}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 18; `Primera Parte/Guía 4.pdf`, pág. 41.
+
+**📘 Teoría:** [Unidad 4, ejemplo 3 (Electrones que excitan)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-3-electrones-que-excitan); [Unidad 3, La hipótesis de De Broglie](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-de-broglie).
+:::
+
+## 13 · Franck y Hertz {#ej-13 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 13.** En el experimento de Franck y Hertz:
+
+a) Hacer un diagrama del circuito utilizado en el experimento.
+
+b) Explicar las características principales del gráfico de la intensidad de corriente eléctrica versus la diferencia de potencial de funcionamiento del tubo donde se realiza el experimento.
+
+c) Calcular la longitud de onda del fotón emitido en la transición del primer estado excitado al estado base en el vapor de mercurio. Considerar que el potencial crítico es de 4,88 V.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Cátodo caliente, rejilla con un potencial acelerador variable, y colector con un pequeño potencial de frenado (1,5 V) detrás de la rejilla.
+
+b) La corriente cae cada 4,9 V: con esa energía el electrón excita al mercurio, se frena y no supera el potencial de frenado. En 9,8 V alcanza para excitar dos átomos, y así.
+
+c) $\boxed{\lambda = 2540\ \text{Å}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, págs. 19 y 20.
+
+**📘 Teoría:** [Unidad 4, Franck y Hertz: niveles sin mirar la luz](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-franck-hertz).
+:::
+
+## 14 · Auger en el zinc {#ej-14 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 4, adicional 14.** En el zinc, las energías de ionización de las capas K y L son, respectivamente, de 9,659 keV y 1,021 keV. Calcular la energía cinética del electrón Auger arrancado de la capa L por el rayo X correspondiente a $K_\alpha$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$E_K - 2E_L = \boxed{7{,}617\ \text{keV}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 4.pdf`, pág. 21; `Primera Parte/Guía 4.pdf`, pág. 42.
+
+**📘 Teoría:** [Unidad 4, ejemplo 11 (Auger en el zinc)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-11-auger-en-el-zinc).
+:::
+
+## Del Serway, capítulo 42 {#serway .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Los 19 problemas del libro que pide la guía.** El enunciado completo está en `LibroF4.pdf`, en la página que indica la tabla (es la del PDF, no la impresa). Las resoluciones son de `Guía 4.pdf`; donde hay un guion, no la encontré.
+
+| Nº | Qué pide | Enunciado | Tu resolución |
+|:--|:--|:--|:--|
+| 3 | Combinar dos líneas para hallar una tercera | pág. 142 | pág. 23 |
+| 5 | ¿A qué serie pertenece 94,96 nm? | pág. 142 | págs. 23 y 24 |
+| 6 | El átomo clásico que se colapsa: ¿en cuánto tiempo? | pág. 142 | págs. 24 y 25 |
+| 7 | Alfa de 4 MeV contra oro: distancia mínima y fuerza máxima | pág. 143 | pág. 26 |
+| 9 | Ionizar el hidrógeno desde $n = 1$ y $n = 3$ | pág. 143 | pág. 27 |
+| 10 | Energía para $2 \to 5$ y $4 \to 6$ | pág. 143 | pág. 27 (⚠️) |
+| 11 | Fotón de $5 \to 3$ | pág. 143 | pág. 27 |
+| 13 | Rapidez, $K$ y $U$ en el fundamental | pág. 143 | págs. 27 y 28 (⚠️) |
+| 14 | Dos átomos chocan, se frenan y emiten Lyman alfa | pág. 143 | pág. 28 |
+| 17 | Radio y $\lambda$ del electrón en $n = 3$ | pág. 143 | pág. 29 |
+| 19 | Ionizar con un fotón de 2,28 eV | pág. 143 | pág. 30 |
+| 21 | Diagrama de niveles del He⁺ | pág. 143 | pág. 30 |
+| 23 | Cómo se descubrió el deuterio | pág. 144 | pág. 31 |
+| 24 | El radio de Bohr con incertidumbre | pág. 144 | págs. 31 a 33 |
+| 49 | Potencial para rayos X de 70 pm | pág. 145 | pág. 34 |
+| 55 | $K_\alpha$ del molibdeno | pág. 145 | pág. 34 |
+| 68 | Temperatura para excitar $1 \to 2$ | pág. 147 | pág. 34 |
+| 89 | Positronio: radios y energías | pág. 149 | págs. 35 y 36 |
+| 91 | Principio de correspondencia | pág. 149 | págs. 36 y 37 |
+
+: {tbl-colwidths="[8,54,18,20]"}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultados
+Los impares son los que publica el libro (`LibroF4.pdf`, págs. 329 a 333); los pares los calculé yo.
+
+- **3.** 1,94 μm
+- **5.** Lyman, desde $n = 5$; no puede ser de Paschen ni de Balmer
+- **6.** $8{,}4\times10^{-10}$ s
+- **7.** $5{,}69\times10^{-14}$ m; 11,3 N
+- **9.** 13,6 eV; 1,51 eV
+- **10.** 2,86 eV; 0,472 eV
+- **11.** 0,968 eV; 1,28 μm; $2{,}34\times10^{14}$ Hz
+- **13.** $2{,}19\times10^6$ m/s; 13,6 eV; −27,2 eV
+- **14.** $4{,}42\times10^4$ m/s
+- **17.** 0,476 nm; 0,997 nm
+- **19.** $n = 3$; 520 km/s
+- **21.** $-54{,}4/n^2$ eV; ionización, 54,4 eV
+- **23.** 0,179 nm
+- **24.** Con $p \approx \hbar/r$: $r = a_0$ y $E = -13{,}6$ eV, igual que Bohr
+- **49.** 17,7 kV
+- **55.** 0,068 nm (con el método del libro)
+- **68.** 10,2 eV; 78 900 K
+- **89.** $0{,}106\,n^2$ nm; $-6{,}80/n^2$ eV
+- **91.** $f \to \dfrac{4\pi^2mk_e^2e^4}{h^3n^3}$, la frecuencia clásica
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con las resoluciones
+- **10** (pág. 27): escribe $1/5 - 1/2$ donde van los **cuadrados**, $1/25 - 1/4$. Son 2,86 eV.
+- **13 c** (pág. 28): $-4{,}362\times10^{-18}$ J está bien; son los −27,2 eV del libro.
+- **24** (pág. 33): la resolución "en clase" usa $\Delta p = \hbar/2r$, el mínimo, y da una energía cuatro veces mayor ($-54{,}4$ eV). El libro toma $\Delta p \approx \hbar/r$, que da justo Bohr. Es una estimación y las dos valen si decís cuál usás.
+:::

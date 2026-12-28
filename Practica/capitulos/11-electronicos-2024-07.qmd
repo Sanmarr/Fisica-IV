@@ -1,0 +1,113 @@
+---
+title: "Final de electrónicos · 10/07/2024"
+subtitle: "Cuatro ejercicios, 10 puntos"
+---
+
+El primer final de electrónicos que tenemos. En el PDF hay **dos resoluciones**: una en fondo negro (págs. 2 a 7) y otra en hoja cuadriculada (págs. 8 a 15). El final común del mismo día tiene los mismos ejercicios 1, 2 y 3; solo cambia el 4, que allá es de nuclear.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| [Ejercicio 1 · Choque y quedan pegadas](#ej-1) | conservar $E$ y $p$; transformar $p$ | [Unidad 1, ejemplo 5 (El de final: choque y quedan pegadas)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-5-el-de-final-choque-y-quedan-pegadas) |
+| [Ejercicio 2 · Hallar E a partir de R](#ej-2) | escalón, coeficiente $R$ | [Unidad 5, ejemplo 6 (Hallar E a partir de R)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-6-hallar-e-a-partir-de-r); [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon) |
+| [Ejercicio 3 · Autovalores reales y la gota de Millikan](#ej-3) | una demostración y un experimento | [Unidad 6, Demostración 1: los autovalores son reales](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-reales); [Unidad 4, ejemplo 1 (¿Para qué medir sin campo?)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-1-para-qué-medir-sin-campo) |
+| [Ejercicio 4 · Semiconductor y Fermi-Dirac](#ej-4) | bandas y estadística | [Unidad 9, ¿Qué es un semiconductor?](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-semiconductor); [Unidad 8, La distribución de Fermi-Dirac](../../../Teoria/_book/capitulos/08-estadistica.html#sec-fermi-dirac) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## Ejercicio 1 · Choque y quedan pegadas {#ej-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de electrónicos 10/07/2024, ejercicio 1 (3 puntos).**
+
+a) *(1,5 puntos)* Una partícula de masa $m_0$ (denominada el proyectil) se mueve a velocidad constante. En cierto instante colisiona contra otra partícula, inicialmente en reposo (denominada el blanco), de masa $2m_0$. Como resultado de la colisión, las dos partículas se unen, generándose una nueva partícula (denominada el producto). La energía cinética de la partícula proyectil es $2m_0c^2$, ¿cuánto vale la energía cinética de la partícula producto, expresada en función del dato $m_0$?
+
+b) *(1,5 puntos)* Si el laboratorio donde se realiza el experimento anterior se encuentra en una nave que se desplaza a $0{,}8c$ respecto de la Tierra en la misma dirección y sentido que la velocidad inicial del proyectil, calcular la cantidad de movimiento de la partícula producto en el sistema de la Tierra.
+
+*Nota:* la parte b resolverla de dos maneras diferentes.
+
+$$
+p'_{x'} = \frac{p_x - vE/c^2}{\sqrt{1 - v^2/c^2}}\ ;\quad p'_{y'} = p_y\ ;\quad p'_{z'} = p_z\ ;\quad E' = \frac{E - vp_x}{\sqrt{1 - v^2/c^2}}
+$$
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{K = (5 - \sqrt{17})\,m_0c^2 \approx 0{,}877\,m_0c^2}$, con $M = \sqrt{17}\,m_0$.
+
+b) $p = \tfrac53\left(\sqrt8 + 4\right)m_0c = \boxed{11{,}38\ m_0c}$ en el sentido del proyectil.
+
+**📂 Tu resolución:** `finales-electronicos/finales/5. Julio 2024.pdf`, págs. 2 a 4 (fondo negro); `finales-electronicos/finales/5. Julio 2024.pdf`, págs. 8 y 9 (cuadriculada); `more/…183017Z/1C 2024/1era Fecha/Resolución finaljulio 1 - 2024 1C.pdf`, págs. 1 y 2; `Finales.pdf`, págs. 147 y 148.
+
+**📘 Teoría:** [Unidad 1, ejemplo 5 (El de final: choque y quedan pegadas)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-5-el-de-final-choque-y-quedan-pegadas).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con una de las resoluciones
+**Qué dice:** la cuadriculada (pág. 9) llega a $p = 11{,}67\,m_0c$. **Qué va:** $11{,}38\,m_0c$. **Por qué:** arrastra mal la cuenta de $p'$, que es $\sqrt8\,m_0c = 2{,}83\,m_0c$ y no $3{,}0025\,m_0c$: escribe $2\sqrt{17}$ donde va $2\sqrt{17}\,(5 - \sqrt{17})$.
+
+Las otras dos, por el camino de las velocidades, dan $11{,}36\,m_0c$: es el mismo resultado, con $0{,}94c$ redondeado.
+:::
+
+## Ejercicio 2 · Hallar E a partir de R {#ej-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de electrónicos 10/07/2024, ejercicio 2 (2,5 puntos).** Una fuente emite electrones de energía $E$ los cuales se mueven libremente, en una región del eje $x$ (la región negativa) donde la energía potencial es cero, y en el sentido positivo del eje $x$. Al llegar a $x = 0$ interactúan con un blanco, interacción que se puede modelar mediante una distribución de energía potencial tipo escalón de altura $U_0$, siendo $E > U_0 = 20$ eV. Experimentalmente se midió el coeficiente de reflexión $R$, obteniéndose $R = 0{,}64$. Calcular el valor de la energía $E$.
+
+*Nota:* si se utilizan las expresiones de los coeficientes de reflexión/transmisión estas expresiones deben ser debidamente justificadas.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\dfrac{k_1}{k_2} = 9 \;\Rightarrow\; E = \dfrac{81}{80}\,U_0 = \boxed{20{,}25\ \text{eV}}$
+
+**📂 Tu resolución:** `finales-electronicos/finales/5. Julio 2024.pdf`, pág. 5; `finales-electronicos/finales/5. Julio 2024.pdf`, págs. 10 a 12 (con la demostración de $R$); `more/…183017Z/1C 2024/1era Fecha/Resolución finaljulio 1 - 2024 1C.pdf`, pág. 3; `Finales.pdf`, pág. 149; `Finales.pdf`, págs. 41 y 42 (el mismo, de un parcial de 2022).
+
+**📘 Teoría:** [Unidad 5, ejemplo 6 (Hallar E a partir de R)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-6-hallar-e-a-partir-de-r); [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon).
+:::
+
+## Ejercicio 3 · Autovalores reales y la gota de Millikan {#ej-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de electrónicos 10/07/2024, ejercicio 3 (2,5 puntos).**
+
+a) *(1,25 puntos)* Demostrar que los autovalores de un operador hermítico son reales.
+
+b) *(1,25 puntos)* En el experimento de Millikan, ¿por qué es necesario medir la velocidad de caída de la gota de aceite en ausencia de campo eléctrico? ¿Por qué se considera esa velocidad constante?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Hay que llegar a $(a_n - a_n^*)\displaystyle\int \psi_n^*\psi_n\,d\Omega = 0$. La integral no es cero, entonces $\boxed{a_n = a_n^*}$.
+
+b) Sin campo solo actúan peso, empuje y roce. De esa velocidad sale **el radio de la gota**, y con él su masa, que hace falta para despejar $q$. Es constante porque el roce crece con la velocidad y equilibra enseguida al peso: es la velocidad límite.
+
+**📂 Tu resolución:** `finales-electronicos/finales/5. Julio 2024.pdf`, págs. 6 y 7; `finales-electronicos/finales/5. Julio 2024.pdf`, págs. 14 y 15; `Segunda Parte/Guía de actividades Nº 6.pdf`, págs. 1 y 2 (a); `Finales.pdf`, pág. 150.
+
+**📘 Teoría:** [Unidad 6, Demostración 1: los autovalores son reales](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-reales); [Unidad 4, ejemplo 1 (¿Para qué medir sin campo?)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-1-para-qué-medir-sin-campo).
+:::
+
+## Ejercicio 4 · Semiconductor y Fermi-Dirac {#ej-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de electrónicos 10/07/2024, ejercicio 4 (2 puntos).**
+
+a) *(1 punto)* Según la teoría de bandas caracterizar a un semiconductor.
+
+b) *(1 punto)* Realizar el gráfico de la función de distribución de Fermi-Dirac para $T = 0$ K y para una temperatura cualquiera mayor que cero en función de la energía. ¿Qué representa esta función?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) A 0 K tiene la banda de valencia **llena** y la de conducción **vacía**, como un aislante, pero con una brecha chica (del orden de 1 eV). A temperatura ambiente algunos electrones la saltan, dejan huecos y conducen los dos.
+
+b) $f(E) = \dfrac{1}{e^{(E - E_F)/k_BT} + 1}$ es la **probabilidad de que un estado de energía $E$ esté ocupado**. A 0 K es un escalón: vale 1 hasta $E_F$ y 0 después. A $T > 0$ el escalón se redondea y en $E_F$ vale exactamente $\boxed{1/2}$.
+
+**📂 Tu resolución:** `finales-electronicos/finales/5. Julio 2024.pdf`, pág. 7 (a); `finales-electronicos/finales/5. Julio 2024.pdf`, pág. 13.
+
+**📘 Teoría:** [Unidad 9, ¿Qué es un semiconductor?](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-semiconductor); [Unidad 8, La distribución de Fermi-Dirac](../../../Teoria/_book/capitulos/08-estadistica.html#sec-fermi-dirac).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el gráfico en fondo negro
+**Qué dice:** la resolución de la pág. 7 dibuja una curva que sube como $\sqrt E$ y cae en $E_F$. **Qué va:** el escalón de la pág. 13. **Por qué:** esa curva es $n(E) = g(E)\,f(E)$, cuántos electrones hay en cada energía. Piden $f(E)$, que es una probabilidad y nunca pasa de 1.
+:::

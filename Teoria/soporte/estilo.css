@@ -4,3 +4,5 @@
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 /* salida del código */
 .cell-output-stdout pre { background: #f6f7f8; border-left: 3px solid #c2c2c2; padding: .6rem .9rem; }
+/* código un poco más chico, para que las líneas entren enteras */
+div.sourceCode pre.sourceCode { font-size: .78rem; }

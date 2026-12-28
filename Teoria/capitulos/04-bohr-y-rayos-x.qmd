@@ -1,0 +1,599 @@
+---
+title: "Bohr y rayos X"
+subtitle: "Los átomos tienen escalones de energía, y se ven en la luz que emiten"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import numpy as np
+import diagramas_u4 as D4
+```
+
+Al terminar esta unidad vas a poder:
+
+- deducir los radios y las energías del átomo de Bohr, y calcular cualquier línea del hidrógeno;
+- corregir esas energías por la masa del núcleo y por el retroceso, y saber cuál importa;
+- explicar los experimentos de Millikan y de Franck y Hertz;
+- explicar por qué un tubo de rayos X tiene picos, calcularlos y resolver un problema de Auger.
+
+```{python}
+#| label: fig-mapa-u4
+#| fig-cap: "El recorrido. En naranja, los temas que se tomaron."
+D4.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+| Dónde | Qué | Puntos |
+|:--|:--|:-:|
+| Final de **electrónicos**, 12/12/2024 | tubo de rayos X de tungsteno | 1,5 |
+| Final de **electrónicos**, 10/07/2024 | la gota de Millikan | 1,25 |
+| Final común, 12/12/2025 | electrón Auger en el cobre | 1,5 |
+| Final común, dic. 2024, 2.ª fecha | de K$\alpha$ a K$\beta$ | 1,5 |
+| Final común, 12/12/2024, tema 2 | deuterio en la línea H$\alpha$; medir K$\alpha$ con Bragg | 1,5 y 1,5 |
+| Final común, 18/07/2024 | K$\alpha$ del níquel | 1,5 |
+| Final común, 09/12/2021 | por qué no cae a cero la corriente de Franck-Hertz | – |
+| Recuperatorios de 2025 | choque electrón-mercurio; reconocer una serie | 2,5 y 1 |
+
+Si tenés poco tiempo: [la gota](#sec-gota), [Bohr](#sec-bohr) y [rayos X](#sec-moseley).
+:::
+
+**En el libro (Serway):** secciones 42.1 a 42.3 y 42.8. Franck-Hertz, Auger y las correcciones salen de las clases y de la guía 4.
+
+## La gota de Millikan {#sec-gota}
+
+### Qué se quería saber
+
+J. J. Thomson, en 1897, había medido el **cociente** $e/m$ del electrón desviándolo con campos eléctricos y magnéticos. Faltaba medir $e$ sola. Lo hizo Millikan, hacia 1909, con gotitas de aceite cargadas flotando entre dos placas.
+
+```{python}
+#| label: fig-gota
+#| fig-cap: "Las mismas fuerzas en los dos casos, salvo la eléctrica. En ambos la velocidad es constante, así que la suma de fuerzas da cero."
+D4.gota()
+```
+
+### Las dos mediciones
+
+El aire frena con la **ley de Stokes**: $F = 6\pi\eta rv$, donde $\eta$ es la viscosidad del aire y $r$ el radio de la gota.
+
+**Sin campo, la gota cae** con velocidad constante $v$. Peso igual a rozamiento:
+
+$$
+mg = 6\pi\eta r\,v
+$$
+
+**Con campo, la gota sube** con velocidad $v'$:
+
+$$
+qE = mg + 6\pi\eta r\,v'
+$$
+
+Dividí la segunda por la primera y despejá:
+
+$$
+\boxed{q = \frac{mg}{E}\cdot\frac{v + v'}{v}}
+$$
+
+Midiendo muchas gotas, $q$ salió siempre un múltiplo entero de $1{,}6\times10^{-19}$ C. **La carga está cuantizada.**
+
+### Ejemplo 1 · ¿Para qué medir sin campo? {.unnumbered}
+
+*Final de **electrónicos** del 10/07/2024, ejercicio 3b (1,25 puntos).* ¿Por qué hay que medir la velocidad de caída en ausencia de campo eléctrico? ¿Por qué se considera constante?
+
+**Por qué se mide.** Porque en la ecuación con campo hay **dos** incógnitas: la carga $q$ y la masa $m$ (o el radio) de la gota, que es demasiado chica para medirla con una regla o una balanza. La caída sin campo da la que falta. Reemplazá $m = \frac43\pi r^3\rho$ en $mg = 6\pi\eta rv$:
+
+$$
+r = \sqrt{\frac{9\,\eta\,v}{2\rho g}}
+$$
+
+Con $r$ sale $m$, y con $m$ sale $q$. (Si querés ser más exacto, en lugar de $\rho$ va $\rho - \rho_{\text{aire}}$, por el empuje.)
+
+**Por qué es constante.** Porque el rozamiento crece con la velocidad. Al principio la gota acelera, pero enseguida el rozamiento iguala al peso, la fuerza neta es cero y queda en su **velocidad límite**. La ecuación es la misma que la de la carga de un capacitor:
+
+$$
+m\frac{dv}{dt} = mg - 6\pi\eta rv \quad\Longrightarrow\quad v(t) = v_L\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{m}{6\pi\eta r}
+$$
+
+Para una gota de 1 µm de radio, $\tau \approx 10^{-5}$ s. El transitorio dura microsegundos y la gota se mira durante varios segundos.
+
+```{python}
+#| echo: true
+r, rho, eta, g = 1e-6, 900, 1.8e-5, 9.8      # aceite en aire
+v = 2 * rho * g * r**2 / (9 * eta)
+print(f"velocidad límite = {v * 1e3:.2f} mm/s,  tau = {v / g:.1e} s")
+```
+
+## Del átomo de Rutherford al problema {#sec-rutherford}
+
+**Thomson** imaginaba el átomo como una masa positiva con los electrones incrustados. **Rutherford** (1911) disparó partículas alfa contra una lámina de oro. Casi todas pasaban, pero unas pocas **rebotaban hacia atrás**. Con la carga positiva desparramada eso es imposible. Tenía que haber algo muy chico, con toda la carga positiva y casi toda la masa: el **núcleo**.
+
+Quedó un sistema solar: núcleo en el centro y electrones girando. Con dos problemas graves:
+
+1. **No es estable.** Un electrón que gira está acelerado, y una carga acelerada emite ondas, como una antena. Perdería energía y caería al núcleo en unos $10^{-11}$ segundos.
+2. **No explica los espectros.** Emitiría todos los colores, de manera continua. Un gas real emite solo algunos.
+
+## Los espectros {#sec-espectros}
+
+Si hacés pasar corriente por un gas a baja presión, emite luz. Separala con un prisma y aparecen **líneas**, siempre las mismas para cada elemento.
+
+![Arriba, espectros de **emisión**: cada elemento tiene su código de barras. Abajo, el de **absorción** del hidrógeno: las líneas oscuras están justo donde las de emisión. Figura 42.1 de Serway.](../soporte/img/espectros.png){#fig-espectros}
+
+Para el hidrógeno, Rydberg encontró una fórmula que daba todas las líneas:
+
+$$
+\frac1\lambda = R\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right), \qquad R = 1{,}097\times10^7\ \text{m}^{-1}
+$$
+
+$n_f$ fija la **serie** y $n_i$ es cualquier entero mayor.
+
+| Serie | $n_f$ | Zona |
+|:--|:-:|:--|
+| Lyman | 1 | ultravioleta |
+| Balmer | 2 | visible |
+| Paschen | 3 | infrarrojo |
+| Brackett | 4 | infrarrojo |
+
+Funcionaba perfecto y nadie sabía por qué.
+
+## El modelo de Bohr {#sec-bohr}
+
+### Los postulados
+
+Bohr (1913) agregó reglas nuevas al modelo de Rutherford:
+
+1. El electrón gira en círculos, atraído por la fuerza eléctrica. Se puede usar mecánica clásica.
+2. Solo algunas órbitas son **estables**, y en ellas **no irradia**.
+3. Son aquellas en las que el momento angular es un múltiplo entero de $\hbar$: $\boxed{L = m_evr = n\hbar}$, con $n = 1, 2, 3\dots$
+4. El átomo emite o absorbe un fotón al pasar de una órbita a otra: $\boxed{hf = |E_i - E_f|}$.
+
+La regla 3 la explicó De Broglie diez años después: en la órbita tiene que entrar un número entero de ondas, porque si no se cancela sola.
+
+```{python}
+#| label: fig-onda-orbita
+#| fig-cap: "Es una onda estacionaria cerrada sobre sí misma. Solo sobreviven las que empalman."
+D4.onda_orbita()
+```
+
+$$
+2\pi r = n\lambda = n\frac{h}{m_ev} \quad\Longrightarrow\quad m_evr = n\frac{h}{2\pi} = n\hbar
+$$
+
+### Deducción, paso a paso
+
+$k$ es la constante de Coulomb.
+
+**Paso 1. Segunda ley de Newton.** La fuerza eléctrica es la centrípeta:
+
+$$
+\frac{ke^2}{r^2} = \frac{m_ev^2}{r} \quad\Longrightarrow\quad m_ev^2 = \frac{ke^2}{r} \qquad(1)
+$$
+
+**Paso 2. La cuantización.** $v = \dfrac{n\hbar}{m_er}$. Reemplazada en (1):
+
+$$
+m_e\frac{n^2\hbar^2}{m_e^2r^2} = \frac{ke^2}{r} \quad\Longrightarrow\quad \boxed{r_n = \frac{\hbar^2}{m_eke^2}\,n^2 = a_0n^2}, \qquad a_0 = 0{,}529\ \text{Å}
+$$
+
+**Paso 3. La energía total.** Por (1), la cinética es $K = \frac12m_ev^2 = \dfrac{ke^2}{2r}$, justo la mitad de la potencial cambiada de signo:
+
+$$
+E = K + U = \frac{ke^2}{2r} - \frac{ke^2}{r} = -\frac{ke^2}{2r}
+$$
+
+**Paso 4. Juntar.** Con $r = a_0n^2$:
+
+$$
+\boxed{E_n = -\frac{ke^2}{2a_0}\,\frac{1}{n^2} = -\frac{13{,}6\ \text{eV}}{n^2}}
+$$
+
+El signo menos quiere decir que está **ligado**: hay que darle energía para sacarlo. El cero es el electrón libre y quieto. Para **ionizar** desde $n$ hacen falta $13{,}6/n^2$ eV.
+
+```{python}
+#| label: fig-orbitas
+#| fig-cap: "Las órbitas se alejan rápido. Al saltar hacia adentro, el electrón pierde energía y sale un fotón."
+D4.orbitas()
+```
+
+```{python}
+#| label: fig-niveles-h
+#| fig-cap: "Los niveles, en escala. Cada serie es un grupo de flechas que termina en el mismo nivel. El salto más largo es el de más energía, o sea el de λ más corta."
+D4.niveles()
+```
+
+**De dónde sale Rydberg.** Un salto de $n_i$ a $n_f$ emite $\dfrac{hc}{\lambda} = 13{,}6\left(\dfrac{1}{n_f^2} - \dfrac{1}{n_i^2}\right)$. Dividí por $hc$ y aparece $R = \dfrac{13{,}6}{hc} = 1{,}097\times10^7$ m⁻¹.
+
+::: {.callout-important}
+### Receta: transiciones en hidrógeno
+1. Pasá los datos a números cuánticos: energía del nivel → $n = \sqrt{13{,}6/|E_n|}$.
+2. $\Delta E = 13{,}6\left(\dfrac{1}{n_f^2} - \dfrac{1}{n_i^2}\right)$.
+3. $\lambda = \dfrac{12\,400}{\Delta E}$, en Å si $\Delta E$ está en eV.
+4. Para excitar con un **fotón** hace falta la energía **exacta**. Para excitar con un **electrón** que choca alcanza con **esa o más**: se queda con lo que sobra.
+5. "Primera línea" de una serie es el salto más corto (desde $n_f + 1$). "Segunda línea", desde $n_f + 2$.
+:::
+
+### Ejemplo 2 · Encontrar los niveles {.unnumbered}
+
+*Guía 4, adicional 5.* Un átomo de hidrógeno en un estado con energía de enlace 0,85 eV pasa a otro con energía de excitación 10,2 eV. ¿Qué energía tiene el fotón?
+
+**Energía de enlace** es la que falta para ionizarlo: $E = -0{,}85$ eV, y $n = \sqrt{13{,}6/0{,}85} = 4$. **Energía de excitación** se mide desde el fundamental: $E = -13{,}6 + 10{,}2 = -3{,}4$ eV, y $n = 2$.
+
+$$
+hf = -0{,}85 - (-3{,}4) = \boxed{2{,}55\ \text{eV}}
+$$
+
+Es la segunda línea de Balmer: luz azul verdosa de 4860 Å.
+
+### Ejemplo 3 · Electrones que excitan {.unnumbered}
+
+*Guía 4, adicionales 6 y 12.* Hidrógeno en el estado base es bombardeado con electrones. ¿Qué energía mínima deben tener para que se vea la segunda línea de Balmer? ¿Y qué longitud de onda de De Broglie máxima?
+
+La segunda línea de Balmer es $4 \to 2$. Pero los átomos **están en $n = 1$**: hay que llevarlos hasta $n = 4$.
+
+$$
+K = 13{,}6\left(1 - \frac1{16}\right) = \boxed{12{,}75\ \text{eV}}
+$$
+
+El error clásico es contestar 2,55 eV. La longitud de onda, con la fórmula de la unidad 3: $\lambda = 12{,}27/\sqrt{12{,}75} = \boxed{3{,}43\ \text{Å}}$. Es la **máxima** porque a más $\lambda$, menos energía.
+
+### Ejemplo 4 · ¿Es de Brackett? {.unnumbered}
+
+*Recuperatorio plus de 2025, ejercicio 4a.* Verdadero o falso: el fotón emitido al pasar de $-0{,}544$ eV a $-1{,}51$ eV es la segunda línea de Brackett.
+
+$n_i = \sqrt{13{,}6/0{,}544} = 5$ y $n_f = \sqrt{13{,}6/1{,}51} = 3$. **Falso.** Termina en 3, así que es de **Paschen**, la segunda línea. La segunda de Brackett es $6 \to 4$.
+
+### Átomos hidrogenoides
+
+Un ion con **un solo electrón** y $Z$ protones (He⁺, Li²⁺) es igual, cambiando $ke^2$ por $kZe^2$ en la deducción:
+
+$$
+\boxed{r_n = \frac{a_0n^2}{Z}} \qquad\qquad \boxed{E_n = -13{,}6\,\frac{Z^2}{n^2}\ \text{eV}}
+$$
+
+*Guía 4, adicional 9.* ¿Qué transición del He⁺ cae en el mismo lugar que H$\alpha$ ($3 \to 2$)? Con $Z = 2$, los niveles del He⁺ son $13{,}6\left(\dfrac{2}{n}\right)^2$: el nivel $n$ del He⁺ coincide con el $n/2$ del hidrógeno. Entonces $3 \to 2$ se corresponde con $\boxed{6 \to 4}$.
+
+### Qué explica y qué no
+
+| Anda | Falla |
+|:--|:--|
+| las líneas del hidrógeno y de iones con un electrón | átomos con dos o más electrones |
+| el tamaño del átomo | la intensidad de cada línea |
+| por qué es estable | por qué un campo magnético parte las líneas ([unidad 7](07-hidrogeno-y-spin.qmd)) |
+
+Además, una órbita con radio fijo tiene $\Delta r = 0$ y $\Delta p_r = 0$ a la vez: **viola el principio de incertidumbre**. Es una pregunta conceptual clásica.
+
+### Correspondencia
+
+El **principio de correspondencia** dice que la teoría nueva tiene que dar lo mismo que la clásica donde la clásica anda: órbitas enormes, $n$ grande.
+
+Clásicamente, el electrón emite a la frecuencia con que gira. Cuánticamente, a la del salto $n \to n - 1$:
+
+$$
+f = \frac{13{,}6}{h}\left(\frac{1}{(n-1)^2} - \frac{1}{n^2}\right) = \frac{13{,}6}{h}\,\frac{2n - 1}{n^2(n-1)^2} \;\xrightarrow{\ n \gg 1\ }\; \frac{13{,}6}{h}\cdot\frac{2}{n^3}
+$$
+
+Y la de giro es $\dfrac{v}{2\pi r} = \dfrac{n\hbar}{2\pi m_ea_0^2n^4}$, que da exactamente $\dfrac{13{,}6}{h}\cdot\dfrac{2}{n^3}$. Coinciden. Para $n = 10$ todavía difieren un 17 %; para $n = 100$, un 1,5 %.
+
+## Dos correcciones {#sec-correcciones}
+
+### El núcleo también se mueve: masa reducida
+
+Supusimos el núcleo fijo. En realidad los dos giran alrededor del centro de masa. El problema de dos cuerpos se convierte en el de uno solo cambiando $m_e$ por la **masa reducida**:
+
+$$
+\mu = \frac{m_eM}{m_e + M} \qquad\text{(siempre menor que } m_e\text{)}
+$$
+
+En la deducción, $m_e$ aparece en el denominador de $r_n$ y en el numerador de $E_n$:
+
+$$
+\boxed{r_n = \frac{m_e}{\mu}\,\frac{a_0n^2}{Z}} \qquad\qquad \boxed{E_n = -\frac{\mu}{m_e}\,13{,}6\,\frac{Z^2}{n^2}\ \text{eV}}
+$$
+
+::: {.callout-warning}
+### ⚠️ Ojo con el resumen
+En `Resumen_F4___1ra_parte.pdf`:
+
+| Dónde | Qué dice | Qué va | Por qué |
+|:--|:--|:--|:--|
+| ec. (7.4), pág. 22 | $E_n \propto \dfrac{m}{\mu}$ | $\dfrac{\mu}{m}$ | con $m/\mu$ el átomo quedaría **más** ligado al moverse el núcleo |
+| pág. 19 | $R = 1{,}097\times10^{-7}$ m⁻¹ | $10^{7}$ | con $10^{-7}$ la línea H$\alpha$ mediría 65 000 km |
+| pág. 20 | emite al pasar de $E_i < E_f$ | $E_i > E_f$ | para emitir tiene que **perder** energía |
+| pág. 21 | a 9,8 V chocan "elásticamente" dos veces | **inelásticamente** | en el choque elástico no excitan nada |
+
+La (7.3), la de los radios, está bien.
+:::
+
+### Ejemplo 5 · Cómo se descubre el deuterio {.unnumbered}
+
+*Final común del 12/12/2024 (tema 2), ejercicio 3b (1,5 puntos).* Con un espectrómetro de muy alta resolución mirás la línea H$\alpha$ de un tubo con hidrógeno. ¿Cómo explicás la posible existencia del deuterio? ¿Por qué hace falta alta resolución?
+
+**La idea.** El deuterio tiene la misma carga ($Z = 1$) pero el doble de masa. Cambia $\mu$, cambian un poquito los niveles y cambia $\lambda$: en lugar de una línea se ven **dos**, muy juntas.
+
+$$
+\frac{1}{\lambda} = R\,\frac{\mu}{m_e}\left(\frac14 - \frac19\right) \quad\Longrightarrow\quad \frac{\lambda_D}{\lambda_H} = \frac{\mu_H}{\mu_D}
+$$
+
+| | $\mu/m_e$ | $\lambda$ de $3 \to 2$ |
+|:--|:--|:--|
+| hidrógeno | 0,999456 | 6564,7 Å |
+| deuterio | 0,999728 | 6562,9 Å |
+| tritio | 0,999818 | 6562,3 Å |
+
+**La separación es 1,8 Å sobre 6563 Å**, menos de 0,03 %. Por eso hace falta alta resolución. La línea del deuterio está hacia $\lambda$ más corta y es muy tenue, porque hay muy poco.
+
+```{python}
+#| echo: true
+R, me = 1.0973732e7, 9.10938e-31
+for nombre, M in (("H", 1.672622e-27), ("D", 3.343584e-27), ("T", 5.007357e-27)):
+    f = 1 / (1 + me / M)                             # mu / me
+    print(f"{nombre}: mu/me = {f:.6f},  lambda = {1e10 / (R * f * 5 / 36):.1f} Å")
+```
+
+::: {.callout-warning}
+### ⚠️ Ojo con la guía 4, adicional 4
+**Qué dice:** para hidrógeno y **tritio** la respuesta es "del orden de 1,8 Å". **Qué va:** 2,4 Å. **Por qué:** 1,8 Å es la diferencia con el **deuterio**. El método es el mismo.
+:::
+
+### El caso extremo: el positronio
+
+Un electrón y un positrón girando uno alrededor del otro: $M = m_e$ y $\mu = m_e/2$. Los niveles valen **la mitad**, $E_n = -6{,}8/n^2$ eV, y las longitudes de onda el doble. Para $3 \to 2$: $\lambda = \dfrac{12\,400}{6{,}8\cdot5/36} = 13\,130$ Å. *(Guía 4, adicional 8.)*
+
+### El átomo retrocede al emitir
+
+El fotón se lleva momento $E_\gamma/c$, y el átomo, que estaba quieto, sale para atrás con lo mismo. Le toca un poco de energía cinética, así que al fotón le queda **menos** que $\Delta E$:
+
+$$
+\Delta E = E_\gamma + \frac{p^2}{2M} = E_\gamma + \frac{E_\gamma^2}{2Mc^2}
+$$
+
+Es una cuadrática en $E_\gamma$. La raíz positiva es
+
+$$
+\boxed{E_\gamma = Mc^2\left(\sqrt{1 + \frac{2\,\Delta E}{Mc^2}} - 1\right) \approx \Delta E\left(1 - \frac{\Delta E}{2Mc^2}\right)}
+$$
+
+Para **absorber** pasa lo contrario: el fotón tiene que traer un poco **más** que $\Delta E$, porque también tiene que empujar al átomo.
+
+¿Importa? El cambio en $\lambda$ es $\Delta\lambda = \lambda\,\dfrac{\Delta E}{2Mc^2} = \dfrac{h}{2Mc}$: para el hidrógeno, $6{,}6\times10^{-6}$ Å en **cualquier** línea. Nada, comparado con los 2 Å de la masa reducida. La velocidad de retroceso para $4 \to 1$ es $v = \dfrac{\Delta E}{Mc} = \dfrac{12{,}75}{938\times10^6}\,c = 4{,}08$ m/s.
+
+::: {.callout-warning}
+### ⚠️ Ojo con la guía 4, adicional 2b
+**Qué dice:** que la diferencia por el retroceso, en $3 \to 1$, es "del orden de 2 Å". La guía resuelta obtiene 0,03 Å. **Qué va:** $6{,}6\times10^{-6}$ Å. **Por qué:** es $h/2Mc$, la mitad de la longitud de onda Compton del protón. El 0,03 sale de restar dos números casi iguales redondeados (1025,76 y 1025,73). Usá la aproximación, que no tiene ese problema.
+:::
+
+## Franck y Hertz: niveles sin mirar la luz {#sec-franck-hertz}
+
+En 1914 hicieron pasar electrones por **vapor de mercurio** y midieron cuánta corriente llegaba. Es la prueba más directa de que un átomo solo acepta ciertas energías.
+
+```{python}
+#| label: fig-fh-circuito
+#| fig-cap: "El cátodo emite electrones y V los acelera hasta la rejilla. Después hay 1,5 V en contra: solo llegan al ánodo los que pasaron la rejilla con más de 1,5 eV."
+D4.fh_circuito()
+```
+
+```{python}
+#| label: fig-fh-curva
+#| fig-cap: "Forma de la curva. Mirá que los picos están separados siempre por la misma tensión: 4,9 V."
+D4.fh_curva()
+```
+
+### Leer la curva
+
+1. **Hasta 1,5 V no hay corriente.** Nadie vence el potencial de frenado.
+2. **De ahí a 4,9 V, sube.** Los choques son **elásticos**: el electrón rebota contra un átomo 370 000 veces más pesado y casi no pierde energía.
+3. **En 4,9 V, cae.** El electrón llega justo con la energía para excitar al mercurio. Ahora el choque es **inelástico**: la entrega toda y se queda sin energía para vencer los 1,5 V.
+4. **Después vuelve a subir.** El choque inelástico ocurre antes de la rejilla, y le queda camino para volver a acelerar.
+5. **En 9,8 V cae otra vez:** cada electrón excita a **dos** átomos, uno a mitad de camino y otro al final. Y así.
+
+**Conclusión:** el primer estado excitado del mercurio está a 4,9 eV del fundamental. No acepta ni 3 ni 4,5.
+
+**La confirmación.** Al desexcitarse, el átomo tiene que emitir un fotón de esa energía. Con 4,88 V, como en la guía: $\lambda = \dfrac{12\,400}{4{,}88} = 2540$ Å. Se busca esa línea ultravioleta y **está**.
+
+### Las preguntas que vienen con el experimento
+
+**¿Por qué mercurio?** Porque es un gas **monoatómico**. Una molécula también puede vibrar y rotar, y tendría muchas otras maneras de absorber energía.
+
+**¿Por qué la corriente nunca cae a cero?** *(Final común del 09/12/2021.)* Porque es estadístico. Siempre hay electrones que no chocaron con ningún átomo, o que chocaron menos veces, y llegan con energía de sobra.
+
+**¿Para qué están los 1,5 V?** Para que se note la caída. Sin ellos, un electrón que perdió casi todo igual llegaría al ánodo.
+
+### Ejemplo 6 · El choque elástico, en números {.unnumbered}
+
+*Recuperatorio, 2.º cuatrimestre de 2025, ejercicio 4 (2,5 puntos).* Un electrón con energía $K_i$ choca elásticamente con un átomo de mercurio en reposo e invierte su sentido. Mostrá que $\Delta K/K_i \approx 4m_e/M$. ¿El átomo se excitó?
+
+**Paso 1. Conservación**, con $v_i$ hacia adelante, $v_f$ hacia atrás y $V$ la del átomo:
+
+$$
+m_ev_i = -m_ev_f + MV \qquad\qquad \tfrac12m_ev_i^2 = \tfrac12m_ev_f^2 + \tfrac12MV^2
+$$
+
+**Paso 2. Despejar $V$.** De la primera, $m_e(v_i + v_f) = MV$. De la segunda, $m_e(v_i - v_f)(v_i + v_f) = MV^2$. Al dividirlas: $v_i - v_f = V$. Sumando las dos relaciones, $V = \dfrac{2m_e}{m_e + M}\,v_i$.
+
+**Paso 3. Lo que pierde el electrón** es lo que gana el átomo:
+
+$$
+\frac{\Delta K}{K_i} = \frac{\frac12MV^2}{\frac12m_ev_i^2} = \frac{4m_eM}{(m_e + M)^2} \approx \boxed{\frac{4m_e}{M}} = 1{,}1\times10^{-5}
+$$
+
+La aproximación vale porque $M \gg m_e$.
+
+**¿Se excitó? No.** El choque es elástico: toda la energía sigue siendo cinética. Si se hubiera excitado, el electrón habría perdido 4,9 eV. Pierde una cienmilésima parte, y por eso en Franck-Hertz llegan casi intactos.
+
+## Rayos X característicos {#sec-moseley}
+
+En la [unidad 2](02-fotones.qmd#sec-rx) un electrón que frenaba emitía un espectro **continuo** (*bremsstrahlung*), con $\lambda_{\text{mín}} = hc/eV$. Pero encima de esa curva hay **picos**.
+
+![Espectro de un tubo con blanco de molibdeno, a 37 kV. La joroba es el frenado; los picos Kα y Kβ son del molibdeno. Eje horizontal: λ en picómetros. Figura 42.22 de Serway.](../soporte/img/rx-molibdeno.png){#fig-rx-mo width=55%}
+
+| | Espectro continuo | Espectro característico |
+|:--|:--|:--|
+| De dónde sale | un electrón que **frena** | un electrón que **salta** de capa |
+| De qué depende | de la tensión $V$ | del **material** del blanco |
+| Si subís $V$ | $\lambda_{\text{mín}}$ baja | los picos **no se mueven** |
+
+### El mecanismo
+
+Los niveles de un átomo pesado se agrupan en **capas**: K ($n = 1$), L ($n = 2$), M ($n = 3$), N ($n = 4$).
+
+```{python}
+#| label: fig-capas
+#| fig-cap: "Todo empieza con un hueco en una capa interna. Lo llena un electrón de más afuera, y la diferencia de energía sale como un fotón… o como otro electrón."
+D4.capas()
+```
+
+1. El electrón proyectil **arranca** un electrón de la capa K. Queda un hueco.
+2. Uno de una capa de más afuera **baja** a taparlo.
+3. La diferencia de energía sale como un fotón de rayos X.
+
+El nombre de la línea dice dónde termina y desde dónde viene:
+
+| Línea | Salto |
+|:--|:--|
+| K$\alpha$ | L → K |
+| K$\beta$ | M → K |
+| L$\alpha$ | M → L |
+
+### La fórmula: Bohr con apantallamiento
+
+El electrón que cae desde L ve al núcleo, de carga $Z$, tapado por el electrón que **quedó** en la capa K. La carga efectiva es $Z - 1$:
+
+$$
+\boxed{hf = 13{,}6\,(Z - 1)^2\left(1 - \frac{1}{n^2}\right)\ \text{eV}} \qquad\text{K}\alpha: n = 2 \qquad \text{K}\beta: n = 3
+$$
+
+Para K$\alpha$, $E = 10{,}2\,(Z-1)^2$ eV. Tomando raíz:
+
+$$
+\sqrt f = \text{constante}\cdot(Z - 1)
+$$
+
+Esa es la **ley de Moseley** (1913).
+
+```{python}
+#| label: fig-moseley
+#| fig-cap: "Los cuatro elementos de la guía 4 caen sobre la recta. Corta en Z = 1, no en Z = 0: es el apantallamiento."
+D4.moseley()
+```
+
+Fue importante porque ordenó la tabla periódica por **número atómico** y no por peso, y dejó a la vista los elementos que faltaban descubrir.
+
+::: {.callout-important}
+### Receta: rayos X característicos
+1. **¿Dónde termina y de dónde viene?** K$\alpha$ = L → K; K$\beta$ = M → K.
+2. $E = 13{,}6(Z-1)^2\left(1 - \frac{1}{n^2}\right)$ y $\lambda = 12\,400/E$.
+3. Si te dan $\lambda$ y piden el elemento: $Z = 1 + \sqrt{E_{K\alpha}/10{,}2}$, redondeado al entero.
+4. Si te dan las **energías de ionización** de las capas, usalas: $E_{K\alpha} = E_K - E_L$. Es más exacto que Bohr.
+5. Para que aparezca la serie K, el tubo necesita $eV \ge E_K$: la energía para **arrancar** un electrón de K, no la del salto.
+:::
+
+### Ejemplo 7 · El tubo de tungsteno {.unnumbered}
+
+*Final de **electrónicos** del 12/12/2024, ejercicio 3b (1,5 puntos).* Un tubo de rayos X con blanco de tungsteno. a) Explicá la existencia de una $\lambda$ mínima en el continuo. b) ¿Por qué hace falta un potencial mínimo bien determinado para ver también el espectro característico? c) Explicá el origen de las líneas L$\alpha$.
+
+**a)** El espectro continuo es radiación de frenado. El electrón llega con $K = eV$ y al frenar emite fotones. Puede repartir esa energía entre varios choques, y por eso salen todas las $\lambda$ largas. Lo máximo que puede hacer es entregar **toda** en un solo fotón:
+
+$$
+eV = hf_{\text{máx}} = \frac{hc}{\lambda_{\text{mín}}} \quad\Longrightarrow\quad \lambda_{\text{mín}} = \frac{hc}{eV}
+$$
+
+No puede haber un fotón con más energía que la que traía el electrón. Depende solo de $V$, no del tungsteno.
+
+**b)** El característico necesita primero un **hueco** en una capa interna. Los electrones de cada capa están atados con una energía bien definida, propia del tungsteno. Mientras $eV$ sea menor que esa energía, el proyectil frena y emite el continuo, pero no arranca a nadie: no hay hueco, no hay salto y no hay picos. Cada serie aparece recién cuando $eV$ alcanza la energía de ionización de su capa.
+
+**c)** El proyectil arranca un electrón de la capa **L** y queda un hueco. Lo ocupa un electrón de la capa **M**. El salto M → L emite un fotón de energía $E_M - E_L$: esa es la línea L$\alpha$. (Desde N sería L$\beta$.)
+
+### Ejemplo 8 · Del Kα al Kβ sin saber Z {.unnumbered}
+
+*Final común, diciembre de 2024, 2.ª fecha, ejercicio 1.* Un átomo emite un fotón K$\alpha$ de 4,09 keV. ¿Qué longitud de onda tiene su K$\beta$?
+
+El factor $13{,}6(Z-1)^2$ es el mismo en las dos. Al dividir, se va:
+
+$$
+\frac{E_{K\beta}}{E_{K\alpha}} = \frac{1 - \frac19}{1 - \frac14} = \frac{8/9}{3/4} = \frac{32}{27} \quad\Longrightarrow\quad E_{K\beta} = 4{,}85\ \text{keV}, \qquad \lambda = \frac{12\,400}{4850} = \boxed{2{,}56\ \text{Å}}
+$$
+
+De paso: $Z = 1 + \sqrt{4090/10{,}2} = 21$, es escandio.
+
+### Ejemplo 9 · Reconocer elementos {.unnumbered}
+
+*Guía 4, adicional 11.* Las líneas K$\alpha$ de cuatro muestras miden 1,94, 1,79, 1,66 y 1,54 Å.
+
+```{python}
+#| echo: true
+for lam in (1.94, 1.79, 1.66, 1.54):
+    E = 12398.4 / lam
+    print(f"{lam:.2f} Å  ->  {E:6.0f} eV  ->  Z = {1 + np.sqrt(E / 10.204):.2f}")
+```
+
+Son **26, 27, 28 y 29**: hierro, cobalto, níquel y cobre. Así se analiza hoy de qué está hecha una aleación sin romperla.
+
+**¿Y cómo se mide esa $\lambda$?** *(Final común del 12/12/2024, tema 2, ejercicio 3a.)* Con un **espectrómetro de cristal**. Hace falta una "rejilla" con separación del orden de 1 Å: los planos atómicos de un cristal de $d$ conocida. Se gira hasta encontrar el máximo, se mide $\theta$ desde el plano y se usa la [ley de Bragg](03-ondas-de-materia.qmd#sec-bragg), $\lambda = 2d\,\text{sen}\,\theta/n$.
+
+## El electrón Auger {#sec-auger}
+
+Cuando un electrón de L baja a K, la energía no siempre sale del átomo como luz. A veces **se la lleva otro electrón** del mismo átomo, que sale despedido. Es el **electrón Auger**.
+
+La cuenta es un balance: recibe la energía del salto, gasta una parte en liberarse y el resto es cinética.
+
+$$
+\boxed{K_{\text{Auger}} = E_{\text{salto}} - E_{\text{ionización de su capa}}}
+$$
+
+Es la misma idea del efecto fotoeléctrico, $K = hf - \phi$, adentro de un solo átomo.
+
+### Ejemplo 10 · Auger en el cobre {.unnumbered}
+
+*Final común del 12/12/2025, ejercicio 2 (1,5 puntos).* En el cobre ($Z = 29$) la capa M se ioniza con 0,074 keV. Calculá la energía cinética del electrón Auger arrancado de M por el fotón K$\alpha$.
+
+**Paso 1. El K$\alpha$:** $E = 13{,}6\cdot28^2\cdot\frac34 = 8{,}00$ keV.
+
+**Paso 2. Restar:** $K = 8{,}00 - 0{,}074 = \boxed{7{,}92\ \text{keV}}$.
+
+La cátedra da 7,95 keV porque pasa por $\lambda = 1{,}55$ Å y redondea. Es la misma cuenta.
+
+### Ejemplo 11 · Auger en el zinc {.unnumbered}
+
+*Guía 4, adicional 14.* En el zinc, las capas K y L se ionizan con 9,659 y 1,021 keV. ¿Qué energía tiene el Auger arrancado de L por el K$\alpha$?
+
+Acá te dan las energías reales: no uses Bohr. $E_{K\alpha} = 9{,}659 - 1{,}021 = 8{,}638$ keV, y
+
+$$
+K = 8{,}638 - 1{,}021 = \boxed{7{,}617\ \text{keV}}
+$$
+
+El 1,021 se resta dos veces: una por el electrón que **bajó** y otra por el que **salió**.
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**Millikan:** sin campo, $mg = 6\pi\eta rv$ (da $r$ y $m$) · con campo, $qE = mg + 6\pi\eta rv'$ · $q = \frac{mg}{E}\frac{v + v'}{v}$.
+
+**Bohr:** $m_evr = n\hbar$ · $r_n = a_0n^2/Z$, $a_0 = 0{,}529$ Å · $E_n = -13{,}6\,Z^2/n^2$ eV.
+
+**Líneas:** $\frac1\lambda = RZ^2\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right)$, $R = 1{,}097\times10^7$ m⁻¹ · Lyman 1, Balmer 2, Paschen 3, Brackett 4.
+
+**Masa reducida:** $\mu = \frac{m_eM}{m_e + M}$ · $E \to \frac{\mu}{m_e}E$ · $r \to \frac{m_e}{\mu}r$.
+
+**Retroceso:** $E_\gamma \approx \Delta E\left(1 - \frac{\Delta E}{2Mc^2}\right)$.
+
+**Franck-Hertz (Hg):** picos cada 4,9 V · fotón de 2540 Å.
+
+**Rayos X:** $\lambda_{\text{mín}} = hc/eV$ · $E_K = 13{,}6(Z-1)^2\left(1 - \frac{1}{n^2}\right)$ eV · $E_{K\alpha} = 10{,}2(Z-1)^2$ eV.
+
+**Auger:** $K = E_{\text{salto}} - E_{\text{ion}}$.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Olvidar que el gas está en el **fundamental**: para ver $4 \to 2$ hay que excitar $1 \to 4$.
+- Usar $Z$ en lugar de $Z - 1$ en los rayos X, o $Z - 1$ en un ion con un solo electrón.
+- Decir que los picos característicos se corren al subir la tensión. Se corre $\lambda_{\text{mín}}$.
+- Decir que para ver K$\alpha$ alcanza con $eV = E_{K\alpha}$. Hay que **arrancar** el electrón: $eV \ge E_K$.
+- Poner $m_e/\mu$ en la energía. Va $\mu/m_e$: la energía baja en módulo.
+- En Franck-Hertz, llamar "elástico" al choque que excita.
+- En la gota, olvidar que en los dos casos la velocidad es constante y por eso las fuerzas suman cero.
+:::

@@ -18,6 +18,18 @@ book:
       chapters:
         - capitulos/01-dinamica-relativista.qmd
         - capitulos/02-fotones.qmd
+        - capitulos/03-ondas-de-materia.qmd
+        - capitulos/04-bohr-y-rayos-x.qmd
+    - part: "Mecánica cuántica"
+      chapters:
+        - capitulos/05-schrodinger-1d.qmd
+        - capitulos/06-operadores.qmd
+        - capitulos/07-hidrogeno-y-spin.qmd
+    - part: "Muchas partículas"
+      chapters:
+        - capitulos/08-estadistica.qmd
+        - capitulos/09-conduccion-y-bandas.qmd
+        - capitulos/10-particulas.qmd
   appendices:
     - capitulos/90-machete.qmd
   search: true

@@ -1,0 +1,262 @@
+---
+title: "Partículas"
+subtitle: "De qué está hecho lo demás, y por qué un neutrón es un imán"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import numpy as np
+import diagramas_u10 as D10
+```
+
+Al terminar esta unidad vas a poder:
+
+- ubicar a cada partícula en el mapa: quark, leptón, mediador, barión, mesón;
+- decir qué es una antipartícula y cuándo una partícula es la suya propia;
+- explicar por qué el neutrón, que es neutro, tiene momento magnético;
+- explicar qué es una partícula virtual, con dos ejemplos;
+- explicar la oscilación de neutrinos.
+
+```{python}
+#| label: fig-mapa-u10
+#| fig-cap: "El recorrido. En naranja, lo que se tomó."
+D10.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+Es corto y conceptual: hay cuatro preguntas tomadas, y las cuatro tienen una respuesta de un párrafo.
+
+| Dónde | Qué | Puntos |
+|:--|:--|:-:|
+| **Electrónicos**, 10/12/2026, ej. 4a | ¿puede una partícula ser su propia antipartícula? Ejemplos | 1,25 |
+| **Electrónicos**, 10/12/2026, ej. 4b | ¿el neutrón tiene momento dipolar magnético? | 1,25 |
+| Común, 16/12/2026 | oscilación de neutrinos | 1,25 |
+| Común, 19/12/2025 | partículas virtuales: dos ejemplos | 1 |
+
+Las dos primeras son **un cuarto del último final de electrónicos**. Empezá por ahí.
+:::
+
+**En el libro (Serway):** capítulo 46, secciones 46.1 a 46.5 y 46.8 a 46.10.
+
+## El mapa {#sec-mapa}
+
+Hay partículas **elementales**, que no tienen partes, y partículas **compuestas**, hechas de quarks.
+
+```{python}
+#| label: fig-arbol
+#| fig-cap: "Todo lo que hace falta ubicar. El protón y el neutrón no son elementales; el electrón, sí."
+D10.arbol()
+```
+
+- **Quarks:** seis, con carga $+\frac23e$ (u, c, t) o $-\frac13e$ (d, s, b). Tienen además **carga de color**, que es la de la fuerza fuerte. Nunca se ven sueltos.
+- **Leptones:** el electrón, el muón y el tau, con carga $-e$, y un neutrino para cada uno, sin carga. No sienten la fuerza fuerte.
+- **Mediadores:** bosones que transmiten las fuerzas.
+- **Hadrones:** compuestos de quarks. Los **bariones** tienen tres (el protón es *uud*, el neutrón es *udd*). Los **mesones**, un quark y un antiquark. La materia común son quarks u y d, y electrones.
+
+![El modelo estándar. "Intensa" es la fuerza nuclear fuerte. Figura 46.14 de Serway.](../soporte/img/modelo-estandar.png){#fig-modelo-estandar}
+
+| Fuerza | Mediador | Alcance |
+|:--|:--|:--|
+| Fuerte | gluón | ~10⁻¹⁵ m |
+| Electromagnética | fotón | infinito |
+| Débil | W⁺, W⁻, Z⁰ | ~10⁻¹⁸ m |
+| Gravitatoria | gravitón (no observado) | infinito |
+
+::: {.callout-warning}
+### ⚠️ Ojo con `Resumen_F4 - 2da parte`, pág. 26
+**Qué dice:** "Tau: otro **mesón** con carga". **Qué va:** el tau es un **leptón**. **Por qué:** los mesones están hechos de quarks. El tau es elemental: es un electrón unas 3500 veces más pesado.
+:::
+
+## Antipartículas {#sec-antiparticulas}
+
+### Qué es
+
+Dirac combinó la cuántica con la relatividad y le salieron soluciones de más: predijo una partícula igual al electrón pero con carga positiva. Cuatro años después, en 1932, Anderson la encontró: el **positrón**.
+
+**A cada partícula le corresponde una antipartícula: la misma masa, el mismo spin y el mismo tiempo de vida, pero todas las "cargas" con el signo opuesto.**
+
+"Cargas", en plural, es la clave de la pregunta del examen. No es solo la eléctrica:
+
+| Número | Quién lo tiene |
+|:--|:--|
+| carga eléctrica | electrón, quarks, W… |
+| carga de color | quarks, gluones |
+| número bariónico $B$ | +1 los bariones, −1 los antibariones |
+| número leptónico $L$ | +1 los leptones, −1 los antileptones |
+| sabor (extrañeza y otros) | los que tienen quarks s, c, b, t |
+
+Cuando se encuentran, se **aniquilan** y su masa se vuelve energía. Al revés, un fotón con energía suficiente crea un **par**. Las dos cosas están en la [unidad 2](02-fotones.qmd).
+
+![Pares electrón-positrón creados por rayos gamma en una placa de plomo. El campo magnético los curva para lados opuestos: misma masa, carga opuesta. Figura 46.2 de Serway.](../soporte/img/pares.png){#fig-pares}
+
+### ¿Puede una partícula ser su propia antipartícula? {#sec-propia}
+
+*Final de **electrónicos** del 10/12/2026, ejercicio 4a (1,25 puntos).* Dar ejemplos.
+
+> **Sí.** Ocurre cuando **todas** sus cargas son cero: la eléctrica, la de color, la de sabor, el número bariónico y el leptónico. Al invertir el signo de todas queda lo mismo, así que partícula y antipartícula son indistinguibles.
+>
+> **Ejemplos:** el **fotón**, el bosón **Z⁰**, y mesones neutros como el **π⁰**. También lo sería el gravitón, si existe.
+
+**No alcanza con ser neutra.** Es donde se pierde el punto:
+
+```{python}
+#| label: fig-quarks
+#| fig-cap: "Neutrón y antineutrón son neutros los dos, pero están hechos de otra cosa. El π⁰, en cambio, es un quark con su antiquark: al cambiar uno por otro queda igual."
+D10.quarks()
+```
+
+| Partícula | ¿Es su propia antipartícula? | Por qué |
+|:--|:-:|:--|
+| Fotón | **sí** | no tiene ninguna carga |
+| Z⁰ | **sí** | ídem |
+| π⁰ | **sí** | $u\bar u$ mezclado con $d\bar d$: al invertir, lo mismo |
+| Neutrón | no | $B = +1$; el antineutrón tiene $B = -1$ |
+| K⁰ | no | neutro, pero con extrañeza: $d\bar s$ contra $s\bar d$ |
+| Electrón | no | tiene carga eléctrica |
+| Neutrino | **no se sabe** | depende de si el número leptónico es una carga de verdad; hay experimentos en curso |
+
+Dos fotones idénticos pueden viajar juntos y no se aniquilan por ser "antipartículas". Que sean su propia antipartícula significa que **no hay un antifotón distinto**.
+
+## El imán del neutrón {#sec-neutron}
+
+*Final de **electrónicos** del 10/12/2026, ejercicio 4b (1,25 puntos).* ¿El neutrón tiene momento dipolar magnético?
+
+> **Sí.** Aunque su carga total es cero, el neutrón **no es elemental**: está compuesto por tres quarks, *udd*, que tienen **carga eléctrica** y **spin**, y se mueven. Cada uno aporta momento magnético, por su spin y por su movimiento, y la suma no da cero. El resultado es **negativo**: apunta en sentido **opuesto al spin** del neutrón.
+
+```{python}
+#| label: fig-espiras-neutron
+#| fig-cap: "Una imagen clásica: cargas positivas y negativas en igual cantidad, girando para el mismo lado pero a distinta distancia. La carga se cancela; las corrientes, no."
+D10.espiras_neutron()
+```
+
+El dato, en **magnetones nucleares** ($\mu_N = e\hbar/2m_p = 5{,}05\times10^{-27}$ J/T, unas 1836 veces menor que el de Bohr):
+
+$$
+\mu_p = +2{,}79\,\mu_N \qquad\qquad \boxed{\mu_n = -1{,}91\,\mu_N}
+$$
+
+Es, además, una **prueba** de que el neutrón tiene estructura: una partícula elemental sin carga y descripta por la ecuación de Dirac tendría momento cero.
+
+::: {.callout-note collapse="true"}
+### De yapa: sacar el signo con los quarks
+Suponé que el momento de cada quark es proporcional a su carga: $\mu_u = +\frac23k$ y $\mu_d = -\frac13k$. En el neutrón, los dos d tienen spines paralelos entre sí y el u queda, en promedio, opuesto. Combinando los spines (resultado de cuántica que no se pide):
+
+$$
+\mu_n = \frac{4\mu_d - \mu_u}{3} = \frac{-\frac43 - \frac23}{3}k = -\frac23k \qquad\qquad \mu_p = \frac{4\mu_u - \mu_d}{3} = \frac{\frac83 + \frac13}{3}k = k
+$$
+
+El cociente predicho es $\mu_n/\mu_p = -0{,}67$, y el medido, $-1{,}91/2{,}79 = -0{,}68$. Tres quarks explican el imán.
+:::
+
+**¿Y para qué sirve?** Como los neutrones no tienen carga pero sí imán, atraviesan un material y sienten su magnetismo. Se usan para ver cómo están ordenados los momentos magnéticos adentro.
+
+## Partículas virtuales {#sec-virtuales}
+
+*Final común del 19/12/2025, ejercicio 3b (1 punto).* ¿Qué son? Dar dos ejemplos.
+
+> Son partículas que existen durante un tiempo tan corto que **no se pueden detectar directamente**. Crear una partícula de masa $m$ requiere una energía $mc^2$ que no está disponible. La incertidumbre $\Delta E\,\Delta t \ge \hbar/2$ permite que aparezca, siempre que desaparezca en un tiempo $\Delta t \sim \hbar/2mc^2$. **Son las que transmiten las fuerzas**: dos partículas interactúan intercambiando una virtual.
+
+**Ejemplos:**
+
+1. Dos electrones se repelen intercambiando un **fotón virtual**.
+2. Un protón y un neutrón se atraen intercambiando un **pion virtual** (el modelo de Yukawa).
+
+Otro: en la desintegración beta, un quark d pasa a u emitiendo un **W⁻ virtual**, que enseguida se vuelve electrón y antineutrino.
+
+```{python}
+#| label: fig-feynman
+#| fig-cap: "Diagramas de Feynman. Las líneas que entran y salen son partículas reales. La del medio, que nace y muere adentro, es la virtual."
+D10.feynman()
+```
+
+### Por qué unas fuerzas llegan lejos y otras no
+
+En el tiempo que vive, la virtual no puede ir más rápido que la luz. Entonces recorre a lo sumo $d = c\,\Delta t$:
+
+$$
+\boxed{d \approx \frac{\hbar}{2mc} = \frac{\hbar c}{2mc^2}}
+$$
+
+**Cuanto más pesado el mediador, más corto el alcance.**
+
+### Ejemplo 1 · El alcance de cada fuerza {.unnumbered}
+
+Con $\hbar c = 197$ MeV·fm:
+
+- **Pion** (139,6 MeV): $d = \dfrac{197}{2\cdot139{,}6} = \boxed{0{,}7\ \text{fm}}$. El tamaño de un nucleón. Yukawa hizo la cuenta al revés: con el alcance de la fuerza nuclear, ~1 fm, predijo una masa de unos 100 MeV **doce años antes** de que se descubriera el pion.
+- **W** (80 400 MeV): $d \approx 10^{-3}$ fm. Por eso la fuerza débil parece débil.
+- **Fotón** ($m = 0$): $d = \infty$. Por eso la ley de Coulomb llega a cualquier distancia.
+
+## Qué procesos están permitidos {#sec-conservacion}
+
+Además de energía, momento y carga eléctrica, en toda reacción se conservan:
+
+- el **número bariónico**, $B$;
+- el **número leptónico** de cada familia: $L_e$, $L_\mu$, $L_\tau$ (salvo en la oscilación de neutrinos, que viene enseguida).
+
+### Ejemplo 2 · Cuentas de números cuánticos {.unnumbered}
+
+**a) $n \to p + e^- + \bar\nu_e$** (desintegración beta)
+
+| | antes | después | |
+|:--|:-:|:-:|:-:|
+| Carga | 0 | +1 − 1 + 0 = 0 | ✔ |
+| $B$ | 1 | 1 + 0 + 0 = 1 | ✔ |
+| $L_e$ | 0 | 0 + 1 − 1 = 0 | ✔ |
+
+Está permitida. Y se ve por qué tiene que salir un **anti**neutrino.
+
+**b) $p \to e^+ + \pi^0$.** Carga: 1 → 1 ✔. $B$: 1 → 0 ✘. **Prohibida.** Por eso el protón, que es el barión más liviano, es estable, y la materia no se deshace.
+
+**c) $\gamma \to e^-$.** Carga: 0 → −1 ✘. Tiene que salir un par.
+
+## Oscilación de neutrinos {#sec-neutrinos}
+
+*Final común del 16/12/2026, ejercicio 4b (1,25 puntos).*
+
+> Los neutrinos vienen en **tres sabores**: electrónico, muónico y tauónico. Se observó que **cambian de sabor mientras viajan**: uno que nace muónico puede detectarse como tauónico. Ocurre porque un neutrino de sabor definido **no tiene masa definida**: es una **superposición** de tres estados de masa. Cada uno evoluciona con una fase distinta, y al interferir, la mezcla cambia con la distancia. Implica que los neutrinos **tienen masa**, y que no son las tres iguales. La probabilidad de cambio depende de la **distancia recorrida** y de la **energía**.
+
+**Es la unidad 6.** El sabor y la masa son dos observables que no conmutan. Un estado de sabor es como el $(\psi_1 + \psi_2)/\sqrt2$ del pozo: dos componentes que giran a distinta frecuencia dan un batido. Allá oscilaba la posición; acá, el sabor.
+
+```{python}
+#| label: fig-oscilacion
+#| fig-cap: "Neutrinos muónicos de 1 GeV, con dos sabores y mezcla máxima. A 500 km casi todos cambiaron; a 1000 km volvieron."
+D10.oscilacion()
+```
+
+**Cómo se supo.** Del Sol llegaba un tercio de los neutrinos electrónicos esperados. No faltaban: habían cambiado de sabor en el camino, y los detectores solo veían los electrónicos. Si los neutrinos no tuvieran masa, los tres girarían con la misma fase y no habría oscilación.
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**Elementales:** quarks, leptones, mediadores. **Compuestas (hadrones):** bariones (3 quarks) y mesones ($q\bar q$).
+
+**p** = *uud*, **n** = *udd*. Cargas: u, $+\frac23$; d, $-\frac13$.
+
+**Antipartícula:** misma masa y spin; todas las cargas opuestas.
+
+**Propia antipartícula:** si **todas** las cargas son cero: fotón, Z⁰, π⁰. El neutrón **no**.
+
+**Neutrón:** $\mu_n = -1{,}91\,\mu_N$, opuesto al spin, por los quarks cargados que lleva adentro.
+
+**Virtuales:** $\Delta t \sim \hbar/2mc^2$ · alcance $\hbar/2mc$ · fotón (Coulomb), pion (nuclear), W (beta).
+
+**Se conservan:** energía, momento, carga, $B$, $L_e$, $L_\mu$, $L_\tau$.
+
+**Neutrinos:** sabor = superposición de masas ⇒ oscilan ⇒ tienen masa.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Decir que toda partícula **neutra** es su propia antipartícula. El neutrón es el contraejemplo.
+- Decir que el neutrón no tiene momento magnético porque no tiene carga.
+- Decir que el momento del neutrón va en el sentido del spin.
+- Decir que las partículas virtuales violan la conservación de la energía. Duran menos de lo que haría falta para medirlo.
+- Poner al muón o al tau entre los mesones. Son leptones.
+- Explicar la oscilación de neutrinos sin decir que implica masa.
+:::

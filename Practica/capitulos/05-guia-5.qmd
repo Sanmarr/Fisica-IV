@@ -1,0 +1,388 @@
+---
+title: "Guía 5 · Schrödinger en una dimensión"
+subtitle: "Trece adicionales y dieciocho del Serway"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import diagramas_practica as D
+```
+
+La guía más tomada en los finales de electrónicos: siempre hay un potencial. En `Guía 5.pdf` los adicionales 1 a 9 están repartidos en las págs. 2 a 9 (primera pasada) y 10 a 40. **Ninguno de los del Serway está resuelto.** Si tenés poco tiempo: 4, 6, 7a y 9.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| [1 · Estados estacionarios](#ej-1) | demostración: separar variables | [Unidad 5, La ecuación](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-ecuacion) |
+| [2 · La partícula libre](#ej-2) | onda plana | [Unidad 5, La ecuación](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-ecuacion); [Unidad 3, El paquete de ondas](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-paquete) |
+| [3 · Carga en un campo electrostático](#ej-3) | plantear | [Unidad 5, La ecuación](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-ecuacion) |
+| [4 · Pozo infinito](#ej-4) | el problema base | [Unidad 5, Pozo infinito](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-pozo-infinito) |
+| [5 · Continuidad y corriente](#ej-5) | demostración | [Unidad 5, La corriente de probabilidad](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-corriente) |
+| [6 · El escalón](#ej-6) | el más tomado | [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon) |
+| [7 · Pozo finito](#ej-7) | ecuaciones trascendentes | [Unidad 5, Una pared finita: ecuaciones trascendentes](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-trascendentes) |
+| [8 · La barrera](#ej-8) | túnel | [Unidad 5, La barrera y el efecto túnel](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-barrera) |
+| [9 · Tres energías en un potencial](#ej-9) | leer un potencial | [Unidad 5, ejemplo 5 (Leer el espectro en el dibujo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-5-leer-el-espectro-en-el-dibujo); [Unidad 5, El método para cualquier potencial](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-metodo) |
+| [10 · Quién atraviesa mejor](#ej-10) | túnel y masa | [Unidad 5, ejemplo 10 (Quién atraviesa mejor)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-10-quién-atraviesa-mejor) |
+| [11 · Las amplitudes a partir de un conteo](#ej-11) | $T$ con las $k$ | [Unidad 5, ejemplo 8 (Las amplitudes a partir de un conteo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-8-las-amplitudes-a-partir-de-un-conteo) |
+| [12 · Dos barreras](#ej-12) | $T$ con las $k$, transmisión total | [Unidad 5, ejemplo 8 (Las amplitudes a partir de un conteo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-8-las-amplitudes-a-partir-de-un-conteo); [Unidad 5, La barrera y el efecto túnel](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-barrera) |
+| [13 · El pozo delta](#ej-13) | otra condición de borde | [Unidad 5, ejemplo 9 (El pozo delta)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-9-el-pozo-delta) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## 1 · Estados estacionarios {#ej-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 1.** Demostrar que para problemas conservativos la llamada solución de estado estacionario de la ecuación de Schrödinger se puede escribir de la siguiente manera:
+
+$$
+\Psi(\vec r, t) = \psi(\vec r)\,e^{-i\omega t}
+$$
+
+donde $\omega = 2\pi E/h$ y $\psi(\vec r)$ es la solución de la ecuación de Schrödinger independiente del tiempo o de estado estacionario. ¿Por qué a esta solución se la llama de estado estacionario? Escribir la solución de estado estacionario para el problema conservativo unidimensional.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Se propone $\Psi = \psi(\vec r)\,\phi(t)$. Un lado queda en función de $\vec r$ y el otro de $t$: los dos valen una constante, $E$. Sale $\phi = e^{-iEt/\hbar}$. Es estacionaria porque $\boxed{|\Psi|^2 = |\psi|^2}$ **no depende del tiempo**. En una dimensión: $\Psi(x, t) = \psi(x)\,e^{-iEt/\hbar}$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 10 y 11; `Segunda Parte/Guía 5.pdf`, págs. 2 y 7 (una suma de estacionarias no es estacionaria).
+
+**📘 Teoría:** [Unidad 5, La ecuación](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-ecuacion).
+:::
+
+## 2 · La partícula libre {#ej-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 2.** Se tiene una partícula cuántica en estado libre (caso unidimensional). Escribir la solución de estado estacionario. Grafique la densidad de probabilidad versus la posición $x$. La función de onda, ¿es de cuadrado integrable? ¿Qué interpretación física se puede realizar? ¿Puede ser útil en este caso armar un paquete de ondas?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\Psi = Ae^{i(kx - \omega t)}$ con $k = \sqrt{2mE}/\hbar$. $|\Psi|^2 = |A|^2$ es una **recta horizontal**, y **no es de cuadrado integrable**: $\int|A|^2dx = \infty$. Momento exacto, posición totalmente indeterminada. **Sí**: un paquete de ondas está localizado y se puede normalizar.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 12 y 13 (⚠️).
+
+**📘 Teoría:** [Unidad 5, La ecuación](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-ecuacion); [Unidad 3, El paquete de ondas](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-paquete).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la pág. 13
+**Qué dice:** dibuja una densidad que oscila y afirma que "sí es de cuadrado integrable". **Qué va:** la densidad de una onda plana es constante y la integral en todo el eje es infinita, así que **no** lo es. Lo que oscila es la parte real de $\Psi$, o la densidad si sumás una onda que va y otra que vuelve.
+:::
+
+## 3 · Carga en un campo electrostático {#ej-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 3.** Escribir la ecuación de Schrödinger unidimensional para un objeto cuántico cargado en un campo electrostático.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $V(x)$ el potencial eléctrico y $q$ la carga, $U = qV(x)$: $\boxed{-\dfrac{\hbar^2}{2m}\dfrac{d^2\psi}{dx^2} + qV(x)\,\psi = E\,\psi}$. Si el campo $\mathcal E$ es uniforme, $U = -q\mathcal Ex$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, pág. 8; `Segunda Parte/Guía 5.pdf`, pág. 14 (los dos con el potencial de una carga puntual).
+
+**📘 Teoría:** [Unidad 5, La ecuación](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-ecuacion).
+:::
+
+## 4 · Pozo infinito {#ej-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 4.** Encontrar las funciones de onda y la estructura de niveles de energía para una partícula cuántica dentro de un pozo de potencial infinito:
+
+a) para cuando las paredes del pozo se encuentran en $x = 0$ y $x = L$;
+
+b) para cuando las paredes del pozo se encuentran en $x = -L/2$ y $x = L/2$;
+
+c) piense cómo se podría conseguir tener una distribución de energía potencial eléctrica que "aproxime" a la distribución de energía potencial pozo de potencial infinito.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{\psi_n = \sqrt{\dfrac2L}\,\text{sen}\dfrac{n\pi x}{L}}$ y $\boxed{E_n = \dfrac{n^2h^2}{8mL^2}}$, con $n = 1, 2, 3\ldots$
+
+b) Los mismos niveles. $\psi_n = \sqrt{\dfrac2L}\cos\dfrac{n\pi x}{L}$ para $n$ impar y $\sqrt{\dfrac2L}\,\text{sen}\dfrac{n\pi x}{L}$ para $n$ par.
+
+c) Un tramo conductor a potencial constante entre dos zonas muy cortas con un potencial que rechaza muchísimo a la carga: por ejemplo, tubos separados por rejillas a una tensión grande.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 2 a 6; `Segunda Parte/Guía 5.pdf`, págs. 15 a 17.
+
+**📘 Teoría:** [Unidad 5, Pozo infinito](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-pozo-infinito).
+:::
+
+## 5 · Continuidad y corriente {#ej-5 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 5.** Obtener la ecuación de continuidad para la mecánica cuántica en el caso unidimensional. Definir la densidad de corriente de probabilidad y calcularla para la función de onda llamada onda armónica plana y onda evanescente. Definir los coeficientes de reflexión y transmisión.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\dfrac{\partial}{\partial t}|\Psi|^2 + \dfrac{\partial j}{\partial x} = 0$ con $\boxed{j = \dfrac{i\hbar}{2m}\left(\Psi\dfrac{\partial\Psi^*}{\partial x} - \Psi^*\dfrac{\partial\Psi}{\partial x}\right)}$.
+
+Onda plana $Ae^{i(kx - \omega t)}$: $j = \dfrac{\hbar k}{m}|A|^2$. Onda evanescente $Be^{-\alpha x}$: $\boxed{j = 0}$. $R = |j_r|/|j_i|$ y $T = |j_t|/|j_i|$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 17 a 19 (⚠️ la evanescente).
+
+**📘 Teoría:** [Unidad 5, La corriente de probabilidad](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-corriente).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la onda evanescente
+**Qué dice** (pág. 19): llama evanescente a $Be^{-i(kx + \omega t)}$ y le da $j = -i\hbar k|B|^2/m$. **Qué va:** la evanescente es $Be^{-\alpha x}e^{-i\omega t}$, con exponente **real** en $x$, y da $j = 0$. **Por qué:** la que escribió es una onda que viaja hacia la izquierda. Además $j$ es siempre real: si te queda una $i$, hay un error.
+:::
+
+## 6 · El escalón {#ej-6 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 6.** Obtener las funciones de onda de un objeto cuántico que se mueve hacia un escalón de potencial de altura $U_0$ para cuando la energía $E$ es menor que $U_0$ y para cuando la energía $E$ es mayor que $U_0$. ¿Cómo es el espectro en energía en un escalón de potencial? Para la situación en la que la energía $E$ es menor que $U_0$, ¿qué pasa con la energía cinética del objeto cuántico cuando penetra el escalón de potencial? *(Complementario del problema 59 del capítulo 41.)*
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+**$E > U_0$:** $\psi_1 = Ae^{ik_1x} + Be^{-ik_1x}$, $\psi_2 = Ce^{ik_2x}$, con $\dfrac BA = \dfrac{k_1 - k_2}{k_1 + k_2}$ y $\dfrac CA = \dfrac{2k_1}{k_1 + k_2}$.
+
+**$E < U_0$:** $\psi_2 = Ce^{-\alpha x}$, con $\dfrac BA = \dfrac{k_1 - i\alpha}{k_1 + i\alpha}$: $\boxed{R = 1}$, aunque la partícula entra una distancia del orden de $1/\alpha$.
+
+El espectro es **continuo**. En la zona prohibida $E - U_0$ es negativo, pero eso no es "medir una cinética negativa": para ubicarla ahí hay que darle por incertidumbre al menos la energía que le falta.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 20 y 21.
+
+**📘 Teoría:** [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon).
+:::
+
+## 7 · Pozo finito {#ej-7 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 7.**
+
+a) Encontrar las funciones de onda y la estructura de niveles de energía para una partícula cuántica dentro de un pozo de potencial finito de altura $U_0$ y ancho $L$ (las paredes del pozo están en $x = -L/2$ y $x = L/2$).
+
+b) Encontrar las funciones de onda y el espectro de energía para una partícula cuántica que se mueve en ese pozo para cuando la energía $E$ es mayor que $U_0$. Analizar los coeficientes de reflexión y transmisión.
+
+c) Piense cómo se podría conseguir tener una distribución de energía potencial eléctrica que "aproxime" a la distribución de energía potencial pozo de potencial finito.
+
+*(Complementario del problema 29 del capítulo 41.)*
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Con $k = \sqrt{2mE}/\hbar$ y $\alpha = \sqrt{2m(U_0 - E)}/\hbar$: $\boxed{k\tan\dfrac{kL}2 = \alpha}$ (pares) y $\boxed{k\cot\dfrac{kL}2 = -\alpha}$ (impares). Niveles discretos, en número finito.
+
+b) Espectro continuo. Con $k_1 = \sqrt{2m(E - U_0)}/\hbar$ afuera y $k_2 = \sqrt{2mE}/\hbar$ adentro: $\dfrac1T = 1 + \dfrac{(k_1^2 - k_2^2)^2}{4k_1^2k_2^2}\,\text{sen}^2k_2L$ y $R = 1 - T$. Pasa todo cuando $k_2L = n\pi$.
+
+c) Como en el 4c, pero con una tensión finita en las rejillas.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 22 a 26 (mide $U$ desde afuera: el fondo está en $U_0 < 0$; en b no despeja $T$).
+
+**📘 Teoría:** [Unidad 5, Una pared finita: ecuaciones trascendentes](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-trascendentes).
+:::
+
+## 8 · La barrera {#ej-8 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 8.**
+
+a) Encontrar las funciones de onda y el espectro en energía para una partícula cuántica que se mueve hacia una barrera de potencial de altura $U_0$ para cuando la energía $E$ es menor que $U_0$ y para cuando la energía $E$ es mayor que $U_0$. Analizar los coeficientes de reflexión y transmisión.
+
+b) Para cuando están dadas las condiciones para que tenga lugar el efecto túnel, el libro da una expresión aproximada para el coeficiente de transmisión (fórmula 41.22) que se obtiene cuando $T \ll 1$ (una barrera muy ancha o una barrera muy alta, es decir, $U \gg E$). A partir de la expresión de $T$, si se considera que $U > E$ (pero no mucho mayor), ¿puede mejorar la aproximación? ¿Cómo queda el cálculo?
+
+*(Complementario del problema 31 del capítulo 41.)*
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $E < U_0$: $\boxed{T = \left[1 + \dfrac{U_0^2\,\text{senh}^2\alpha L}{4E(U_0 - E)}\right]^{-1}}$. $E > U_0$: lo mismo con $\text{sen}^2k_2L$ y $E - U_0$; pasa todo si $k_2L = n\pi$. El espectro es continuo.
+
+b) **Sí.** Si $\alpha L \gg 1$, $\text{senh}^2\alpha L \approx \tfrac14e^{2\alpha L}$ y queda $\boxed{T \approx \dfrac{16E(U_0 - E)}{U_0^2}\,e^{-2\alpha L}}$. El libro deja solo la exponencial.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 27 a 30 (a; el paso final sin despejar). El b quedó en blanco (pág. 31).
+
+**📘 Teoría:** [Unidad 5, La barrera y el efecto túnel](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-barrera).
+:::
+
+## 9 · Tres energías en un potencial {#ej-9 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 9.** Una partícula cuántica de energía $E$ está sometida al siguiente potencial unidimensional:
+
+$$
+U(x) = \begin{cases} U_2 & -\infty < x < 0 \\ 0 & 0 \le x \le a \\ U_1 & a < x < \infty \end{cases}
+$$
+
+donde $U_1$ y $U_2$ son constantes que verifican $0 < U_1 < U_2$. Para cada uno de los siguientes casos: a) $0 < E < U_1$; b) $U_1 < E < U_2$; c) $U_2 < E$: hallar la expresión de la función de onda (sin calcular explícitamente los coeficientes constantes). Escribir las condiciones de continuidad correspondientes. Hacer un gráfico cualitativo para la densidad de probabilidad $P(x)$ vs $x$. Discutir el espectro en valores de la energía $E$.
+
+```{python}
+#| label: fig-tres
+#| fig-cap: "El potencial del enunciado (dibujo mío)."
+D.potencial([(-4, 0, 5), (0, 5, 0), (5, 10, 2.6)], E=None, marcas={0: "0", 5: "$a$"}, U0=None, paredes=(None, None), niveles={"$U_2$": 5, "$U_1$": 2.6})
+```
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $k = \sqrt{2mE}/\hbar$ adentro:
+
+a) $Ae^{\alpha_2x}$ | $B\,\text{sen}\,kx + C\cos kx$ | $De^{-\alpha_1x}$. **Discreto**, no degenerado.
+
+b) $Ae^{\alpha_2x}$ | $B\,\text{sen}\,kx + C\cos kx$ | $De^{ik_1x} + Fe^{-ik_1x}$. **Continuo**, no degenerado.
+
+c) Ondas que van y vienen en las tres zonas. **Continuo**, doblemente degenerado.
+
+Continuidad de $\psi$ y $\psi'$ en $x = 0$ y en $x = a$: cuatro condiciones.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 32 a 34; `Segunda Parte/Guía 5.pdf`, pág. 9 (el esquema).
+
+**📘 Teoría:** [Unidad 5, ejemplo 5 (Leer el espectro en el dibujo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-5-leer-el-espectro-en-el-dibujo); [Unidad 5, El método para cualquier potencial](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-metodo).
+:::
+
+## 10 · Quién atraviesa mejor {#ej-10 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 10.** Considerar una barrera de potencial esquematizada en la figura del problema 31 del libro de texto. La misma tiene una altura de 40 MeV y un ancho de $10^{-14}$ m. Sobre dicha barrera incide un haz de electrones, uno de protones y otro de partículas alfa. Cada uno de dichos haces tiene una energía total de 3 MeV. Indicar, justificando analíticamente su respuesta, ¿cuál de las mencionadas partículas tiene la mayor probabilidad de atravesar la barrera y cuál tiene la menor probabilidad de hacerlo?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$T$ cae exponencialmente con $\sqrt m$: **pasa más el electrón** ($T \approx 0{,}7$), después el protón ($\sim10^{-12}$), y **menos la alfa** ($\sim10^{-23}$).
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, pág. 35.
+
+**📘 Teoría:** [Unidad 5, ejemplo 10 (Quién atraviesa mejor)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-10-quién-atraviesa-mejor).
+:::
+
+## 11 · Las amplitudes a partir de un conteo {#ej-11 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 11.** Un haz de partículas cuánticas de masa $m$ y energía $E$ incide (desde la izquierda) sobre una barrera de potencial de altura $U > E$. Se verifica experimentalmente que, por cada 1000 partículas incidentes, 800 se reflejan y 200 se transmiten. Escribir las funciones de onda reflejada y transmitida en términos de la amplitud de la onda de materia incidente y la energía $E$.
+
+*Nota:* considerar que el movimiento de las partículas cuánticas es en el eje $x$. *Dato:* $\sqrt{\dfrac{2mE}{\hbar^2}} = 1\ \text{nm}^{-1}$
+
+![El potencial (figura de la guía).](../soporte/img/g5-11.png){#fig-g511 width=60%}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{\psi_{ref} = 0{,}894\,A\,e^{-ix}}$ y $\boxed{\psi_{trans} = 0{,}449\,A\,e^{i\,0{,}99x}}$, con $x$ en nm y salvo una fase.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, pág. 36.
+
+**📘 Teoría:** [Unidad 5, ejemplo 8 (Las amplitudes a partir de un conteo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-8-las-amplitudes-a-partir-de-un-conteo).
+:::
+
+## 12 · Dos barreras {#ej-12 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 12.** Un haz de partículas cuánticas de masa $m$ incide desde la izquierda sobre el potencial mostrado en la figura. A la región entre las barreras (región I) se transmite el 10 % de las partículas cuánticas incidentes. Estas, a su vez, se transmiten en su totalidad a la región más allá de la segunda barrera (región III). Escribir las funciones de onda en las regiones I y III del gráfico y calcular la longitud de onda de De Broglie de las partículas cuánticas en la región II. Hacer un diagrama de las distribuciones de probabilidad en las regiones incidente, I y III.
+
+*Datos:* $\sqrt{\dfrac{2mE}{\hbar^2}} = 2\ \text{nm}^{-1}$; $U_I = 0{,}84\,E$.
+
+![El potencial (figura de la guía).](../soporte/img/g5-12.png){#fig-g512 width=65%}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$k_I = 2\sqrt{0{,}16} = 0{,}8$ nm⁻¹ y $k_{III} = 2$ nm⁻¹. De $T = \dfrac{k|F|^2}{k_0|A|^2} = 0{,}1$:
+
+$$
+\boxed{\psi_I = 0{,}5\,A\,e^{i\,0{,}8x}} \qquad \boxed{\psi_{III} = 0{,}316\,A\,e^{i\,2x}}
+$$
+
+$|\psi_I|^2 = 0{,}25|A|^2$ y $|\psi_{III}|^2 = 0{,}1|A|^2$, las dos constantes. Donde van más lento hay más.
+
+Para que no haya ningún reflejo entre I y III hace falta $k_{II} = \sqrt{k_Ik_{III}} = 1{,}26$ nm⁻¹: $\boxed{\lambda_{II} \approx 5\ \text{nm}}$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 37 y 38 (⚠️ incompleta: quedó con un signo de pregunta).
+
+**📘 Teoría:** [Unidad 5, ejemplo 8 (Las amplitudes a partir de un conteo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-8-las-amplitudes-a-partir-de-un-conteo); [Unidad 5, La barrera y el efecto túnel](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-barrera).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la región II y la resolución
+**En la resolución** (pág. 37): escribe $k_3 = 0{,}2$ nm⁻¹; en la región III el potencial es 0, así que es $2$ nm⁻¹.
+
+**En el enunciado:** los datos no cierran del todo. La transmisión total pide $k_{II} = \sqrt{k_Ik_{III}}$ **y** que el ancho sea un cuarto de onda, o sea 1,24 nm. Con el ancho de 1 nm de la figura, lo máximo que puede pasar es el 98,5 %. Con $\lambda_{II} \approx 5$ nm pasa el 98 %. No tengo la resolución de la cátedra: es una buena pregunta para una clase de consulta.
+:::
+
+## 13 · El pozo delta {#ej-13 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 5, adicional 13. También en el recuperatorio plus del 1.er cuatrimestre de 2025.** La distribución de energía potencial de la figura se la conoce con el nombre de "pozo delta". Se define $U = S/L$ donde $S$ es la llamada intensidad del pozo y $L$ el ancho. El efecto de un pozo delta es introducir una discontinuidad en la pendiente de la función $\psi(x)$ en el punto donde se localiza el pozo ($x = 0$), aunque $\psi(x)$ sigue siendo continua en ese punto. Considerar que para esta situación se cumple:
+
+$$
+\left.\frac{d\psi}{dx}\right|_{0^+} - \left.\frac{d\psi}{dx}\right|_{0^-} = -\frac{2mS}{\hbar^2}\,\psi(0)
+$$
+
+donde $m$ es la masa del objeto cuántico. Un objeto cuántico se mueve en esta distribución de energía potencial desde la izquierda con una energía $E$ positiva. Calcular los coeficientes de reflexión y transmisión en $x = 0$.
+
+![El pozo delta (figura de la guía).](../soporte/img/g5-13.png){#fig-g513 width=38%}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $\gamma = \dfrac{2mS}{\hbar^2}$ y $k^2 = \dfrac{2mE}{\hbar^2}$: $\boxed{R = \dfrac{\gamma^2}{\gamma^2 + 4k^2}}$ y $\boxed{T = \dfrac{4k^2}{\gamma^2 + 4k^2}}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía 5.pdf`, págs. 39 y 40 (no despeja el final); `finales-electronicos/finales/8. Recuperatorio Plus Integrador 1C.pdf`, pág. 2 (completa).
+
+**📘 Teoría:** [Unidad 5, ejemplo 9 (El pozo delta)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-9-el-pozo-delta).
+:::
+
+## Del Serway, capítulo 41 {#serway .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Los 18 problemas del libro que pide la guía.** El enunciado completo está en `LibroF4.pdf`, en la página que indica la tabla (es la del PDF, no la impresa). Las resoluciones son de `Guía 5.pdf`; donde hay un guion, no la encontré.
+
+| Nº | Qué pide | Enunciado | Tu resolución |
+|:--|:--|:--|:--|
+| 1 | $\lambda$, $p$ y $K$ a partir de $\psi = Ae^{ikx}$ | pág. 100 | — |
+| 3 | Normalizar una $\psi$ lineal y calcular probabilidades (ver la figura) | pág. 101 | — |
+| 5 | Neutrón en un núcleo de 20 fm: tres niveles | pág. 101 | — |
+| 7 | Electrón en 0,1 nm: niveles y fotones desde $n = 4$ | pág. 101 | — |
+| 11 | Protón en 10 fm, $2 \to 1$ | pág. 101 | — |
+| 17 | $\psi = A\cos(2\pi x/L)$ entre $\pm L/4$ | pág. 101 | — |
+| 19 | Estado $n = 2$: posición media y probabilidades | pág. 101 | — |
+| 27 | Hallar $U$ si $\psi = Axe^{-x^2/L^2}$ y $E = 0$ | pág. 102 | — |
+| 29 | Dibujar el estado $n = 4$ del pozo finito | pág. 102 | — |
+| 31 | Túnel de un electrón de 5 eV por una barrera de 10 eV | pág. 102 | — |
+| 33 | Cuánto más pasa si absorbe un fotón verde | pág. 103 | — |
+| 37 | Oscilador: la $\lambda$ más larga que lo excita | pág. 103 | — |
+| 39 | Normalizar el fundamental del oscilador | pág. 103 | — |
+| 41 | Energía mínima del oscilador con incertidumbre | pág. 103 | — |
+| 52 | Demostrar $\langle x^2\rangle$ en el pozo infinito | pág. 104 | — |
+| 55 | $\psi = \sqrt{2/a}\,e^{-x/a}$ para $x > 0$ | pág. 104 | — |
+| 57 | Oscilador: $\langle x\rangle$ en los dos primeros estados y en la mezcla | pág. 104 | — |
+| 59 | El escalón: demostrar $R$ y calcularlo | pág. 105 | — |
+
+: {tbl-colwidths="[8,54,18,20]"}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultados
+Los impares son los que publica el libro (`LibroF4.pdf`, págs. 329 a 333); los pares los calculé yo.
+
+- **1.** 126 pm; $5{,}27\times10^{-24}$ kg m/s; 95,3 eV
+- **3.** $A = \sqrt3$; 0,037; 0,750
+- **5.** 0,511; 2,05 y 4,60 MeV; sí, es la escala nuclear
+- **7.** 37,7; 151; 339 y 603 eV; 2,20; 2,75; 4,12; 4,71; 6,59 y 11,0 nm
+- **11.** 6,14 MeV; 202 fm; gamma
+- **17.** $A = 2/\sqrt L$; 0,409
+- **19.** $L/2$; $5{,}26\times10^{-5}$; $3{,}99\times10^{-2}$
+- **27.** $U = \dfrac{\hbar^2}{2m}\left(\dfrac{4x^2}{L^4} - \dfrac{6}{L^2}\right)$
+- **29.** Tres nodos y cuatro lóbulos, con colas fuera del pozo.
+- **31.** 0,0103; 0,990
+- **33.** 85,9 veces
+- **37.** 600 nm
+- **39.** $B = \left(\dfrac{m\omega}{\pi\hbar}\right)^{1/4}$; $\delta\left(\dfrac{m\omega}{\pi\hbar}\right)^{1/2}$
+- **41.** $\tfrac12\hbar\omega$
+- **52.** $\dfrac{L^2}{3} - \dfrac{L^2}{2n^2\pi^2}$
+- **55.** $|\psi|^2 = \dfrac2ae^{-2x/a}$; 0; 0,865
+- **57.** 0; 0; $\sqrt{\dfrac{\hbar}{2m\omega}}$
+- **59.** 0,092; 0,908
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con las resoluciones
+**31:** el libro usa la aproximación $T \approx e^{-2\alpha L}$, que da 0,0103. Con la fórmula completa da **0,040**. La barrera es fina y baja, y la aproximación no es buena: es lo que pregunta el [adicional 8b](#ej-8). Con $16E(U - E)/U^2 = 4$ de corrección da 0,041.
+:::

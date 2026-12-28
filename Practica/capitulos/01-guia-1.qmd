@@ -1,0 +1,233 @@
+---
+title: "Guía 1 · Dinámica relativista"
+subtitle: "Nueve adicionales y doce del Serway"
+---
+
+De acá salen casi todos los problemas de choques de los finales. En `Guía 1.pdf` hay **dos vueltas** a la misma guía: la primera hasta la pág. 27 y otra, "de nuevo", desde la 28. Si tenés poco tiempo: 6, 7 y 9.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| [1 · El pión que no debería llegar tan lejos](#ej-1) | energía y $\gamma$ | [Unidad 1, ejemplo 1 (El pión que no debería llegar tan lejos)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-1-el-pión-que-no-debería-llegar-tan-lejos) |
+| [2 · La fuerza relativista](#ej-2) | demostración | [Unidad 1, Fuerza: por qué ya no es $ma$](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-fuerza) |
+| [3 · Transformar la fuerza](#ej-3) | demostración | [Unidad 1, Cambiar de sistema](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-transformar) |
+| [4 · Un protón en un campo, visto desde otro sistema](#ej-4) | transformar $F$ y $p$ | [Unidad 1, ejemplo 4 (Un protón en un campo, visto desde otro sistema)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-4-un-protón-en-un-campo-visto-desde-otro-sistema) |
+| [5 · Un electrón que gira](#ej-5) | $p = eBr$ | [Unidad 1, ejemplo 3 (Electrón que gira)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-3-electrón-que-gira) |
+| [6 · Un mesón que se convierte en dos fotones](#ej-6) | conservar $E$ y $p$ | [Unidad 1, ejemplo 6 (Un mesón que se convierte en dos fotones)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-6-un-mesón-que-se-convierte-en-dos-fotones) |
+| [7 · Chocan y quedan pegadas](#ej-7) | conservar $E$ y $p$ | [Unidad 1, ejemplo 5 (El de final: choque y quedan pegadas)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-5-el-de-final-choque-y-quedan-pegadas) |
+| [8 · Un pión que decae en reposo](#ej-8) | desintegración en reposo | [Unidad 1, Choques y desintegraciones](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-choques) |
+| [9 · Fabricar un antiprotón](#ej-9) | umbral | [Unidad 1, ejemplo 7 (Fabricar un antiprotón)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-7-fabricar-un-antiprotón) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## 1 · El pión que no debería llegar tan lejos {#ej-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 1, adicional 1.** En una colisión de alta energía cerca de la parte superior de la alta atmósfera, aproximadamente a 120 km sobre el nivel del mar, se crea un pión positivo con una energía total de $1{,}35\times10^5$ MeV, desplazándose verticalmente hacia abajo. En su propio sistema se desintegra $2\times10^{-8}$ s después de su creación. ¿A qué altura sobre el nivel del mar ocurre la desintegración? El pión positivo tiene una energía en reposo de 139,6 MeV.
+
+*Nota:* la dilatación del tiempo y la contracción de la longitud se dan por conocidas.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\gamma = 967$, recorre 5,8 km y se desintegra a $\boxed{114{,}2\ \text{km}}$ sobre el nivel del mar.
+
+**📂 Tu resolución:** `Primera Parte/Guía 1.pdf`, págs. 2 y 3.
+
+**📘 Teoría:** [Unidad 1, ejemplo 1 (El pión que no debería llegar tan lejos)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-1-el-pión-que-no-debería-llegar-tan-lejos).
+:::
+
+## 2 · La fuerza relativista {#ej-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 1, adicional 2. También en el recuperatorio plus del 2.º cuatrimestre de 2025.** Demostrar que:
+
+$$
+\vec F = \frac{\vec F\cdot\vec u}{c^2}\,\vec u + \frac{m}{\sqrt{1 - \frac{u^2}{c^2}}}\,\frac{d\vec u}{dt} = \frac{\vec F\cdot\vec u}{c^2}\,\vec u + \frac{m}{\sqrt{1 - \frac{u^2}{c^2}}}\,\vec a
+$$
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Se deriva $\vec p = \gamma m\vec u$ como producto. El término con $d\gamma/dt$ se reemplaza usando la potencia: $\vec F\cdot\vec u = \dfrac{dK}{dt} = mc^2\,\dfrac{d\gamma}{dt}$.
+
+**📂 Tu resolución:** `Primera Parte/Guía de actividades Nº 1.pdf`, págs. 1 y 2; `Primera Parte/Guía 1.pdf`, pág. 28 (más corta).
+
+**📘 Teoría:** [Unidad 1, Fuerza: por qué ya no es $ma$](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-fuerza).
+:::
+
+## 3 · Transformar la fuerza {#ej-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 1, adicional 3.** A partir de las transformaciones de la cantidad de movimiento y la energía, obtener las transformaciones de la fuerza.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$$
+F_x = F'_x + \frac{\frac{v}{c^2}\left(F'_yu'_y + F'_zu'_z\right)}{1 + vu'_x/c^2} \qquad F_y = \frac{F'_y\sqrt{1 - v^2/c^2}}{1 + vu'_x/c^2} \qquad F_z = \frac{F'_z\sqrt{1 - v^2/c^2}}{1 + vu'_x/c^2}
+$$
+
+Si en $S'$ la partícula está en reposo, queda $F_x = F'_x$, $F_y = F'_y\sqrt{1 - v^2/c^2}$ y lo mismo en $z$.
+
+**📂 Tu resolución:** `Primera Parte/Guía de actividades Nº 1.pdf`, págs. 2 a 4. En tu cuaderno (`Guía 1.pdf`, pág. 3) quedó como "falta hacer".
+
+**📘 Teoría:** [Unidad 1, Cambiar de sistema](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-transformar).
+:::
+
+## 4 · Un protón en un campo, visto desde otro sistema {#ej-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 1, adicional 4.** Un sistema de referencia S′ se mueve respecto de S con una velocidad $v = 0{,}8c$ en la dirección y sentido de los ejes $x \equiv x'$. En el sistema S′ un protón se mueve en la dirección y sentido positivo del eje $x'$ y tiene una energía cinética de 100 MeV. El protón ingresa en una región donde existe un campo de inducción magnética uniforme $\vec B' = 2\ \text{T}\ \hat k'$. En el sistema S:
+
+a) calcular la fuerza que actúa sobre el protón en el instante en que ingresa a la región mencionada;
+
+b) calcular la cantidad de movimiento del protón en ese instante.
+
+Realizar el problema de dos maneras distintas.
+
+*Nota:* las transformaciones de la velocidad son consideradas como conocidas. *Datos:* $m = 1{,}67\times10^{-27}$ kg; $q = 1{,}6\times10^{-19}$ C.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{\vec F = -1{,}84\times10^{-11}\ \text{N}\ \hat j}$
+
+b) $\boxed{\vec p = 1{,}13\times10^{-18}\ \text{kg m/s}\ \hat i}$, con $\gamma' = 1{,}107$ y $u' = 0{,}428c$.
+
+**📂 Tu resolución:** `Primera Parte/Guía 1.pdf`, págs. 4 a 6; `Primera Parte/Guía 1.pdf`, pág. 29 (⚠️ con error).
+
+**📘 Teoría:** [Unidad 1, ejemplo 4 (Un protón en un campo, visto desde otro sistema)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-4-un-protón-en-un-campo-visto-desde-otro-sistema).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la segunda vuelta
+**Qué dice** (`Guía 1.pdf`, pág. 29): $\gamma' = 196{,}69$. **Qué va:** $\gamma' = 1{,}107$, como en la pág. 5. **Por qué:** divide los 100 MeV por la energía en reposo del **electrón** (0,511 MeV) y es un protón (938 MeV).
+:::
+
+## 5 · Un electrón que gira {#ej-5 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 1, adicional 5.** Un electrón, que inicialmente se desplaza rectilíneamente con una energía cinética de 0,8 MeV, entra en una región donde hay un campo de inducción magnética uniforme. La dirección de dicho campo es perpendicular a la velocidad original del electrón. Se observa entonces que el electrón describe una circunferencia de 5 cm de radio. Calcular el módulo del vector inducción magnética. La energía en reposo del electrón es 0,511 MeV.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{B = 8{,}05\times10^{-2}\ \text{T}}$, con $\gamma = 2{,}57$. (La cátedra da $8{,}07\times10^{-2}$ T, por redondeo.)
+
+**📂 Tu resolución:** `Primera Parte/Guía 1.pdf`, pág. 7; `Primera Parte/Guía 1.pdf`, pág. 30.
+
+**📘 Teoría:** [Unidad 1, ejemplo 3 (Electrón que gira)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-3-electrón-que-gira).
+:::
+
+## 6 · Un mesón que se convierte en dos fotones {#ej-6 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 1, adicional 6.** Un mesón neutro, cuya energía en reposo es de 135 MeV y su energía cinética es 1 GeV, se desplaza a lo largo de un eje $x$, en el sentido de su semieje positivo. En cierto instante se desintegra en dos fotones gamma. Calcule la energía de cada uno de esos fotones para el caso en que:
+
+a) los fotones se desplazan a lo largo de dicho eje $x$, pero en sentidos opuestos entre sí;
+
+b) uno de los fotones se desplaza formando un ángulo $\theta$ con el semieje de las $x$ positivas, mientras que el otro lo hace formando un ángulo $-\theta$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{1{,}131\ \text{GeV}}$ hacia adelante y $\boxed{4{,}03\ \text{MeV}}$ hacia atrás.
+
+b) $\boxed{0{,}5675\ \text{GeV}}$ cada uno. (Y $\theta = 6{,}8°$.)
+
+**📂 Tu resolución:** `Primera Parte/Guía 1.pdf`, págs. 8 a 10 (la 10 prueba que no puede salir un solo fotón); `Primera Parte/Guía 1.pdf`, págs. 24 y 25; `Primera Parte/Guía 1.pdf`, pág. 31.
+
+**📘 Teoría:** [Unidad 1, ejemplo 6 (Un mesón que se convierte en dos fotones)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-6-un-mesón-que-se-convierte-en-dos-fotones).
+:::
+
+## 7 · Chocan y quedan pegadas {#ej-7 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 1, adicional 7. La misma cuenta que el final del 10/07/2024.** Una partícula de masa $m$ y energía cinética $2mc^2$ choca con otra partícula en reposo, cuya masa es $2m$, y se adhiere a ella. Calcular la masa de la partícula compuesta.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{M = \sqrt{17}\,m = 4{,}12\,m}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 1.pdf`, págs. 11 y 12; `Primera Parte/Guía 1.pdf`, págs. 26 y 27; `Primera Parte/Guía 1.pdf`, pág. 32.
+
+**📘 Teoría:** [Unidad 1, ejemplo 5 (El de final: choque y quedan pegadas)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-5-el-de-final-choque-y-quedan-pegadas).
+:::
+
+## 8 · Un pión que decae en reposo {#ej-8 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 1, adicional 8.** Un pión negativo (masa igual a 273 $m_e$) en reposo decae en un antineutrino (para este problema considerar que la masa es cero) y un mesón $\mu$ negativo (muón; masa igual a 207 $m_e$). Calcular la energía del neutrino y la energía cinética del mesón $\mu$. La energía en reposo del electrón es 0,511 MeV.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$E_\nu = \dfrac{273^2 - 207^2}{2\cdot273}\,m_ec^2 = \boxed{29{,}6\ \text{MeV}}$ y $\boxed{K_\mu = 4{,}08\ \text{MeV}}$
+
+**📂 Tu resolución:** `Primera Parte/Guía 1.pdf`, pág. 13; `Primera Parte/Guía 1.pdf`, págs. 25 a 27; `Primera Parte/Guía 1.pdf`, págs. 32 y 33.
+
+**📘 Teoría:** [Unidad 1, Choques y desintegraciones](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-choques).
+:::
+
+## 9 · Fabricar un antiprotón {#ej-9 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 1, adicional 9.** En el sistema del laboratorio un protón va al choque de otro protón en reposo.
+
+a) Calcular la energía cinética umbral necesaria para que como consecuencia del choque se produzca un par protón-antiprotón.
+
+b) Repetir el cálculo para el sistema centro de masa.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{K_u = 6\,mc^2}$
+
+b) $\boxed{K_u = 2\,mc^2}$ entre los dos, o sea $mc^2$ para cada protón.
+
+**📂 Tu resolución:** `Primera Parte/Guía 1.pdf`, págs. 14 a 19 (de varias maneras); `Primera Parte/Guía 1.pdf`, pág. 33; `Primera Parte/Guía 1.pdf`, pág. 20 (la variante con un par $e^+e^-$).
+
+**📘 Teoría:** [Unidad 1, ejemplo 7 (Fabricar un antiprotón)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-7-fabricar-un-antiprotón).
+:::
+
+## Del Serway, capítulo 39 {#serway .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Los 12 problemas del libro que pide la guía.** El enunciado completo está en `LibroF4.pdf`, en la página que indica la tabla (es la del PDF, no la impresa). Las resoluciones son de `Guía 1.pdf`; donde hay un guion, no la encontré.
+
+| Nº | Qué pide | Enunciado | Tu resolución |
+|:--|:--|:--|:--|
+| 37 | El momento es 3 veces el clásico: hallar la rapidez | pág. 38 | pág. 22 |
+| 43 | Partícula inestable en reposo que se parte en dos | pág. 38 | págs. 22 y 23 |
+| 49 | Trabajo para acelerar un protón desde $c/2$ | pág. 39 | pág. 23 |
+| 53 | Cuánta masa se pierde al formar agua | pág. 39 | pág. 23 |
+| 55 | Masa que pierde el Sol por segundo | pág. 39 | — |
+| 58 | Demostrar $E^2 = p^2c^2 + (mc^2)^2$ | pág. 39 | — |
+| 63 | Dos núcleos chocan de frente y se pegan | pág. 39 | — |
+| 67 | Porcentaje de masa que se vuelve energía en la fusión | pág. 40 | — |
+| 71 | Viaje a Andrómeda en 30 años propios | pág. 40 | pág. 21 (planteado, sin los números) |
+| 76 | Masa y rapidez del objeto original, a partir de los dos fragmentos | pág. 41 | — |
+| 88 | Carga acelerada por un campo eléctrico uniforme | pág. 42 | — |
+| 89 | Energía disponible para crear una partícula | pág. 42 | — |
+
+: {tbl-colwidths="[8,54,18,20]"}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultados
+Los impares son los que publica el libro (`LibroF4.pdf`, págs. 329 a 333); los pares los calculé yo.
+
+- **37.** $0{,}943c$; no depende de la masa.
+- **43.** $0{,}285c$
+- **49.** 335 MeV; 8,31 GeV
+- **53.** El agua pesa menos; $3{,}18\times10^{-12}$ kg; imposible de medir.
+- **55.** $4{,}28\times10^9$ kg/s
+- **58.** Demostración.
+- **63.** $2{,}97\times10^{-26}$ kg
+- **67.** 0,712 %
+- **71.** $v/c = 1 - 1{,}12\times10^{-10}$; $6{,}00\times10^{27}$ J; USD $2{,}17\times10^{20}$
+- **76.** 3,65 MeV/$c^2$; $0{,}589c$
+- **88.** $a = \dfrac{qE}{m}\left(1 - \dfrac{u^2}{c^2}\right)^{3/2}$; desde el reposo, $u = \dfrac{qEct}{\sqrt{m^2c^2 + q^2E^2t^2}}$ y $x = \dfrac{c}{qE}\left(\sqrt{m^2c^2 + q^2E^2t^2} - mc\right)$
+- **89.** $Mc^2 = 2m_pc^2\sqrt{1 + \dfrac{K}{2m_pc^2}}$; con haces enfrentados, $Mc^2 = 2m_pc^2 + 2K$
+:::

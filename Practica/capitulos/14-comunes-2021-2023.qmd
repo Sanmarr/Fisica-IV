@@ -1,0 +1,195 @@
+---
+title: "Finales comunes · 2021 a 2023"
+subtitle: "Tres exámenes, sin la parte de nuclear"
+---
+
+Los finales comunes traen nuclear, que no rendís. Acá está todo lo demás. Del segundo final de diciembre de 2023 solo tenemos la resolución: los enunciados están **reconstruidos** a partir de ella, y va aclarado en cada uno.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| **09/12/2021** | | |
+| [09/12/2021 · 1 · Superposición en el hidrógeno](#f211209-1) | valores medios, números cuánticos | [Unidad 7, ejemplo 5 (Superposición de estados del hidrógeno)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-5-superposición-de-estados-del-hidrógeno) |
+| [09/12/2021 · 2 · Cuánto se escapa del cobre](#f211209-2) | escalón con $E < U_0$ | [Unidad 5, Cuánto se mete: la longitud de penetración](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#cuánto-se-mete-la-longitud-de-penetración); [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon) |
+| [09/12/2021 · 3 · Stern-Gerlach, Franck-Hertz y un dibujo](#f211209-3) | spin, Franck-Hertz, degeneración | [Unidad 7, ejemplo 9 (Stern-Gerlach con plata)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-9-stern-gerlach-con-plata); [Unidad 4, Franck y Hertz: niveles sin mirar la luz](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-franck-hertz); [Unidad 5, ejemplo 5 (Leer el espectro en el dibujo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-5-leer-el-espectro-en-el-dibujo) |
+| **11/12/2023** | | |
+| [11/12/2023 · 1 · El ancho del pozo a partir de Δp](#f231211-1) | dispersión de $p$ en el pozo | [Unidad 6, ejemplo 8 (El ancho del pozo a partir de $\Delta p$)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-8-el-ancho-del-pozo-a-partir-de-delta-p) |
+| [11/12/2023 · 2 · La temperatura de una explosión](#f231211-2) | Wien y umbral de pares | [Unidad 2, ejemplo 9 (La temperatura de una explosión)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-9-la-temperatura-de-una-explosión); [Unidad 2, Cuánta energía hace falta](../../../Teoria/_book/capitulos/02-fotones.html#sec-umbral-par) |
+| [11/12/2023 · 4 · Emisión estimulada y vida de n = 2](#f231211-4) | láser, incertidumbre en $E$ y $t$ | [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser); [Unidad 3, ejemplo 9 (¿Cuánto dura el estado $n = 2$?)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-9-cuánto-dura-el-estado-n-2) |
+| **Diciembre de 2023, segunda fecha** | | |
+| [Dic. 2023, 2.ª fecha · 1 · Compton medido con un imán](#f2312b-1) | Compton a 180°, giro en $B$ | [Unidad 2, ejemplo 7 (Compton medido con un imán)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-7-compton-medido-con-un-imán) |
+| [Dic. 2023, 2.ª fecha · 3 · Tres preguntas](#f2312b-3) | conmutadores, refracción de electrones, fotoeléctrico | [Unidad 6, ejemplo 10 (Las componentes del momento angular)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-10-las-componentes-del-momento-angular); [Unidad 3, Las preguntas que vienen con el experimento](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#las-preguntas-que-vienen-con-el-experimento); [Unidad 2, Los dos gráficos que se toman](../../../Teoria/_book/capitulos/02-fotones.html#los-dos-gráficos-que-se-toman) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+::: {.callout-note collapse="true"}
+### 09/12/2021: qué quedó afuera y qué se repite
+Afuera, por ser de nuclear: el 3b (decaimiento beta del tritio).
+:::
+
+## 09/12/2021 · 1 · Superposición en el hidrógeno {#f211209-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 09/12/2021, ejercicio 1 (2,5 puntos).** Un electrón se encuentra en un estado representado por $\Psi = a\Psi_{5lm} + 0{,}577\,\Psi_{431}$, donde $a$ es una constante apropiada y $l = m + 1$ ("$m$ más uno"). Se sabe que el valor medio de $L^2$ en el estado en cuestión resulta ser $\langle L^2\rangle = \dfrac{52}{3}\left(\dfrac{h}{2\pi}\right)^2$. Calcular el valor medio de la componente $z$ de su momento cinético en el estado determinado por $\Psi$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$a^2 = 2/3$, $l = 4$ y $m = 3$. Entonces $\langle L_z\rangle = \tfrac23\cdot3\hbar + \tfrac13\cdot1\hbar = \boxed{\tfrac73\hbar \approx 2{,}33\,\hbar}$
+
+**📂 Tu resolución:** `more/…183017Z/Febrero 2024/El que tomo.pdf`, págs. 2 y 3; `Finales.pdf`, págs. 3 y 4; `Finales.pdf`, págs. 20 y 21; `Finales.pdf`, pág. 120.
+
+**📘 Teoría:** [Unidad 7, ejemplo 5 (Superposición de estados del hidrógeno)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-5-superposición-de-estados-del-hidrógeno).
+:::
+
+## 09/12/2021 · 2 · Cuánto se escapa del cobre {#f211209-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 09/12/2021, ejercicio 2 (1,5 puntos).** Dentro de un bloque de cobre (descargado) se mueve un electrón, llamado electrón de conducción, con una energía total $E$ en una región donde la energía potencial se modeliza de la siguiente manera: tiene un valor constante e igual a cero dentro del bloque de cobre y cambia bruscamente al valor $U_0 > E$ fuera del bloque de cobre. Calcular el valor de la distancia $\delta$ que el electrón puede penetrar en la región exterior del bloque de cobre. ¿Qué representa la diferencia $U_0 - E$? **Explicar y justificar** la respuesta.
+
+*Nota:* decir lo que representa la diferencia indicada y no explicar y justificar la respuesta no adjudica puntaje. *Dato:* $U_0 - E = 4$ eV.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\delta = \dfrac{\hbar}{\sqrt{2m(U_0 - E)}} = \boxed{0{,}98\ \text{Å}}$. $U_0 - E$ es lo que le **falta** al electrón para salir del metal: para el más energético, es la función trabajo.
+
+**📂 Tu resolución:** `more/…183017Z/Febrero 2024/El que tomo.pdf`, pág. 3.
+
+**📘 Teoría:** [Unidad 5, Cuánto se mete: la longitud de penetración](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#cuánto-se-mete-la-longitud-de-penetración); [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon).
+:::
+
+## 09/12/2021 · 3 · Stern-Gerlach, Franck-Hertz y un dibujo {#f211209-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 09/12/2021, ejercicios 3a, 3c y 3d (4,5 puntos).** 
+
+**a)** *(1,5 puntos)* Se realiza el experimento de Stern-Gerlach con átomos neutros de plata ($Z = 47$). Explicar utilizando la idea de la superposición de estados los resultados de este experimento (no explicar los resultados que se esperaban obtener). *Nota:* la explicación tiene que ser clara y completa para que se considere el puntaje asignado. No se adjudicará puntaje a contar detalles del experimento que no tengan vinculación directa con el resultado.
+
+**c)** *(1,5 puntos)* Dibujar el esquema del tubo utilizado en el experimento de Franck y Hertz, indicando las partes que lo componen y sus funciones. Deben estar indicadas claramente las fuentes y signos de las diferencias de potenciales. Explicar la/s razón/es por la cual/es la intensidad de corriente eléctrica, cuando la diferencia de potencial es de 20 V, no decae a cero.
+
+**d)** *(1,5 puntos)* Dibujar una distribución de energía potencial unidimensional y la energía del objeto cuántico para que en esa distribución el espectro en energía sea continuo y doblemente degenerado. Justificar la respuesta.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+**a)** El electrón 5s tiene $l = 0$: todo el momento magnético es de spin. El estado es una superposición de $m_s = +\tfrac12$ y $m_s = -\tfrac12$ con probabilidad ½ cada una. El imán **mide** $S_z$, el estado colapsa a uno de los dos y salen **dos manchas**.
+
+**c)** Cuatro excitaciones de 4,9 eV son 19,6 eV, pero no todos los electrones chocan inelásticamente las cuatro veces. Los que no perdieron todo superan el potencial de frenado y siguen dando corriente.
+
+**d)** Cualquier potencial con $E$ **mayor que $U$ en los dos extremos**: partícula libre, escalón con $E > U_0$ o barrera. Hay dos soluciones independientes con la misma energía: la que viene de la izquierda y la que viene de la derecha.
+
+**📂 Tu resolución:** `more/…183017Z/Febrero 2024/El que tomo.pdf`, págs. 3 y 4 (a); `more/…183017Z/Febrero 2024/El que tomo.pdf`, págs. 5 y 6 (c); `more/…183017Z/Febrero 2024/El que tomo.pdf`, pág. 6 (d).
+
+**📘 Teoría:** [Unidad 7, ejemplo 9 (Stern-Gerlach con plata)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-9-stern-gerlach-con-plata); [Unidad 4, Franck y Hertz: niveles sin mirar la luz](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-franck-hertz); [Unidad 5, ejemplo 5 (Leer el espectro en el dibujo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-5-leer-el-espectro-en-el-dibujo).
+:::
+
+::: {.callout-note collapse="true"}
+### 11/12/2023: qué quedó afuera y qué se repite
+Afuera, por ser de nuclear: el ejercicio 3 (modelo de Gamow).
+:::
+
+## 11/12/2023 · 1 · El ancho del pozo a partir de Δp {#f231211-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 11/12/2023, ejercicio 1 (2,5 puntos). Repetido el 16/12/2026.** Considerar un pozo de potencial cuadrado infinito unidimensional de ancho "$a$" definido por $U = \infty$ si $|x| > a/2$ y $U = 0$ si $|x| \le a/2$. Las funciones de onda, solución de la ecuación de Schrödinger de dicho potencial, son:
+
+$$
+\Psi_n = \sqrt{\tfrac2a}\cos\left(\tfrac{n\pi x}{a}\right)e^{-iE_nt/\hbar}\ (n = 1, 3, 5\ldots) \qquad \Psi_n = \sqrt{\tfrac2a}\,\text{sen}\left(\tfrac{n\pi x}{a}\right)e^{-iE_nt/\hbar}\ (n = 2, 4, 6\ldots)
+$$
+
+Se sabe que la energía de un objeto cuántico de masa $m$ confinado en dicha distribución de energía potencial está dada por $E = \left(\dfrac{3\pi\hbar}{a\sqrt{2m}}\right)^2$, y que $\Delta p_x = 6{,}324\,\pi\cdot10^{-34}\ \dfrac{\text{J s}}{\text{Å}}$. Calcular el valor exacto del ancho "$a$" del pozo de potencial.
+
+*Nota:* se pueden usar los resultados del pozo de potencial infinito sin ser demostrado.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$n = 3$, $\langle p\rangle = 0$ y $\Delta p = 3\pi\hbar/a$. Entonces $\boxed{a = 0{,}5\ \text{Å}}$.
+
+**📂 Tu resolución:** `more/…183017Z/2C 2023/1era Fecha/Resolución del examen finaldic.pdf`, págs. 1 y 2; `finales-whatsapp/res-final(16-12-2026).jpeg` (centro y derecha); `Finales.pdf`, págs. 119 y 120; `Finales.pdf`, págs. 76 y 77.
+
+**📘 Teoría:** [Unidad 6, ejemplo 8 (El ancho del pozo a partir de $\Delta p$)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-8-el-ancho-del-pozo-a-partir-de-delta-p).
+:::
+
+## 11/12/2023 · 2 · La temperatura de una explosión {#f231211-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 11/12/2023, ejercicio 2 (2,5 puntos).** Se desea estimar la temperatura de una explosión estelar que ocurre en un lugar muy alejado de la Tierra. Para ello, se considera la gran explosión como un cuerpo negro, cuya longitud de onda correspondiente a la radiancia espectral máxima se hace incidir sobre un electrón libre y en reposo (el electrón está en reposo en el sistema Tierra), produciendo, en condición umbral (en la Tierra), un par electrón-positrón. Calcular la temperatura de dicha explosión.
+
+*Nota:* todas las cuentas deben estar debidamente justificadas. La condición umbral citada debe ser justificada.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+El umbral junto a un electrón es $hf = 4mc^2 = 2{,}04$ MeV, o sea $\lambda = 6{,}07\times10^{-3}$ Å. Con Wien, $\boxed{T = 4{,}8\times10^9\ \text{K}}$.
+
+**📂 Tu resolución:** `more/…183017Z/2C 2023/1era Fecha/Resolución del examen finaldic.pdf`, pág. 3.
+
+**📘 Teoría:** [Unidad 2, ejemplo 9 (La temperatura de una explosión)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-9-la-temperatura-de-una-explosión); [Unidad 2, Cuánta energía hace falta](../../../Teoria/_book/capitulos/02-fotones.html#sec-umbral-par).
+:::
+
+## 11/12/2023 · 4 · Emisión estimulada y vida de n = 2 {#f231211-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 11/12/2023, ejercicio 4 (2,5 puntos). Repetido el 11/07/2025.**
+
+a) *(1,25 puntos)* Explicar de manera sencilla lo que es la emisión estimulada.
+
+b) *(1,25 puntos)* Se quiere estimar el tiempo en que un átomo de hidrógeno permanece en el estado $n = 2$. ¿Cómo se podría realizar dicha estimación? Obtener una expresión que permita calcular ese tiempo. *Nota:* para que la respuesta sea considerada como válida debe indicarse un método que pueda tener verificación experimental y se debe dejar indicado qué magnitudes deben medirse.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Un átomo ya excitado recibe un fotón con energía **igual a la del salto** ($hf = E_2 - E_1$). Eso lo hace bajar y emitir **otro fotón idéntico**: misma energía, dirección, fase y polarización. Entra uno y salen dos.
+
+b) Se mide la línea $2 \to 1$: su longitud de onda $\lambda_{21}$ y su **ancho** $\Delta\lambda$. $\displaystyle\boxed{\Delta t \ge \frac{\lambda_{21}^2}{4\pi c\,\Delta\lambda}}$
+
+**📂 Tu resolución:** `more/…183017Z/2C 2023/1era Fecha/Resolución del examen finaldic.pdf`, pág. 5; `more/…182842Z/Resolución examen julio 1 1C - 2025.pdf`, pág. 8; `Finales.pdf`, pág. 172; `Finales.pdf`, pág. 182.
+
+**📘 Teoría:** [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser); [Unidad 3, ejemplo 9 (¿Cuánto dura el estado $n = 2$?)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-9-cuánto-dura-el-estado-n-2).
+:::
+
+::: {.callout-note collapse="true"}
+### Diciembre de 2023, segunda fecha: qué quedó afuera y qué se repite
+No tenemos el enunciado, solo la resolución. La resolución trae también una hoja del problema del escalón con la fuente radiactiva: es el mismo que se tomó el 19/12/2025. Afuera, por ser de nuclear: el 3b (captura neutrónica).
+:::
+
+## Dic. 2023, 2.ª fecha · 1 · Compton medido con un imán {#f2312b-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de diciembre de 2023, 2.ª fecha, ejercicio 1. Enunciado reconstruido: tomé el del recuperatorio del 2.º cuatrimestre de 2025, que pide lo mismo con los mismos números.** Se realiza un experimento de dispersión Compton para determinar la longitud de onda de los fotones que se detectan en un laboratorio. Para ello, se determina que el electrón dispersado (inicialmente libre y en reposo) que tiene la máxima energía cinética posible describe una trayectoria circular de radio 5 cm cuando ingresa en una región del espacio donde existe un campo de inducción magnética uniforme de $11{,}89\times10^{-3}$ T, que es perpendicular a la dirección del vector velocidad del electrón. Calcular la longitud de onda de los fotones incidentes.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$p_e = eBr = 0{,}178$ MeV/$c$, $K_e = 30{,}2$ keV y $\theta = 180°$. Resulta $\boxed{\lambda = 0{,}119\ \text{Å}}$.
+
+**📂 Tu resolución:** `more/…183017Z/2C 2023/2da Fecha/Resolución del examen finaldic2.pdf`, págs. 1 y 2; `finales-electronicos/finales/PHOTO-2026-02-05-14-27-24.pdf`, pág. 2; `Primera Parte/Exámenes.pdf`, págs. 106 y 107 (⚠️ llega a 0,798 Å, está mal).
+
+**📘 Teoría:** [Unidad 2, ejemplo 7 (Compton medido con un imán)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-7-compton-medido-con-un-imán).
+:::
+
+## Dic. 2023, 2.ª fecha · 3 · Tres preguntas {#f2312b-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de diciembre de 2023, 2.ª fecha, ejercicio 3. Enunciados reconstruidos a partir de la resolución.** 
+
+**a)** A partir de $[\hat L_x, \hat L_y] = i\hbar\hat L_z$, obtener la relación entre $\Delta L_x$ y $\Delta L_y$.
+
+**c)** En el experimento de Davisson y Germer, ¿qué le pasa a la longitud de onda de De Broglie del electrón cuando ingresa al cristal? ¿Por qué?
+
+**d)** Graficar la corriente en función de la diferencia de potencial en una célula fotoeléctrica, para dos radiaciones de igual intensidad ($I_1 = I_2$) y frecuencias $f_1 > f_2$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+**a)** $\boxed{\Delta L_x\,\Delta L_y \ge \dfrac{\hbar}{2}\,|\langle L_z\rangle|}$
+
+**c)** Se **acorta**. Al entrar, la energía potencial baja y la cinética sube, entonces $p$ sube y $\lambda = h/p$ baja. Se llama refracción de electrones.
+
+**d)** A igual intensidad, la de mayor frecuencia trae **menos** fotones: $i_{sat,1} < i_{sat,2}$. Pero sus electrones salen con más energía: el potencial de frenado es mayor, $V_{s1} > V_{s2}$. Las curvas se cruzan.
+
+**📂 Tu resolución:** `more/…183017Z/2C 2023/2da Fecha/Resolución del examen finaldic2.pdf`, pág. 5 (a); `more/…183017Z/2C 2023/2da Fecha/Resolución del examen finaldic2.pdf`, pág. 6 (c); `more/…183017Z/2C 2023/2da Fecha/Resolución del examen finaldic2.pdf`, pág. 7 (d).
+
+**📘 Teoría:** [Unidad 6, ejemplo 10 (Las componentes del momento angular)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-10-las-componentes-del-momento-angular); [Unidad 3, Las preguntas que vienen con el experimento](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#las-preguntas-que-vienen-con-el-experimento); [Unidad 2, Los dos gráficos que se toman](../../../Teoria/_book/capitulos/02-fotones.html#los-dos-gráficos-que-se-toman).
+:::

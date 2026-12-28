@@ -1,0 +1,305 @@
+---
+title: "Finales comunes · 2024"
+subtitle: "Cinco exámenes, sin la parte de nuclear"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import diagramas_practica as D
+```
+
+El del **10/07/2024** no está acá porque sus ejercicios 1, 2 y 3 son los de [electrónicos del mismo día](11-electronicos-2024-07.qmd); el 4 es de nuclear. Del **12/12/2024 tema 1** solo va el 3a: los ejercicios 1, 2 y 3b son los de [electrónicos de esa fecha](12-electronicos-2024-12.qmd).
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| **18/07/2024** | | |
+| [18/07/2024 · 1 · Un nucleón en el plomo](#f240718-1) | estimar con incertidumbre | [Unidad 3, ejemplo 6 (Un nucleón en el plomo)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-6-un-nucleón-en-el-plomo) |
+| [18/07/2024 · 2 · Moseley con níquel, y Lx con Ly](#f240718-2) | rayos X característicos, conmutadores | [Unidad 4, Rayos X característicos](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-moseley); [Unidad 3, Las preguntas que vienen con el experimento](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#las-preguntas-que-vienen-con-el-experimento); [Unidad 6, ejemplo 10 (Las componentes del momento angular)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-10-las-componentes-del-momento-angular) |
+| [18/07/2024 · 3 · Un dibujo, tres espectros, y la corriente](#f240718-3) | degeneración, corriente de probabilidad | [Unidad 5, ejemplo 5 (Leer el espectro en el dibujo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-5-leer-el-espectro-en-el-dibujo); [Unidad 5, La corriente de probabilidad](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-corriente) |
+| **12/12/2024, tema 1** | | |
+| [12/12/2024, tema 1 · 3a · El electrón de Thomson](#f241212a-3) | De Broglie contra el tamaño del aparato | [Unidad 3, ejemplo 1 (El electrón de Thomson)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-1-el-electrón-de-thomson) |
+| **12/12/2024, tema 2** | | |
+| [12/12/2024, tema 2 · 1 · Un estado del pozo, mirado desde el momento](#f241212b-1) | superposición, medir $p$ | [Unidad 6, ejemplo 4 (Un estado del pozo, mirado desde el momento)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-4-un-estado-del-pozo-mirado-desde-el-momento); [Unidad 6, ejemplo 5 (Mostrar que no es un autoestado)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-5-mostrar-que-no-es-un-autoestado) |
+| [12/12/2024, tema 2 · 2 · Umbral de una reacción](#f241212b-2) | energía umbral | [Unidad 1, Umbral: crear partículas](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-umbral) |
+| [12/12/2024, tema 2 · 3 · Medir Kα y descubrir el deuterio](#f241212b-3) | Bragg, masa reducida | [Unidad 3, La ley de Bragg: el cristal como rejilla](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-bragg); [Unidad 4, Rayos X característicos](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-moseley); [Unidad 4, ejemplo 5 (Cómo se descubre el deuterio)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-5-cómo-se-descubre-el-deuterio) |
+| **Diciembre de 2024, segunda fecha** | | |
+| [Dic. 2024, 2.ª fecha · 1 · Del Kα al Kβ](#f2412c-1) | Moseley | [Unidad 4, ejemplo 8 (Del Kα al Kβ sin saber Z)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-8-del-kα-al-kβ-sin-saber-z) |
+| [Dic. 2024, 2.ª fecha · 2 · Carga acelerada, versión relativista](#f2412c-2) | $F = dp/dt$ con fuerza constante | [Unidad 1, Fuerza: por qué ya no es $ma$](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-fuerza); [Unidad 1, El triángulo](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-triangulo) |
+| [Dic. 2024, 2.ª fecha · 3 · Cuando te dan ψ](#f2412c-3) | Schrödinger al revés, normalizar | [Unidad 5, ejemplo 4 (Cuando te dan $\psi$)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-4-cuando-te-dan-psi) |
+| [Dic. 2024, 2.ª fecha · 4b · Medir h con un LED](#f2412c-4) | LED | [Unidad 2, Medir $h$ con un LED](../../../Teoria/_book/capitulos/02-fotones.html#sec-led) |
+| [Dic. 2024 (final 1.docx) · Stern-Gerlach, y Bohr contra Heisenberg](#f2412c-5) | spin, límites de Bohr | [Unidad 7, ejemplo 9 (Stern-Gerlach con plata)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-9-stern-gerlach-con-plata); [Unidad 4, Qué explica y qué no](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#qué-explica-y-qué-no) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+::: {.callout-note collapse="true"}
+### 18/07/2024: qué quedó afuera y qué se repite
+Afuera, por ser de nuclear: el ejercicio 4 (captura electrónica y β⁺). El 1 habla de un núcleo, pero es un problema de incertidumbre.
+:::
+
+## 18/07/2024 · 1 · Un nucleón en el plomo {#f240718-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 18/07/2024, ejercicio 1 (2 puntos).** Utilizando el principio de incertidumbre de Heisenberg estimar (numéricamente) la mínima energía cinética (no relativista) que tiene un nucleón dentro de un núcleo de $^{208}$Pb. Para ello considerar que $\Delta p \approx p$ y que la masa del nucleón es $\approx 10^9$ eV/$c^2$.
+
+*Nota:* en cuanto a la incertidumbre de la posición de un nucleón en el núcleo deberá realizar una estimación convincente (debe justificar el motivo de la estimación) y calcularla con parte de la información dada en el problema.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $\Delta x \approx R = 1{,}2\times10^{-15}\,A^{1/3} = 7{,}1\times10^{-15}$ m: $K_{min} = \dfrac{\hbar^2}{8mR^2} \approx \boxed{96\ \text{keV}}$. Si tomás $\Delta x$ igual al **diámetro** da cuatro veces menos: también vale, si lo justificás.
+
+**📂 Tu resolución:** `more/…183017Z/1C 2024/2da Fecha/Resolución finaljulio 2 - 2024 1C.pdf`, pág. 1; `Finales.pdf`, pág. 152.
+
+**📘 Teoría:** [Unidad 3, ejemplo 6 (Un nucleón en el plomo)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-6-un-nucleón-en-el-plomo).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el enunciado
+El original escribe el plomo con $Z = 80$. Es $Z = \mathbf{82}$ (el 80 es mercurio). No cambia nada: solo se usa $A = 208$.
+:::
+
+## 18/07/2024 · 2 · Moseley con níquel, y Lx con Ly {#f240718-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 18/07/2024, ejercicio 2 (3 puntos).**
+
+a) *(1,5 puntos)* En el experimento de Davisson-Germer los electrones inciden sobre un cristal de níquel ($Z = 28$). Por otra parte, Moseley, en su trabajo sobre el espectro característico de RX, usó como uno de los blancos bombardeados por electrones al níquel y pudo determinar la existencia de un pico de intensidad de RX que se ubica sobre la recta $K_\alpha$. ¿Cuál es la longitud de onda que se corresponde con este pico de intensidad? ¿Por qué en la explicación del experimento de Davisson-Germer no se tiene en cuenta la emisión de RX por parte de los electrones al ingresar al cristal de níquel y sí ese fenómeno tiene lugar en el experimento de Moseley?
+
+b) *(1,5 puntos)* A partir del conocimiento de que $[\hat L_x, \hat L_y] = i\hbar\hat L_z$ calcular $\Delta L_x\,\Delta L_y$. ¿Cómo se puede interpretar el resultado?
+
+*Nota:* las respuestas tienen que estar justificadas analíticamente. En la pregunta b interpretar el resultado no es enunciar el principio involucrado.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{\lambda_{K_\alpha} = 1{,}67\ \text{Å}}$. En Davisson-Germer los electrones traen 54 eV: el fotón más energético que pueden dar tiene $\lambda = 230$ Å, que no es rayo X, y no alcanza ni de cerca para arrancar un electrón K. Moseley usaba miles de volts.
+
+b) $\Delta L_x\,\Delta L_y \ge \dfrac{\hbar}{2}|\langle L_z\rangle| = \boxed{\dfrac{|m_l|\hbar^2}{2}}$ (en un estado $\Psi_{nlm_l}$). Si $\langle L_z\rangle \ne 0$, no existe un estado en que $L_x$ y $L_y$ estén los dos bien definidos.
+
+**📂 Tu resolución:** `more/…183017Z/1C 2024/2da Fecha/Resolución finaljulio 2 - 2024 1C.pdf`, pág. 2; `Finales.pdf`, págs. 152 y 153; `Segunda Parte/Guía 7.pdf`, págs. 9 y 10 (parte b).
+
+**📘 Teoría:** [Unidad 4, Rayos X característicos](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-moseley); [Unidad 3, Las preguntas que vienen con el experimento](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#las-preguntas-que-vienen-con-el-experimento); [Unidad 6, ejemplo 10 (Las componentes del momento angular)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-10-las-componentes-del-momento-angular).
+:::
+
+## 18/07/2024 · 3 · Un dibujo, tres espectros, y la corriente {#f240718-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 18/07/2024, ejercicio 3 (2,5 puntos).**
+
+a) *(1,25 puntos)* Dibujar una distribución de energía potencial unidimensional en la cual se establezca para diferentes energías $E$ las siguientes situaciones: estado no degenerado con un espectro discreto de energía; estado no degenerado con espectro continuo de energía; estado doblemente degenerado con espectro continuo de energía.
+
+b) *(1,25 puntos)* Obtener la ecuación de continuidad unidimensional de la Mecánica Cuántica Ondulatoria y calcular la densidad de corriente de probabilidad para una función de onda que representa la propagación de un frente de onda armónico plano que se propaga en el sentido negativo del eje $x$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Un pozo con **paredes de distinta altura**. $E$ debajo de las dos: discreto y no degenerado. $E$ entre las dos: continuo y no degenerado. $E$ arriba de las dos: continuo y doblemente degenerado.
+
+b) $\dfrac{\partial P}{\partial t} = -\dfrac{\partial j}{\partial x}$ con $j = \dfrac{i\hbar}{2m}\left(\Psi\dfrac{\partial\Psi^*}{\partial x} - \Psi^*\dfrac{\partial\Psi}{\partial x}\right)$. Para $\Psi = Ae^{-i(kx + \omega t)}$: $\boxed{j = -\dfrac{\hbar k}{m}|A|^2}$.
+
+**📂 Tu resolución:** `more/…183017Z/1C 2024/2da Fecha/Resolución finaljulio 2 - 2024 1C.pdf`, págs. 3 y 4; `Finales.pdf`, págs. 153 y 154.
+
+**📘 Teoría:** [Unidad 5, ejemplo 5 (Leer el espectro en el dibujo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-5-leer-el-espectro-en-el-dibujo); [Unidad 5, La corriente de probabilidad](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-corriente).
+:::
+
+::: {.callout-note collapse="true"}
+### 12/12/2024, tema 1: qué quedó afuera y qué se repite
+Los ejercicios 1, 2 y 3b son los de electrónicos. Afuera, por ser de nuclear: el 3c (neutrones térmicos).
+:::
+
+## 12/12/2024, tema 1 · 3a · El electrón de Thomson {#f241212a-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 12/12/2024, tema 1, ejercicio 3a (1,5 puntos).** En un experimento como el que realizó J. J. Thomson, el cañón electrónico funciona con 2000 V, la distancia entre placas del condensador es de 1,5 cm y su longitud es de 5 cm. En este experimento, ¿cómo se comporta el electrón: como partícula o como una onda? Justifique su respuesta mediante los cálculos que usted considere necesarios.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\lambda = \dfrac{h}{\sqrt{2meV}} = \boxed{0{,}275\ \text{Å}}$, quinientos millones de veces menor que los 1,5 cm. No hay difracción apreciable: se comporta como **partícula**.
+
+**📂 Tu resolución:** `more/…183017Z/2C 2024/1era Fecha/Tema 1/Resolución examen final dic 1.pdf`, págs. 5 y 6; `Finales.pdf`, pág. 160; `Primera Parte/Exámenes.pdf`, pág. 72.
+
+**📘 Teoría:** [Unidad 3, ejemplo 1 (El electrón de Thomson)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-1-el-electrón-de-thomson).
+:::
+
+::: {.callout-note collapse="true"}
+### 12/12/2024, tema 2: qué quedó afuera y qué se repite
+Afuera, por ser de nuclear: el 3c (carbono 14). En la carpeta de electrónicos, el archivo de este examen se llama "Tema 3", pero el encabezado dice Tema 2.
+:::
+
+## 12/12/2024, tema 2 · 1 · Un estado del pozo, mirado desde el momento {#f241212b-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 12/12/2024, tema 2, ejercicio 1 (3 puntos).** En la figura se muestran dos posibles autofunciones para un electrón que se mueve libremente en una región de longitud "$a$" pero que está confinado estrictamente a ella. Cuando el electrón está en el estado caracterizado por la autofunción $\Psi'$ le corresponde una energía cinética de 4 eV.
+
+a) *(1,5 puntos)* Demostrar que la función de onda para el estado $\Psi'$ puede ser escrita como una combinación lineal de las autofunciones del observable $p_x$. En ese estado calcular (numéricamente): el autovalor de $\hat H$, los autovalores de $\hat p_x$ y la probabilidad de medir los autovalores de $\hat p_x$.
+
+b) *(1,5 puntos)* Considerar que en $t = 0$ el electrón (que se mueve libremente en la región de longitud "$a$" pero que está confinado estrictamente a ella) está descripto por una función de onda que es la superposición del estado fundamental y el estado caracterizado por $\Psi$: $\Psi(x, 0) = \dfrac{1}{\sqrt2}\left(\psi_1(x) + \psi(x)\right)$. Demostrar que el electrón no se encuentra en un autoestado de la energía. ¿Qué significa físicamente esa condición?
+
+*Nota:* si los recuerda, puede utilizar los resultados de la resolución de la ecuación de Schrödinger para este problema sin necesidad de justificarlos. *Fórmulas adicionales:* $\cos x = \dfrac{e^{ix} + e^{-ix}}{2}$ ; $\text{sen}\,x = \dfrac{e^{ix} - e^{-ix}}{2i}$
+
+```{python}
+#| label: fig-autofunciones
+#| fig-cap: "Las dos autofunciones del enunciado (redibujadas): Ψ a la izquierda y Ψ′ a la derecha."
+D.dos_autofunciones()
+```
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\Psi$ es $n = 2$ y $\Psi'$ es $n = 4$, con $E_1 = 4/16 = 0{,}25$ eV.
+
+a) $\Psi' \propto e^{ik_4x} - e^{-ik_4x}$. Autovalor de $\hat H$: $\boxed{4\ \text{eV}}$. Autovalores de $\hat p_x$: $\boxed{\pm2022\ \text{eV}/c = \pm1{,}08\times10^{-24}\ \text{kg m/s}}$, con probabilidad $\boxed{1/2}$ cada uno.
+
+b) $\langle E\rangle = \dfrac{E_1 + E_2}{2} = \boxed{0{,}625\ \text{eV}}$, que no es ningún autovalor, y $\Delta E = 0{,}375\ \text{eV} \ne 0$. La energía no es nítida: al medirla sale 0,25 o 1 eV, mitad y mitad.
+
+**📂 Tu resolución:** `finales-electronicos/finales/2. 12-12-2024 Tema 3.pdf`, págs. 2 y 3; `more/…183017Z/2C 2024/1era Fecha/Tema 2/Resolución examen final dic 1 Tema 2.pdf`, págs. 1 a 4; `Finales.pdf`, págs. 163 y 164; `Finales.pdf`, págs. 186 y 187.
+
+**📘 Teoría:** [Unidad 6, ejemplo 4 (Un estado del pozo, mirado desde el momento)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-4-un-estado-del-pozo-mirado-desde-el-momento); [Unidad 6, ejemplo 5 (Mostrar que no es un autoestado)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-5-mostrar-que-no-es-un-autoestado).
+:::
+
+## 12/12/2024, tema 2 · 2 · Umbral de una reacción {#f241212b-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 12/12/2024, tema 2, ejercicio 2 (2,5 puntos).** En un sistema de referencia un mesón $\pi$ negativo (pión) choca con un protón en reposo y los productos de la reacción son un mesón K neutro (kaón) y una partícula lambda $\Lambda$ neutra (barión). En símbolos: $\pi^- + p^+ \to K^0 + \Lambda^0$. ¿Cuál es la energía cinética mínima que debe tener el pión para que esto pueda ocurrir?
+
+*Datos:* $E_{0\pi} = 139{,}6$ MeV ; $E_{0p} = 938{,}3$ MeV ; $E_{0K} = 497{,}8$ MeV ; $E_{0\Lambda} = 1115{,}4$ MeV
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$K_\pi = \dfrac{(E_{0K} + E_{0\Lambda})^2 - (E_{0\pi} + E_{0p})^2}{2E_{0p}} = \boxed{767{,}6\ \text{MeV}}$
+
+**📂 Tu resolución:** `finales-electronicos/finales/2. 12-12-2024 Tema 3.pdf`, pág. 4; `more/…183017Z/2C 2024/1era Fecha/Tema 2/Resolución examen final dic 1 Tema 2.pdf`, págs. 5 y 6; `Finales.pdf`, pág. 165.
+
+**📘 Teoría:** [Unidad 1, Umbral: crear partículas](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-umbral).
+:::
+
+## 12/12/2024, tema 2 · 3 · Medir Kα y descubrir el deuterio {#f241212b-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 12/12/2024, tema 2, ejercicios 3a y 3b (3 puntos).**
+
+a) *(1,5 puntos)* Se quiere medir la longitud de onda de la línea $K_\alpha$ de los rayos X característicos de un material. ¿Qué usaría como instrumento y cómo realizaría la medición? ¿A qué se llama longitud de onda de la línea $K_\alpha$? Justifique su respuesta indicando claramente los razonamientos y las cuentas que se deberían realizar para efectuar la medición.
+
+b) *(1,5 puntos)* *Modelo de Bohr:* considere que usted obtiene con un espectrómetro de muy alta resolución la parte visible del espectro de emisión del hidrógeno encerrado en un tubo de Plücker. En particular se analiza la línea $H_\alpha$. ¿Cómo se puede explicar observando la línea $H_\alpha$ la posible existencia del deuterio (isótopo del hidrógeno; núcleo constituido por un protón y un neutrón)? ¿Por qué es necesario un espectrómetro de alta resolución? *Nota:* para que la respuesta sea considerada correcta debe darse una justificación analítica.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Un **espectrómetro de cristal**: se conoce $d$, se gira el cristal, se anota el ángulo del pico y se despeja con Bragg, $\boxed{\lambda = 2d\,\text{sen}\,\theta/n}$. La línea $K_\alpha$ es el fotón de la caída $L \to K$.
+
+b) Cambia la masa reducida, así que $\lambda_D = \lambda_H\,\mu_H/\mu_D$. Se ven **dos líneas** separadas $\boxed{1{,}8\ \text{Å}}$ en 6563 Å (0,03 %). Por eso hace falta alta resolución.
+
+**📂 Tu resolución:** `finales-electronicos/finales/2. 12-12-2024 Tema 3.pdf`, pág. 5; `more/…183017Z/2C 2024/1era Fecha/Tema 2/Resolución examen final dic 1 Tema 2.pdf`, págs. 7 y 8; `Finales.pdf`, pág. 165; `Finales.pdf`, pág. 188.
+
+**📘 Teoría:** [Unidad 3, La ley de Bragg: el cristal como rejilla](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-bragg); [Unidad 4, Rayos X característicos](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#sec-moseley); [Unidad 4, ejemplo 5 (Cómo se descubre el deuterio)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-5-cómo-se-descubre-el-deuterio).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el dibujo del a
+En la resolución en fondo negro (pág. 5) el esquema tiene un "blanco de níquel" y un "detector de electrones": eso es Davisson-Germer. Para medir $K_\alpha$ se detectan **rayos X**, y el blanco es el material que se estudia. Si lo copiás, el dibujo contradice la explicación.
+:::
+
+::: {.callout-note collapse="true"}
+### Diciembre de 2024, segunda fecha: qué quedó afuera y qué se repite
+Hay dos versiones: la foto de la carpeta `2C 2024/2da Fecha` y el archivo `final 1.docx`, que cambia el ejercicio 2 por dos preguntas. Ninguna trae fecha; supongo que son de la misma tanda porque comparten tres ejercicios. Afuera, por ser de nuclear: β⁺ del protón y el signo de Q. **`final 2.docx`** es igual al del 12/12/2024, tema 1.
+:::
+
+## Dic. 2024, 2.ª fecha · 1 · Del Kα al Kβ {#f2412c-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de diciembre de 2024, 2.ª fecha, ejercicio 1 (1,5 puntos).** Un átomo multielectrónico de número atómico $Z$ emite un fotón perteneciente a la serie $K_\alpha$. Se sabe que la energía del fotón emitido es 4,09 keV. Calcular la longitud de onda del fotón emitido que pertenezca a la serie $K_\beta$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\dfrac{E_\beta}{E_\alpha} = \dfrac{8/9}{3/4} = \dfrac{32}{27}$, entonces $E_\beta = 4{,}85$ keV y $\boxed{\lambda_\beta = 2{,}56\ \text{Å}}$. (Es escandio, $Z = 21$.)
+
+**📂 Tu resolución:** `Primera Parte/Exámenes.pdf`, pág. 104.
+
+**📘 Teoría:** [Unidad 4, ejemplo 8 (Del Kα al Kβ sin saber Z)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-8-del-kα-al-kβ-sin-saber-z).
+:::
+
+## Dic. 2024, 2.ª fecha · 2 · Carga acelerada, versión relativista {#f2412c-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de diciembre de 2024, 2.ª fecha, ejercicio 2 (2 puntos).** Una partícula con carga positiva $q$ y masa en reposo $m_0$ está situada en $x = 0$. Se acelera partiendo del reposo en un campo eléctrico uniforme $E$, que está dirigido en el sentido positivo del eje $x$. Calcular la energía cinética de la partícula en un tiempo arbitrario $t$ (tal que $t \ne 0$). Expresar el resultado en términos de $q$, $m_0$, $E$ y $t$.
+
+*Nota:* analizar el movimiento de la partícula cargada en condiciones relativistas.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+La fuerza es constante, así que $p = qEt$. Con el triángulo: $\boxed{K = \sqrt{(m_0c^2)^2 + (qEtc)^2} - m_0c^2}$
+
+**📂 Tu resolución:** `Finales.pdf`, pág. 116; `Primera Parte/Exámenes.pdf`, pág. 70.
+
+**📘 Teoría:** [Unidad 1, Fuerza: por qué ya no es $ma$](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-fuerza); [Unidad 1, El triángulo](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-triangulo).
+:::
+
+## Dic. 2024, 2.ª fecha · 3 · Cuando te dan ψ {#f2412c-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de diciembre de 2024, 2.ª fecha, ejercicio 3 (2,5 puntos).** Una partícula cuántica de masa $m$ se mueve en un pozo de potencial de longitud $2L$. Su energía potencial es infinita para $x \le -L$ y para $x \ge +L$. Dentro de la región $-L < x < +L$, su energía potencial está dada por:
+
+$$
+U(x) = \frac{-h^2x^2}{4\pi^2mL^2(L^2 - x^2)}
+$$
+
+Además, la partícula cuántica está en un estado estacionario que es descrito por la autofunción $\psi(x) = A\left(1 - \dfrac{x^2}{L^2}\right)$ para $-L < x < +L$, y por $\psi(x) = 0$ en todas las demás partes.
+
+a) Determinar la energía de la partícula cuántica en términos de $h$, $m$ y $L$.
+
+b) Determinar la probabilidad de que la partícula cuántica esté ubicada entre $x = -L/3$ y $x = L/3$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{E = \dfrac{\hbar^2}{mL^2} = \dfrac{h^2}{4\pi^2mL^2}}$
+
+b) $A^2 = \dfrac{15}{16L}$ y $P = \dfrac{47}{81} = \boxed{0{,}58}$
+
+**📂 Tu resolución:** `Finales.pdf`, págs. 94 y 95 (el mismo método con otra $\psi$; ⚠️ ahí deriva una sola vez y son dos).
+
+**📘 Teoría:** [Unidad 5, ejemplo 4 (Cuando te dan $\psi$)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-4-cuando-te-dan-psi).
+:::
+
+## Dic. 2024, 2.ª fecha · 4b · Medir h con un LED {#f2412c-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de diciembre de 2024, 2.ª fecha, ejercicio 4b (1,5 puntos).** En el experimento "Medición de la constante de Planck utilizando un LED", ¿cómo se obtiene la expresión que permite calcular la constante de Planck?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+El LED empieza a emitir cuando la energía que entrega la fuente a cada electrón alcanza la del fotón: $eV_0 = hf = hc/\lambda$. Entonces $\boxed{h = \dfrac{eV_0\lambda}{c}}$: se mide la tensión umbral $V_0$ y se conoce $\lambda$.
+
+**📂 Tu resolución:** `Finales.pdf`, pág. 137 (3b).
+
+**📘 Teoría:** [Unidad 2, Medir $h$ con un LED](../../../Teoria/_book/capitulos/02-fotones.html#sec-led).
+:::
+
+## Dic. 2024 (final 1.docx) · Stern-Gerlach, y Bohr contra Heisenberg {#f2412c-5 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 `final 1.docx`, ejercicios 1b y 1c (2 puntos).** 
+
+**b)** *(1 punto)* Se realiza el experimento de Stern-Gerlach con átomos neutros de plata ($Z = 47$). Explicar utilizando la idea de la superposición de estados los resultados de este experimento (no explicar los resultados que se esperaban obtener).
+
+**c)** *(1 punto)* ¿Por qué son incompatibles el modelo de Bohr del átomo de hidrógeno y el principio de incertidumbre?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+**b)** Igual que en el [09/12/2021, 3a](14-comunes-2021-2023.qmd#f211209-3): superposición de $m_s = \pm\tfrac12$ con probabilidad ½, y al medir salen dos manchas.
+
+**c)** En Bohr el electrón tiene un radio **y** una velocidad exactos: $\Delta r = 0$ y $\Delta p_r = 0$ a la vez. Heisenberg exige $\Delta r\,\Delta p_r \ge \hbar/2$. Una órbita definida no puede existir.
+
+**📂 Tu resolución:** `more/…183017Z/Febrero 2024/El que tomo.pdf`, págs. 3 y 4 (b); `Primera Parte/Exámenes.pdf`, pág. 16 (c).
+
+**📘 Teoría:** [Unidad 7, ejemplo 9 (Stern-Gerlach con plata)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-9-stern-gerlach-con-plata); [Unidad 4, Qué explica y qué no](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#qué-explica-y-qué-no).
+:::

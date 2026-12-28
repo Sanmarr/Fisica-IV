@@ -1,0 +1,490 @@
+---
+title: "Física estadística"
+subtitle: "Cuando hay demasiadas partículas para seguirlas de a una"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import numpy as np
+import diagramas_u8 as D8
+```
+
+Al terminar esta unidad vas a poder:
+
+- explicar en una frase cómo se cuenta: **lugares por ocupación**;
+- usar Maxwell-Boltzmann y deducir las tres velocidades de un gas;
+- decir por qué los electrones de un metal no la cumplen;
+- dibujar y explicar la distribución de Fermi-Dirac a $T = 0$ y a $T > 0$;
+- deducir la energía de Fermi y calcularla para cualquier metal.
+
+```{python}
+#| label: fig-mapa-u8
+#| fig-cap: "El recorrido. En naranja, lo que se tomó en los finales de electrónicos."
+D8.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+**Este tema es tuyo:** reemplaza a física nuclear, y los finales comunes no lo toman. Por eso no hay muchos exámenes viejos, y conviene saberlo entero.
+
+| Dónde | Qué | Puntos |
+|:--|:--|:-:|
+| **Electrónicos**, 12/12/2024, ej. 3c | deducir $E_F$ a 0 K, calcularla para el cobre, decir qué es | 1,5 |
+| **Electrónicos**, 10/07/2024, ej. 4b | graficar Fermi-Dirac a $T = 0$ y a $T > 0$, y decir qué representa | 1 |
+
+Si tenés poco tiempo: [Fermi-Dirac](#sec-fermi-dirac) y [la energía de Fermi](#sec-energia-fermi). La continuación, conducción y bandas, es la [unidad 9](09-conduccion-y-bandas.qmd).
+:::
+
+**En el libro (Serway):** sección 43.4 y problemas 27 a 39. La parte clásica está en las clases 17 y 18.
+
+## La idea: lugares por ocupación {#sec-contar}
+
+En un centímetro cúbico de cobre hay $8{,}5\times10^{22}$ electrones libres. Escribir una ecuación para cada uno no tiene sentido. Lo que sí se puede preguntar es **cuántos tienen tal energía**. De eso se trata la física estadística: no sigue a cada partícula, describe al conjunto.
+
+Es como el sonido de una multitud: no sabés qué grita cada uno, pero podés medir el espectro.
+
+Las partículas chocan y cambian de energía todo el tiempo. Pero el **reparto** se estabiliza en el más probable. Eso es el **equilibrio estadístico**.
+
+Para contar cuántas partículas hay con energía $E$ hacen falta dos cosas:
+
+```{python}
+#| label: fig-cancha
+#| fig-cap: "Una tribuna. Cuánta gente hay en cada fila depende de cuántos asientos tiene y de qué fracción está ocupada."
+D8.cancha()
+```
+
+$$
+\boxed{n(E)\,dE = g(E)\,f(E)\,dE}
+$$
+
+| Símbolo | Nombre | Qué es |
+|:--|:--|:--|
+| $g(E)$ | densidad de estados | cuántos **lugares** hay por unidad de energía y de volumen |
+| $f(E)$ | función de distribución | **probabilidad** de que un lugar de energía $E$ esté ocupado |
+| $n(E)$ | | cuántas **partículas** hay por unidad de energía y de volumen |
+
+No confundas $n(E)$ con $f(E)$: es el error más común del tema. Un lugar puede tener mucha probabilidad de estar ocupado, y aun así haber pocas partículas ahí, porque hay pocos lugares.
+
+Sumando sobre todas las energías tenés que recuperar el total: $\displaystyle\int_0^\infty n(E)\,dE = \frac NV$.
+
+## Estadística clásica: Maxwell-Boltzmann {#sec-mb}
+
+### La función
+
+Vale para partículas **idénticas pero distinguibles** (se puede seguir a cada una), que **no interactúan** entre sí y sin límite de cuántas entran por estado. Un gas común la cumple muy bien. La cátedra la da sin demostración:
+
+$$
+\boxed{f_{MB}(E) = A\,e^{-E/k_BT}} \qquad k_B = 1{,}38\times10^{-23}\ \text{J/K} = 8{,}62\times10^{-5}\ \text{eV/K}
+$$
+
+**Qué dice:** tener mucha energía es exponencialmente difícil. Lo que cuenta como "mucha" es $k_BT$. A 300 K, $k_BT = 0{,}0259$ eV $\approx \frac1{40}$ eV.
+
+Es el mismo $k_BT/q = 26$ mV que aparece en la ecuación del diodo. No es casualidad: ahí también son partículas que tienen que trepar una barrera de energía.
+
+$A$ se ajusta para que el total dé $N/V$.
+
+### Ejemplo 1 · ¿Cuántos átomos de hidrógeno están excitados? {.unnumbered}
+
+¿Qué fracción de los átomos está en $n = 2$ a temperatura ambiente? ¿Y en la superficie del Sol, a 6000 K?
+
+$n = 1$ tiene $g_1 = 2$ estados, y $n = 2$ tiene $g_2 = 8$. El salto es de $13{,}6 - 3{,}4 = 10{,}2$ eV. Haciendo el cociente, $A$ se va:
+
+$$
+\frac{n_2}{n_1} = \frac{g_2}{g_1}\,e^{-(E_2 - E_1)/k_BT} = 4\,e^{-10{,}2/k_BT}
+$$
+
+- A 300 K: $4e^{-395} \approx 10^{-171}$. **Ninguno, en todo el universo.** Por eso un gas frío solo absorbe la serie de Lyman.
+- A 6000 K: $4e^{-19{,}7} = 1{,}1\times10^{-8}$. Uno en cien millones, y alcanza para que se vean las líneas de Balmer en la luz del Sol.
+
+Es el mismo cálculo que explica por qué un láser necesita bombeo.
+
+### Distribución de velocidades
+
+Para un gas, toda la energía es cinética: $E = \frac12mv^2$. En el espacio de velocidades, los "lugares" con rapidez entre $v$ y $v + dv$ son una cáscara esférica, de volumen $4\pi v^2dv$. Entonces $g \propto v^2$. Multiplicando por $f_{MB}$ y normalizando:
+
+$$
+\boxed{n(v)\,dv = \frac{4\pi N}{V}\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2\,e^{-mv^2/2k_BT}\,dv}
+$$
+
+```{python}
+#| label: fig-velocidades
+#| fig-cap: "Es una competencia: v² (cada vez hay más lugares) contra la exponencial (cada vez cuesta más). No hay partículas en reposo: en v = 0 no hay lugares."
+D8.velocidades()
+```
+
+### Las tres velocidades
+
+**1. La más probable, $v_{mp}$.** Es el máximo de la curva. Derivá e igualá a cero (en clase quedó como "hacerlo"):
+
+$$
+\frac{d}{dv}\left(v^2e^{-mv^2/2k_BT}\right) = \left(2v - v^2\cdot\frac{mv}{k_BT}\right)e^{-mv^2/2k_BT} = 0 \;\Longrightarrow\; \boxed{v_{mp} = \sqrt{\frac{2k_BT}{m}}}
+$$
+
+**2. La media, $\bar v$.** El promedio, con $\int_0^\infty z^3e^{-az^2}dz = \dfrac{1}{2a^2}$ y $a = m/2k_BT$:
+
+$$
+\bar v = \frac{\int_0^\infty v\,n(v)\,dv}{N/V} = 4\pi\left(\frac{a}{\pi}\right)^{3/2}\frac{1}{2a^2} \;\Longrightarrow\; \boxed{\bar v = \sqrt{\frac{8k_BT}{\pi m}}}
+$$
+
+**3. La eficaz, $v_{rms}$.** Raíz del promedio de los cuadrados, igual que el valor eficaz de una tensión. Con $\int_0^\infty z^4e^{-az^2}dz = \dfrac{3}{8a^2}\sqrt{\dfrac\pi a}$:
+
+$$
+\overline{v^2} = 4\pi\left(\frac{a}{\pi}\right)^{3/2}\frac{3}{8a^2}\sqrt{\frac\pi a} = \frac{3}{2a} \;\Longrightarrow\; \boxed{v_{rms} = \sqrt{\frac{3k_BT}{m}}}
+$$
+
+**La energía media** sale de la última:
+
+$$
+\bar E = \tfrac12m\,\overline{v^2} = \boxed{\tfrac32k_BT}
+$$
+
+Coincide con el teorema de equipartición: $\frac12k_BT$ por cada dirección. **No depende de la masa.** A 300 K es 0,039 eV.
+
+### Ejemplo 2 · Un electrón y una molécula a 300 K {.unnumbered}
+
+Calculá $v_{rms}$ para un electrón (si fuera una partícula clásica) y para el nitrógeno del aire (28 u).
+
+$$
+v_{rms}^{e} = \sqrt{\frac{3\cdot1{,}38\times10^{-23}\cdot300}{9{,}11\times10^{-31}}} = \boxed{1{,}17\times10^5\ \text{m/s}}
+$$
+
+$$
+v_{rms}^{N_2} = \sqrt{\frac{3\cdot1{,}38\times10^{-23}\cdot300}{4{,}65\times10^{-26}}} = 517\ \text{m/s}
+$$
+
+Tienen la misma energía media, pero el electrón es 51 000 veces más liviano. Guardate ese $1{,}17\times10^5$: es el que usa el modelo clásico de conducción de la unidad 9, y va a fallar.
+
+## Por qué los electrones son distintos {#sec-fermiones}
+
+Dos electrones son **indistinguibles**: no tienen marcas, y como son ondas que se superponen, tampoco se puede seguir la trayectoria de cada uno. Además, por el **principio de exclusión**, no puede haber dos en el mismo estado. Las dos cosas cambian la cuenta.
+
+Mirá el caso más chico, dos partículas en tres estados. ¿De cuántas maneras se acomodan?
+
+```{python}
+#| label: fig-conteo
+#| fig-cap: "El mismo sistema, contado de tres maneras. Cambia la cantidad de repartos posibles, y entonces cambia el más probable."
+D8.conteo()
+```
+
+| Estadística | Partículas | Función |
+|:--|:--|:--|
+| **Maxwell-Boltzmann** | clásicas, distinguibles | $\dfrac{1}{e^{(E - \mu)/k_BT}}$ |
+| **Bose-Einstein** | bosones: spin entero (fotones) | $\dfrac{1}{e^{(E - \mu)/k_BT} - 1}$ |
+| **Fermi-Dirac** | fermiones: spin semientero (electrones) | $\dfrac{1}{e^{(E - E_F)/k_BT} + 1}$ |
+
+Solo cambian un $-1$ y un $+1$. ($\mu$ es una constante de energía que se ajusta para que el total dé $N$; $E_F$ cumple ese papel en la tercera.) La de Bose-Einstein con $\mu = 0$ es la que está escondida en la ley de Planck de la [unidad 2](02-fotones.qmd).
+
+**Cuando $E \gg E_F$, el $+1$ no cuenta** y Fermi-Dirac se vuelve Maxwell-Boltzmann. Tiene sentido: si casi todos los lugares están vacíos, la exclusión no molesta a nadie.
+
+## La distribución de Fermi-Dirac {#sec-fermi-dirac}
+
+$$
+\boxed{f_{FD}(E) = \frac{1}{e^{(E - E_F)/k_BT} + 1}}
+$$
+
+### El gráfico que se pide
+
+*Final de **electrónicos** del 10/07/2024, ejercicio 4b (1 punto).* "Realizar el gráfico de la función de distribución de Fermi-Dirac para $T = 0$ K y para una temperatura cualquiera mayor que cero en función de la energía. ¿Qué representa esta función?"
+
+```{python}
+#| label: fig-fermi-dirac
+#| fig-cap: "La respuesta. A 0 K, un escalón. A T > 0, el escalón se redondea alrededor de la energía de Fermi."
+D8.fermi_dirac()
+```
+
+**Qué representa:** la probabilidad de que un estado de energía $E$ **esté ocupado** por un electrón, en equilibrio a temperatura $T$. Es un número entre 0 y 1. **No** es la cantidad de electrones con esa energía.
+
+**La justificación del gráfico** (sin ella no te lo cuentan):
+
+A $T = 0$, el exponente $(E - E_F)/k_BT$ se va a infinito:
+
+- Si $E < E_F$: tiende a $-\infty$, $e^{-\infty} = 0$ y $f = 1$. **Todos los estados están ocupados.**
+- Si $E > E_F$: tiende a $+\infty$, $e^{+\infty} = \infty$ y $f = 0$. **Todos vacíos.**
+
+A $T > 0$:
+
+- Si $E = E_F$: $e^0 = 1$ y $\boxed{f = \frac12}$, a cualquier temperatura.
+- La caída ya no es vertical. Ocupa unos pocos $k_BT$ alrededor de $E_F$. Solo los electrones cerca del borde encuentran un lugar libre al cual subir. A los de abajo, la exclusión los tiene **trabados**.
+
+::: {.callout-warning}
+### ⚠️ Ojo con la resolución en fondo negro de este examen
+**Qué dice:** el gráfico es una curva que arranca en cero, crece como $\sqrt E$ y se corta en $E_F$. **Qué va:** el escalón de arriba. **Por qué:** ese dibujo es $n(E) = g(E)\,f(E)$, la **cantidad** de electrones. La pregunta es por $f(E)$, la **probabilidad**. La otra resolución, en hoja cuadriculada, está bien.
+:::
+
+### ¿Cuánto se redondea de verdad?
+
+Muy poco. A 300 K, $k_BT$ es 0,026 eV, y $E_F$ de un metal ronda los 5 eV.
+
+```{python}
+#| label: fig-temperaturas
+#| fig-cap: "Fermi-Dirac para el cobre, a escala. A temperatura ambiente es casi el escalón de 0 K. Recién a miles de kelvin se nota."
+D8.temperaturas()
+```
+
+### Ejemplo 3 · Un estado apenas debajo de $E_F$ {.unnumbered}
+
+*Serway, problema 43.35.* Para el cobre a 300 K ($E_F = 7{,}05$ eV), ¿qué probabilidad tiene de estar ocupado un estado con energía igual al 99 % de $E_F$?
+
+$E - E_F = -0{,}01\cdot7{,}05 = -0{,}0705$ eV, y $k_BT = 0{,}02585$ eV:
+
+$$
+f = \frac{1}{e^{-0{,}0705/0{,}02585} + 1} = \frac{1}{e^{-2{,}73} + 1} = \boxed{0{,}939}
+$$
+
+A solo un 1 % por debajo ya está casi lleno.
+
+### Ejemplo 4 · Al revés: despejar la energía {.unnumbered}
+
+*Serway, problema 43.27.* En la plata a 800 K ($E_F = 5{,}48$ eV), un estado tiene probabilidad 0,95 de estar ocupado. ¿Qué energía tiene?
+
+Despejá la exponencial y tomá logaritmo:
+
+$$
+\frac1f - 1 = e^{(E - E_F)/k_BT} \quad\Longrightarrow\quad \boxed{E = E_F + k_BT\,\ln\left(\frac1f - 1\right)}
+$$
+
+Con $k_BT = 8{,}62\times10^{-5}\cdot800 = 0{,}0689$ eV: $E = 5{,}48 + 0{,}0689\cdot\ln(0{,}0526) = 5{,}48 - 0{,}20 = \boxed{5{,}28\ \text{eV}}$.
+
+**Control:** la probabilidad es mayor que ½, así que tiene que quedar **debajo** de $E_F$ ✔
+
+## ¿Cuántos lugares hay? {#sec-densidad}
+
+Falta $g(E)$. El modelo es el **electrón libre**: los electrones de conducción de un metal se mueven como partículas en una caja 3D de lado $L$. Los niveles ya los tenés de la [unidad 5](05-schrodinger-1d.qmd#sec-cajas):
+
+$$
+E = \frac{h^2}{8mL^2}\left(n_x^2 + n_y^2 + n_z^2\right) = \frac{h^2}{8mL^2}\,n^2
+$$
+
+Cada terna de enteros positivos es un estado. Contar estados es contar puntos.
+
+```{python}
+#| label: fig-octante
+#| fig-cap: "Los estados en el espacio de los n, dibujados en dos dimensiones."
+D8.octante()
+```
+
+::: {.callout-note collapse="true"}
+### Deducción de g(E), paso a paso
+**Paso 1.** Estados con energía hasta $E$: los puntos dentro de una esfera de radio $n$. Solo valen los $n$ positivos, que es **un octavo** de la esfera. Y en cada punto entran **dos** electrones, por el spin:
+
+$$
+N(E) = 2\cdot\frac18\cdot\frac43\pi n^3 = \frac{\pi}{3}n^3
+$$
+
+**Paso 2.** Pasá de $n$ a $E$: $n = \left(\dfrac{8mL^2E}{h^2}\right)^{1/2}$, y $L^3 = V$:
+
+$$
+N(E) = \frac\pi3\,\frac{(8m)^{3/2}\,V}{h^3}\,E^{3/2}
+$$
+
+**Paso 3.** Los que están **entre** $E$ y $E + dE$: derivá, y dividí por el volumen.
+
+$$
+g(E) = \frac1V\frac{dN}{dE} = \frac\pi2\,\frac{(8m)^{3/2}}{h^3}\,E^{1/2}
+$$
+
+Como $8^{3/2} = 16\sqrt2$, queda $\dfrac{8\sqrt2\,\pi\,m^{3/2}}{h^3}E^{1/2}$. ∎
+:::
+
+$$
+\boxed{g(E) = \frac{8\sqrt2\,\pi\,m^{3/2}}{h^3}\,\sqrt E}
+$$
+
+A más energía, más lugares. No depende del tamaño de la caja ni del metal. Y multiplicando por la ocupación, sale la expresión que **el examen te da como dato**:
+
+$$
+n(E)\,dE = \underbrace{\frac{8\sqrt2\,\pi\,m^{3/2}}{h^3}E^{1/2}}_{g(E)}\;\underbrace{\frac{1}{e^{(E - E_F)/k_BT} + 1}}_{f_{FD}(E)}\,dE
+$$
+
+```{python}
+#| label: fig-llenado
+#| fig-cap: "Lugares, y electrones en esos lugares, para el cobre. Calentar solo mueve a los del borde."
+D8.llenado()
+```
+
+## La energía de Fermi {#sec-energia-fermi}
+
+### Deducción a 0 K
+
+*Final de **electrónicos** del 12/12/2024, ejercicio 3c (1,5 puntos).* A partir de la expresión anterior, obtené $E_F$ a 0 K y calculala para el cobre (8,96 g/cm³; 63,5 g/mol; un electrón libre por átomo). ¿Qué es la energía de Fermi?
+
+**Paso 1. Plantear el total.** La suma de todos los electrones es la densidad $n = N/V$:
+
+$$
+n = \int_0^\infty g(E)\,f_{FD}(E)\,dE
+$$
+
+**Paso 2. Usar que $T = 0$.** $f = 1$ hasta $E_F$, y $f = 0$ después. La integral se corta en $E_F$:
+
+$$
+n = \frac{8\sqrt2\,\pi\,m^{3/2}}{h^3}\int_0^{E_F}E^{1/2}dE = \frac{8\sqrt2\,\pi\,m^{3/2}}{h^3}\cdot\frac23E_F^{3/2}
+$$
+
+**Paso 3. Despejar.** $E_F^{3/2} = \dfrac{3h^3n}{16\sqrt2\,\pi\,m^{3/2}}$. Elevá a la $\frac23$:
+
+$$
+\boxed{E_F = \frac{h^2}{2m}\left(\frac{3n}{8\pi}\right)^{2/3}}
+$$
+
+(La cuenta de las constantes: $16\sqrt2 = 8\cdot2^{3/2}$, y $(2^{3/2})^{2/3} = 2$, que es el 2 de abajo.)
+
+**Paso 4. La densidad de electrones del cobre.** Un electrón por átomo, así que es la densidad de átomos:
+
+$$
+n = \frac{\rho\,N_A}{M} = \frac{8{,}96\cdot6{,}02\times10^{23}}{63{,}5} = 8{,}49\times10^{22}\ \text{cm}^{-3} = \boxed{8{,}49\times10^{28}\ \text{m}^{-3}}
+$$
+
+**Paso 5. Los números.**
+
+$$
+\frac{3n}{8\pi} = 1{,}014\times10^{28}\ \text{m}^{-3} \qquad\Longrightarrow\qquad \left(1{,}014\times10^{28}\right)^{2/3} = 4{,}68\times10^{18}\ \text{m}^{-2}
+$$
+
+$$
+E_F = \frac{(6{,}63\times10^{-34})^2}{2\cdot9{,}11\times10^{-31}}\cdot4{,}68\times10^{18} = 1{,}13\times10^{-18}\ \text{J} = \boxed{7{,}05\ \text{eV}}
+$$
+
+**Paso 6. Qué es.** Es la energía del **nivel ocupado más alto a 0 K**. Los electrones no pueden estar todos en el fondo por el principio de exclusión, así que se apilan de a dos por estado, y $E_F$ es hasta donde llega la pila. A $T > 0$ es la energía a la que la probabilidad de ocupación vale ½. **Es una energía cinética.**
+
+```{python}
+#| echo: true
+h, m, e, NA = 6.626e-34, 9.109e-31, 1.602e-19, 6.02e23
+metales = {"Cu": (8.96, 63.5), "Ag": (10.49, 107.9),        # g/cm³ y g/mol
+           "Au": (19.32, 197), "Na": (0.971, 23.0)}
+for metal, (rho, M) in metales.items():
+    n = rho / M * NA * 1e6                                  # electrones por m³
+    EF = h**2 / (2 * m) * (3 * n / (8 * np.pi))**(2 / 3)    # J
+    print(f"{metal}: n = {n:.2e} 1/m³   E_F = {EF / e:.2f} eV   "
+          f"v_F = {np.sqrt(2 * EF / m):.2e} m/s   T_F = {EF / 1.381e-23:.0f} K")
+```
+
+::: {.callout-important}
+### Receta: energía de Fermi de un metal
+1. $n = \dfrac{\rho N_A}{M}\times$ (electrones libres por átomo). **Pasá a m⁻³**: multiplicá por $10^6$.
+2. $E_F = \dfrac{h^2}{2m}\left(\dfrac{3n}{8\pi}\right)^{2/3}$, con $m$ la masa **del electrón**, no la del átomo.
+3. Pasá a eV. Tiene que dar entre 2 y 12.
+
+**Atajo para controlar:** $E_F\,[\text{eV}] = 3{,}65\times10^{-19}\,n^{2/3}$, con $n$ en m⁻³.
+:::
+
+### Velocidad y temperatura de Fermi
+
+Si $E_F$ es energía cinética, tiene una velocidad. Y si uno quisiera que un gas clásico tuviera esa energía, haría falta una temperatura:
+
+$$
+\boxed{v_F = \sqrt{\frac{2E_F}{m}}} \qquad\qquad \boxed{T_F = \frac{E_F}{k_B}}
+$$
+
+*Ejemplo 10.5 de clase.* Para el oro (19,32 g/cm³; 197 g/mol): $n = 5{,}90\times10^{28}$ m⁻³, $E_F = 5{,}53$ eV, $v_F = 1{,}39\times10^6$ m/s y $T_F = 64\,000$ K.
+
+**Esto es lo que más cuesta aceptar:** en el cero absoluto, los electrones más rápidos de un metal se mueven a más de mil kilómetros por segundo. No es temperatura, es exclusión. En la estadística clásica, a 0 K estarían todos quietos.
+
+$T_F$ **no** es una temperatura real del metal. Sirve para comparar: como $T \ll T_F$ hasta que el metal se funde, un metal a temperatura ambiente es, para sus electrones, "casi 0 K".
+
+### Ejemplo 5 · Energía media {.unnumbered}
+
+*Serway, problemas 43.39 y 43.31.* Demostrá que a 0 K la energía media es $\frac35E_F$. ¿A qué temperatura tendría esa energía un gas ideal, para el cobre?
+
+$$
+\bar E = \frac{\int_0^{E_F}E\,g(E)\,dE}{\int_0^{E_F}g(E)\,dE} = \frac{\int_0^{E_F}E^{3/2}dE}{\int_0^{E_F}E^{1/2}dE} = \frac{\frac25E_F^{5/2}}{\frac23E_F^{3/2}} = \boxed{\frac35E_F}
+$$
+
+Las constantes de $g$ se cancelan. Para el cobre: $\frac35\cdot7{,}05 = 4{,}23$ eV. Un gas ideal tiene $\frac32k_BT$:
+
+$$
+T = \frac{2\cdot4{,}23}{3\cdot8{,}62\times10^{-5}} = \boxed{32\,700\ \text{K}}
+$$
+
+### Ejemplo 6 · Cuántos electrones hay en una franja {.unnumbered}
+
+*Serway, problema 43.32.* En un cubo de oro de 1 mm de lado, ¿cuántos electrones de conducción tienen entre 4,000 y 4,025 eV?
+
+La franja está bien debajo de $E_F = 5{,}53$ eV: $f = 1$. Y es tan angosta que $g$ casi no cambia, así que no hace falta integrar. Con $E$ en eV, la constante de $g$ vale $6{,}81\times10^{27}$ eV$^{-3/2}$ m⁻³:
+
+$$
+N = g(E)\,\Delta E\,V = 6{,}81\times10^{27}\cdot\sqrt{4{,}01}\cdot0{,}025\cdot10^{-9} = \boxed{3{,}4\times10^{17}}
+$$
+
+### Ejemplo 7 · Lugares contra electrones {.unnumbered}
+
+*Serway, problema 43.38 (en la guía quedó sin resolver).* **a)** ¿Cuál es la razón entre la cantidad de niveles a 8,50 eV y a 7,05 eV? **b)** ¿Y la razón entre los niveles **ocupados**, para el cobre a 300 K?
+
+**a)** Solo $g \propto \sqrt E$: $\sqrt{8{,}50/7{,}05} = \boxed{1{,}10}$. Hay un poco más de lugares arriba.
+
+**b)** Ahora multiplicá por $f$. En $E_F$ vale ½. En 8,50 eV, $f = \dfrac{1}{e^{1{,}45/0{,}02585} + 1} = e^{-56} = 4{,}4\times10^{-25}$:
+
+$$
+\frac{n(8{,}50)}{n(7{,}05)} = 1{,}10\cdot\frac{4{,}4\times10^{-25}}{0{,}5} = \boxed{9{,}6\times10^{-25}}
+$$
+
+**c)** Hay más lugares, pero están vacíos. Este ejemplo es la diferencia entre $g$ y $n$ en una cuenta.
+
+### Ejemplo 8 · Encontrar lo imposible {.unnumbered}
+
+*Serway, problema 43.34.* Un metal tiene $E_F = 5{,}48$ eV, densidad 4,90 g/cm³, 100 g/mol y un electrón libre por átomo. ¿Por qué es imposible?
+
+De $E_F$ sale cuántos electrones **tiene que haber**: $n = \left(\dfrac{5{,}48}{3{,}65\times10^{-19}}\right)^{3/2} = 5{,}8\times10^{28}$ m⁻³.
+
+De la densidad sale cuántos átomos **hay**: $\dfrac{4{,}90\cdot6{,}02\times10^{23}}{100} = 2{,}95\times10^{28}$ m⁻³.
+
+El cociente es **casi 2 electrones por átomo**, no 1. Los datos se contradicen.
+
+### ¿Y si la temperatura no es cero?
+
+$E_F$ se mueve, pero apenas. Con la integral aproximada para $k_BT \ll E_F$ (la cátedra no pide deducirla):
+
+$$
+E_F(T) \approx E_F(0)\left[1 - \frac{\pi^2}{12}\left(\frac{k_BT}{E_F(0)}\right)^2\right]
+$$
+
+Para la plata a 300 K, la corrección es de unos $10^{-4}$ eV sobre 5,48 eV. **Se usa siempre el valor de 0 K.**
+
+### Ejemplo 9 · ¿Cuántos se excitan? {.unnumbered}
+
+*Serway, problema 43.29.* Cuando la plata empieza a fundirse (1234 K), ¿qué fracción de los electrones está térmicamente excitada por encima de $E_F$?
+
+Solo participan los que están a menos de $\sim k_BT$ del borde. La estimación más simple es la fracción que ese ancho representa:
+
+$$
+\frac{k_BT}{E_F} = \frac{0{,}106}{5{,}48} = 0{,}019 \approx \boxed{2\ \%}
+$$
+
+La cuenta exacta, integrando $g\,f$ por encima de $E_F$, da 2,0 %. A 300 K, en el cobre, no llega al 0,4 %.
+
+**Esto resolvió un misterio viejo.** Si los electrones de un metal fueran un gas clásico, cada uno absorbería $\frac32k_BT$ al calentarlo, y los metales tendrían un calor específico mucho mayor que el medido. No lo hacen porque el 99 % está trabado: no tiene ningún lugar vacío al alcance.
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**La idea:** $n(E) = g(E)\,f(E)$: electrones = lugares × ocupación.
+
+**Clásica:** $f_{MB} = Ae^{-E/k_BT}$ · $v_{mp} = \sqrt{2k_BT/m}$ · $\bar v = \sqrt{8k_BT/\pi m}$ · $v_{rms} = \sqrt{3k_BT/m}$ · $\bar E = \frac32k_BT$.
+
+**Dos niveles:** $n_2/n_1 = (g_2/g_1)\,e^{-\Delta E/k_BT}$.
+
+**Fermi-Dirac:** $f = \dfrac{1}{e^{(E - E_F)/k_BT} + 1}$ · a 0 K, escalón · $f(E_F) = \frac12$ · $E = E_F + k_BT\ln(1/f - 1)$.
+
+**Lugares:** $g(E) = \dfrac{8\sqrt2\,\pi\,m^{3/2}}{h^3}\sqrt E$.
+
+**Energía de Fermi:** $n = \displaystyle\int_0^{E_F}g\,dE$ ⇒ $E_F = \dfrac{h^2}{2m}\left(\dfrac{3n}{8\pi}\right)^{2/3} = 3{,}65\times10^{-19}n^{2/3}$ eV · $n = \rho N_A/M$ · $\bar E = \frac35E_F$ · $v_F = \sqrt{2E_F/m}$ · $T_F = E_F/k_B$.
+
+**Números del cobre:** $n = 8{,}49\times10^{28}$ m⁻³ · $E_F = 7{,}05$ eV · $v_F = 1{,}57\times10^6$ m/s · $T_F = 82\,000$ K.
+
+**Constantes:** $k_B = 8{,}62\times10^{-5}$ eV/K · a 300 K, $k_BT = 0{,}0259$ eV.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Graficar $n(E)$ cuando piden $f_{FD}(E)$.
+- Decir que $f_{FD}$ es "la cantidad de electrones". Es la probabilidad de que un estado esté ocupado.
+- Dibujar el gráfico sin explicarlo.
+- Dejar $n$ en cm⁻³: $E_F$ sale 10 000 veces más chica.
+- Usar la masa del átomo en $E_F$.
+- Decir que a 0 K los electrones están quietos.
+- Confundir $\frac35E_F$ (cuántica, a 0 K) con $\frac32k_BT$ (clásica).
+- Olvidar el factor 2 del spin al contar estados.
+:::

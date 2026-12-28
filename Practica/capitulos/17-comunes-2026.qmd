@@ -1,0 +1,238 @@
+---
+title: "Finales comunes · 2026"
+subtitle: "Cuatro exámenes, sin la parte de nuclear"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import diagramas_practica as D
+```
+
+Los más nuevos. Los ejercicios 3 y 4 del **10/12/2026** son [los de electrónicos de ese día](13-electronicos-2026-12.qmd#ej-3), y su ejercicio 1 es el mismo del 07/07/2026.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| **07/07/2026** | | |
+| [07/07/2026 · 1 · Pozo infinito con barrera, por debajo](#f260707-1) | ecuaciones trascendentes | [Unidad 5, ejemplo 2 (El del último final de electrónicos)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-2-el-del-último-final-de-electrónicos) |
+| [07/07/2026 · 2 · El electrón en un cubo](#f260707-2) | caja en 3D | [Unidad 5, ejemplo 12 (El electrón en un cubo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-12-el-electrón-en-un-cubo) |
+| [07/07/2026 · 3 · Hallar n, l y m](#f260707-3) | aplicar operadores | [Unidad 7, ejemplo 1 (Hallar $n$, $l$ y $m_l$)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-1-hallar-n-l-y-m_l) |
+| [07/07/2026 · 4c · Inversión de población](#f260707-4) | láser | [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser) |
+| **15/07/2026** | | |
+| [15/07/2026 · 1 · Pozo escalonado](#f260715-1) | ecuaciones trascendentes | [Unidad 5, Una pared finita: ecuaciones trascendentes](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-trascendentes) |
+| [15/07/2026 · 2 · El doblete del sodio](#f260715-2) | spin-órbita, estructura fina | [Unidad 7, ejemplo 10 (El doblete del sodio)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-10-el-doblete-del-sodio) |
+| [15/07/2026 · 3 · Millikan: el colector y el gráfico](#f260715-3) | fotoeléctrico | [Unidad 2, ¿La función trabajo de quién?](../../../Teoria/_book/capitulos/02-fotones.html#sec-colector); [Unidad 2, ejemplo 5 (El del final: Millikan con dos frecuencias)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-5-el-del-final-millikan-con-dos-frecuencias) |
+| **16/12/2026** | | |
+| [16/12/2026 · 4 · Láser y neutrinos](#f261216-4) | láser, partículas | [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser); [Unidad 10, Oscilación de neutrinos](../../../Teoria/_book/capitulos/10-particulas.html#sec-neutrinos) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+::: {.callout-note collapse="true"}
+### 07/07/2026: qué quedó afuera y qué se repite
+Afuera, por ser de nuclear: el 4a y el 4b.
+:::
+
+## 07/07/2026 · 1 · Pozo infinito con barrera, por debajo {#f260707-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 07/07/2026, ejercicio 1 (2,5 puntos). Repetido igual el 10/12/2026.** Un objeto cuántico de masa $m$ se encuentra en la siguiente distribución de energía potencial:
+
+$$
+U(x) = \begin{cases} \infty & x \le -a \\ 0 & -a < x \le -b \\ U_0 & -b < x < b \\ 0 & b \le x < a \\ \infty & x > a \end{cases}
+$$
+
+Para la energía $E < U_0$ obtener la/s ecuación/es trascendente/s que permite/n calcular los niveles de energía.
+
+```{python}
+#| label: fig-barrera
+#| fig-cap: "El potencial del enunciado, con E por debajo de la barrera (dibujo mío)."
+D.potencial([(-5, -1, 0), (-1, 1, 5), (1, 5, 0)], E=2.6, marcas={-5: "$-a$", -1: "$-b$", 1: "$b$", 5: "$a$"}, U0=5, paredes=(-5, 5))
+```
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $k = \dfrac{\sqrt{2mE}}{\hbar}$ y $\alpha = \dfrac{\sqrt{2m(U_0 - E)}}{\hbar}$:
+
+$$
+\boxed{k\cot k(a - b) = -\alpha\tanh\alpha b}\ \ \text{(pares)} \qquad \boxed{k\cot k(a - b) = -\alpha\coth\alpha b}\ \ \text{(impares)}
+$$
+
+La resolución las deja en otra forma, con $\tan ka$ y $\tan kb$ por separado: es equivalente. Las comprobé con los niveles numéricos.
+
+**📂 Tu resolución:** `finales-whatsapp/Photo.pdf`, págs. 1 a 3.
+
+**📘 Teoría:** [Unidad 5, ejemplo 2 (El del último final de electrónicos)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-2-el-del-último-final-de-electrónicos).
+:::
+
+## 07/07/2026 · 2 · El electrón en un cubo {#f260707-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 07/07/2026, ejercicio 2 (2,5 puntos).** Si un electrón se encuentra atrapado en una caja de potencial tridimensional que tiene una arista de 5 Å de longitud en el estado base, calcular la energía y el módulo de las tres componentes de la cantidad de movimiento del electrón.
+
+*Nota:* considerar que dentro de la caja $U = 0$. Todas las cuentas necesarias para resolver el problema deben ser realizadas, es decir, no se considerarán aquellas respuestas en donde se presenten expresiones sin justificación.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{E_{111} = \dfrac{3h^2}{8mL^2} = 4{,}51\ \text{eV}}$ y $\boxed{|p_x| = |p_y| = |p_z| = \dfrac{h}{2L} = 1240\ \text{eV}/c = 6{,}63\times10^{-25}\ \text{kg m/s}}$
+
+**📂 Tu resolución:** no hay una para este final. El planteo está en `Segunda Parte/Guía 7.pdf`, págs. 2 a 4 (la caja 3D); `Finales.pdf`, págs. 102 a 105 (la caja 3D en general).
+
+**📘 Teoría:** [Unidad 5, ejemplo 12 (El electrón en un cubo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-12-el-electrón-en-un-cubo).
+:::
+
+## 07/07/2026 · 3 · Hallar n, l y m {#f260707-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 07/07/2026, ejercicio 3 (1,5 puntos).** Considerar la siguiente función de onda, correspondiente a una solución de estado estacionario para el átomo de hidrógeno:
+
+$$
+\Psi(r, \theta, \varphi, t) = \frac29\sqrt{\frac2\pi}\,a_0^{-5/2}\,r\left(1 - \frac{r}{6a_0}\right)e^{-r/3a_0}\cos\theta\;e^{\,i\left(\frac{3{,}02\,\pi}{h}\right)t}
+$$
+
+$$
+\hat L^2 = -\frac{h^2}{4\pi^2}\left(\frac{\partial^2}{\partial\theta^2} + \frac{1}{\tan\theta}\frac{\partial}{\partial\theta} + \frac{1}{\text{sen}^2\theta}\frac{\partial^2}{\partial\varphi^2}\right) \qquad \hat L_z = -i\frac{h}{2\pi}\frac{\partial}{\partial\varphi}
+$$
+
+Calcular los números cuánticos $n$, $l$ y $m_l$.
+
+*Nota:* para que la respuesta sea considerada correcta debe existir una clara justificación de cada uno de los cálculos realizados. Para realizar adecuadamente la justificación se da por conocido que la función de onda es autofunción del operador de Hamilton. Las consecuencias que se pueden obtener a partir de aquí en el estudio del átomo de hidrógeno se pueden mencionar y por lo tanto usar sin demostración.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+La fase da $E = -1{,}51$ eV, entonces $\boxed{n = 3}$. $\hat L^2\cos\theta = 2\hbar^2\cos\theta$, entonces $\boxed{l = 1}$. No depende de $\varphi$, entonces $\boxed{m_l = 0}$.
+
+**📂 Tu resolución:** **no la encontré en el material**.
+
+**📘 Teoría:** [Unidad 7, ejemplo 1 (Hallar $n$, $l$ y $m_l$)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-1-hallar-n-l-y-m_l).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la constante del enunciado
+El $\tfrac29$ de adelante debería ser $\tfrac{2}{27}$ para que $\Psi$ esté normalizada. No cambia la respuesta: los tres números salen de la forma, no de la constante.
+:::
+
+## 07/07/2026 · 4c · Inversión de población {#f260707-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 07/07/2026, ejercicio 4c (1,5 puntos). Muy parecido al 16/12/2026, 4a.** ¿Por qué es importante la inversión de población en el funcionamiento de un láser y cómo se consigue producirla?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Un fotón puede ser absorbido por un átomo de abajo o estimular a uno de arriba, con la misma probabilidad. Para que la luz **se amplifique** tiene que haber más átomos arriba: $N_2 > N_1$. En equilibrio pasa siempre lo contrario. Se consigue con **bombeo** (luz, descarga o choques) hacia un nivel que cae rápido a otro **metaestable**, donde los átomos se acumulan.
+
+**📂 Tu resolución:** `finales-whatsapp/res-final(16-12-2026).jpeg` (abajo, 4a).
+
+**📘 Teoría:** [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser).
+:::
+
+::: {.callout-note collapse="true"}
+### 15/07/2026: qué quedó afuera y qué se repite
+Afuera, por ser de nuclear: el ejercicio 4 (captura electrónica).
+:::
+
+## 15/07/2026 · 1 · Pozo escalonado {#f260715-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 15/07/2026, ejercicio 1 (3 puntos).** Un objeto cuántico de masa $m$ se encuentra en la siguiente distribución de energía potencial:
+
+$$
+U(x) = \begin{cases} \infty & x \le -a \\ U_0 & -a < x \le -b \\ 0 & -b < x < b \\ U_0 & b \le x < a \\ \infty & x \ge a \end{cases}
+$$
+
+Para la energía $E < U_0$ obtener la/s ecuación/es trascendente/s que permite/n calcular los niveles de energía.
+
+```{python}
+#| label: fig-escalonado
+#| fig-cap: "El potencial del enunciado (dibujo mío)."
+D.potencial([(-5, -2, 5), (-2, 2, 0), (2, 5, 5)], E=2.6, marcas={-5: "$-a$", -2: "$-b$", 2: "$b$", 5: "$a$"}, U0=5, paredes=(-5, 5))
+```
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $k = \dfrac{\sqrt{2mE}}{\hbar}$ y $\alpha = \dfrac{\sqrt{2m(U_0 - E)}}{\hbar}$:
+
+$$
+\boxed{\frac k\alpha\tan kb = \coth\alpha(a - b)}\ \ \text{(pares)} \qquad \boxed{\frac\alpha k\tan kb = -\tanh\alpha(a - b)}\ \ \text{(impares)}
+$$
+
+Son las mismas de la resolución, que las escribe con exponenciales. Comprobadas con los niveles numéricos.
+
+**📂 Tu resolución:** `finales-whatsapp/Resolución del examenjulio 2C-2026.pdf`, págs. 1 a 3.
+
+**📘 Teoría:** [Unidad 5, Una pared finita: ecuaciones trascendentes](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-trascendentes).
+:::
+
+## 15/07/2026 · 2 · El doblete del sodio {#f260715-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 15/07/2026, ejercicio 2 (2,5 puntos).** Al examinar con un espectrómetro de alta resolución el espectro de emisión de un gas, resulta que muchas de las líneas espectrales son dobles. El ejemplo más famoso son las dos líneas amarillas que aparecen en el espectro de emisión del sodio, con longitudes de onda de 588,995 nm y 589,592 nm. Tener en cuenta que el sodio que se encuentra en estado sólido pasa al estado gaseoso calentándolo.
+
+a) *(1,25 puntos)* Se sabe que el sodio tiene la siguiente estructura electrónica: $1s^22s^22p^63s^1$ y la del primer estado excitado es $1s^22s^22p^63p^1$. Explicar brevemente (pero claramente e indicando todos los pasos y características centrales del proceso) cómo se produce este desdoblamiento. ¿Cómo se llama el espectro de emisión del sodio donde se observa este desdoblamiento? ¿Cómo se llama el efecto involucrado en este desdoblamiento?
+
+b) *(1,25 puntos)* Calcular el módulo del campo de inducción magnética responsable del efecto.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) En $3p$ hay $l = 1$: el electrón ve un $\vec B$ interno, y su spin puede quedar de dos maneras respecto de él. El nivel $3p$ se parte en dos; el $3s$ ($l = 0$), no. Dos energías, dos líneas. Es la **estructura fina**, y el efecto es la **interacción spin-órbita**.
+
+b) $2\mu_BB = hc\left(\dfrac1{\lambda_1} - \dfrac1{\lambda_2}\right) = 2{,}13$ meV, entonces $\boxed{B = 18{,}4\ \text{T}}$.
+
+**📂 Tu resolución:** `finales-whatsapp/Resolución del examenjulio 2C-2026.pdf`, pág. 4 (a); `finales-whatsapp/Resolución del examenjulio 2C-2026.pdf`, pág. 5 (b); `Finales.pdf`, pág. 2 (b); `Finales.pdf`, pág. 20 (b); `Finales.pdf`, pág. 143 (b).
+
+**📘 Teoría:** [Unidad 7, ejemplo 10 (El doblete del sodio)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-10-el-doblete-del-sodio).
+:::
+
+## 15/07/2026 · 3 · Millikan: el colector y el gráfico {#f260715-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 15/07/2026, ejercicio 3 (2,5 puntos).**
+
+a) *(1,25 puntos)* En el experimento tipo Millikan del efecto fotoeléctrico se puede demostrar que lo que se mide es la función trabajo del colector. Explicar brevemente cuál es el origen físico/experimental que determina este hecho.
+
+b) *(1,25 puntos)* Considerar un experimento del efecto fotoeléctrico equivalente al desarrollado por Millikan. Realizar un esquema del circuito utilizado y el gráfico de la intensidad de corriente eléctrica versus la diferencia de potencial entre los extremos de la célula fotoeléctrica para dos intensidades de la radiación electromagnética $I_1$ e $I_2$ donde $I_2 = I_1$ y $f_2 > f_1$. Las frecuencias $f_1$ y $f_2$ son (ambas) mayores que la frecuencia umbral del emisor de la célula. *Nota:* el gráfico debe estar acompañado de una explicación para que sea considerado como válido.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) El potencial de contacto entre emisor y colector: la misma respuesta del [19/12/2025, 3c](16-comunes-2025.qmd#f251219-3).
+
+b) $I_1 = I_2$ con $f_2 > f_1$ quiere decir **menos fotones** en la 2: $i_{sat,2} < i_{sat,1}$. Pero cada electrón sale con más energía: $\boxed{V_{s2} > V_{s1}}$ en módulo. Las dos curvas se cruzan.
+
+**📂 Tu resolución:** `finales-whatsapp/Resolución del examenjulio 2C-2026.pdf`, pág. 6; `Finales.pdf`, pág. 100 (b); `Primera Parte/Exámenes.pdf`, pág. 65 (b).
+
+**📘 Teoría:** [Unidad 2, ¿La función trabajo de quién?](../../../Teoria/_book/capitulos/02-fotones.html#sec-colector); [Unidad 2, ejemplo 5 (El del final: Millikan con dos frecuencias)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-5-el-del-final-millikan-con-dos-frecuencias).
+:::
+
+::: {.callout-note collapse="true"}
+### 16/12/2026: qué quedó afuera y qué se repite
+El 1 es [el del 11/07/2025](16-comunes-2025.qmd#f250711-2) y el 2 es [el del 11/12/2023](14-comunes-2021-2023.qmd#f231211-1). El 4a es casi igual al 4c del 07/07/2026. Afuera, por ser de nuclear: el 3.
+:::
+
+## 16/12/2026 · 4 · Láser y neutrinos {#f261216-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 16/12/2026, ejercicio 4 (2,5 puntos).**
+
+a) *(1,25 puntos)* ¿Por qué es necesaria la inversión de la población para entender el funcionamiento de un láser?
+
+b) *(1,25 puntos)* ¿A qué se llama oscilación de los neutrinos? Explicar en forma breve y sencilla.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Sin $N_2 > N_1$ la absorción le gana a la emisión estimulada y la luz se apaga en vez de amplificarse. Ver el [07/07/2026, 4c](#f260707-4).
+
+b) Un neutrino nace con un sabor (electrónico, muónico o tauónico) y puede detectarse con otro. Cada sabor es una **superposición** de tres estados de masa distinta, que se van desfasando al viajar. Que oscilen prueba que **tienen masa**.
+
+**📂 Tu resolución:** `finales-whatsapp/res-final(16-12-2026).jpeg` (abajo al centro y a la derecha).
+
+**📘 Teoría:** [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser); [Unidad 10, Oscilación de neutrinos](../../../Teoria/_book/capitulos/10-particulas.html#sec-neutrinos).
+:::

@@ -1,0 +1,324 @@
+---
+title: "Guía 7 · Hidrógeno y spin"
+subtitle: "Trece adicionales y quince del Serway"
+---
+
+De acá salen los puntos de spin-órbita, Zeeman y Stern-Gerlach. Los trece adicionales están resueltos en `Guía 7.pdf`; los del Serway, no. Si tenés poco tiempo: 4, 5, 11 y 12.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| [1 · La caja en tres dimensiones](#ej-1) | separar variables | [Unidad 5, Cajas en 2D y 3D](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-cajas) |
+| [2 · Tres diagramas de niveles](#ej-2) | dibujar niveles | [Unidad 7, De dónde salen los números cuánticos](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-numeros); [Unidad 7, El átomo en un campo magnético](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-zeeman) |
+| [3 · ¿Se viola Heisenberg al medir Lx?](#ej-3) | verdadero o falso | [Unidad 7, ejemplo 3 (¿Se viola Heisenberg al medir $L_x$?)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-3-se-viola-heisenberg-al-medir-l_x) |
+| [4 · ΔLx ΔLy](#ej-4) | conmutador | [Unidad 6, ejemplo 10 (Las componentes del momento angular)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-10-las-componentes-del-momento-angular) |
+| [5 · Hallar l y m](#ej-5) | valores medios | [Unidad 7, ejemplo 5 (Superposición de estados del hidrógeno)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-5-superposición-de-estados-del-hidrógeno) |
+| [6 · Las tres longitudes de onda](#ej-6) | Zeeman normal | [Unidad 7, ejemplo 6 (Las tres longitudes de onda)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-6-las-tres-longitudes-de-onda) |
+| [7 · e/m con Zeeman](#ej-7) | Zeeman normal | [Unidad 7, El átomo en un campo magnético](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-zeeman); [Unidad 7, ejemplo 7 (¿Qué campo hace falta?)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-7-qué-campo-hace-falta) |
+| [8 · ¿Qué campo hace falta?](#ej-8) | Zeeman normal | [Unidad 7, ejemplo 7 (¿Qué campo hace falta?)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-7-qué-campo-hace-falta) |
+| [9 · Mediciones imposibles](#ej-9) | autovalores posibles | [Unidad 7, ejemplo 4 (Mediciones imposibles)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-4-mediciones-imposibles) |
+| [10 · Máximo, medio y mínimo](#ej-10) | valores posibles y medio | [Unidad 7, El momento angular](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-momento-angular); [Unidad 7, ejemplo 4 (Mediciones imposibles)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-4-mediciones-imposibles) |
+| [11 · Nítidos y difusos](#ej-11) | valores medios | [Unidad 7, ejemplo 8 (Nítidos y difusos en $\Psi_{21-1}$)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-8-nítidos-y-difusos-en-psi_21-1) |
+| [12 · Spin-órbita y Zeeman anómalo](#ej-12) | teoría de spin | [Unidad 7, Spin-órbita y momento total](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-spin-orbita); [Unidad 7, ejemplo 10 (El doblete del sodio)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-10-el-doblete-del-sodio) |
+| [13 · Cuatro electrones en un pozo](#ej-13) | Pauli | [Unidad 7, ejemplo 11 (Cuatro electrones en un pozo, con campo)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-11-cuatro-electrones-en-un-pozo-con-campo) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## 1 · La caja en tres dimensiones {#ej-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 1.** Se tiene un objeto cuántico de masa $m$ en una caja de potencial tridimensional como muestra la figura.
+
+a) Obtener las autofunciones (normalizadas) para el segundo estado excitado de energía.
+
+b) Determinar cuál es la degeneración de este nivel (segundo estado excitado de energía). ¿Cómo se puede romper esta degeneración?
+
+![La caja (figura de la guía).](../soporte/img/g7-1.png){#fig-caja width=28%}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\psi_{221}$, $\psi_{212}$ y $\psi_{122}$, con $\boxed{\psi_{n_xn_yn_z} = \left(\dfrac2L\right)^{3/2}\text{sen}\dfrac{n_x\pi x}L\,\text{sen}\dfrac{n_y\pi y}L\,\text{sen}\dfrac{n_z\pi z}L}$ y $E = \dfrac{9h^2}{8mL^2}$
+
+b) **Triple**. Se rompe quitando la simetría: con aristas de distinto largo.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, págs. 2 a 4; `Finales.pdf`, págs. 102 a 105.
+
+**📘 Teoría:** [Unidad 5, Cajas en 2D y 3D](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-cajas).
+:::
+
+## 2 · Tres diagramas de niveles {#ej-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 2.** Considerar el átomo de hidrógeno. Dibujar un diagrama de niveles de energía e indicar en el mismo las transiciones correspondientes a la primera y a la segunda línea de la serie de Lyman y de la serie de Balmer:
+
+a) según el modelo de Bohr,
+
+b) según el modelo de Schrödinger,
+
+c) según el modelo de Schrödinger para el caso en que sobre el átomo se ejerza un campo de inducción magnética uniforme.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Lyman: $2 \to 1$ y $3 \to 1$. Balmer: $3 \to 2$ y $4 \to 2$. Un nivel por cada $n$.
+
+b) Las mismas energías, pero cada $n$ se abre en columnas $s$, $p$, $d$… con la misma altura, y solo valen los saltos con $\Delta l = \pm1$.
+
+c) Cada nivel se separa en $2l + 1$, a distancia $\mu_BB$. Con $\Delta m_l = 0, \pm1$, cada línea se ve como **tres**.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, págs. 5 a 8.
+
+**📘 Teoría:** [Unidad 7, De dónde salen los números cuánticos](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-numeros); [Unidad 7, El átomo en un campo magnético](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-zeeman).
+:::
+
+## 3 · ¿Se viola Heisenberg al medir Lx? {#ej-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 3.** Discuta la validez de la siguiente afirmación: "Al medir la componente $L_x$ del momento angular del electrón en el átomo de hidrógeno se está violando el Principio de Heisenberg porque se conocen simultáneamente $L_x$, $L_z$ y $L^2$".
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+**Es falsa**. Medir $L_x$ deja al electrón en un autoestado de $L_x$, y en ese momento $L_z$ **deja de estar definida**. $L^2$ sí se conoce, porque conmuta con las dos.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, pág. 8.
+
+**📘 Teoría:** [Unidad 7, ejemplo 3 (¿Se viola Heisenberg al medir $L_x$?)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-3-se-viola-heisenberg-al-medir-l_x).
+:::
+
+## 4 · ΔLx ΔLy {#ej-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 4. Es lo que pide el final del 18/07/2024, 2b.** Considerar la tesis del siguiente teorema:
+
+$$
+\Delta A\,\Delta B \ge \frac12\left|\int_\Omega\Psi^*\left([\hat A, \hat B]\Psi\right)d\omega\right|
+$$
+
+A partir del resultado del conmutador $[\hat L_x, \hat L_y]$, calcular $\Delta L_x\,\Delta L_y$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $[\hat L_x, \hat L_y] = i\hbar\hat L_z$: $\boxed{\Delta L_x\,\Delta L_y \ge \dfrac\hbar2|\langle L_z\rangle|}$, que en un estado $\Psi_{nlm}$ vale $\dfrac{\hbar^2}2|m|$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, págs. 9 y 10; `Finales.pdf`, págs. 73 y 99.
+
+**📘 Teoría:** [Unidad 6, ejemplo 10 (Las componentes del momento angular)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-10-las-componentes-del-momento-angular).
+:::
+
+## 5 · Hallar l y m {#ej-5 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 5.** Considere un electrón en el átomo de hidrógeno descripto por la siguiente superposición de funciones de onda $\Psi = \sqrt{0{,}8}\,\Psi_{3l1} + \sqrt{0{,}2}\,\Psi_{21m}$. Se sabe, además, que los valores medios del momento angular y de una de las componentes del momento angular en dicho estado son $\langle L^2\rangle = 2\hbar^2$ y $\langle L_z\rangle = 0{,}6\hbar$, respectivamente. Calcular $l$ y $m$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{l = 1}$ y $\boxed{m = -1}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, pág. 11.
+
+**📘 Teoría:** [Unidad 7, ejemplo 5 (Superposición de estados del hidrógeno)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-5-superposición-de-estados-del-hidrógeno).
+:::
+
+## 6 · Las tres longitudes de onda {#ej-6 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 6.** Se está estudiando un átomo hidrogenoide. Se sabe que cuando se produce una transición electrónica desde un estado con $l = 3$ hasta otro con $l = 2$ se emite un fotón cuya longitud de onda es 400 nm. Se aplica ahora sobre dicho átomo un campo de inducción magnética uniforme cuya intensidad es 0,2 T. Calcular las longitudes de onda que se medirán en el correspondiente espectro para la transición electrónica indicada.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{399{,}9985\ \text{nm},\ 400\ \text{nm}\ \text{y}\ 400{,}0015\ \text{nm}}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, págs. 12 y 13.
+
+**📘 Teoría:** [Unidad 7, ejemplo 6 (Las tres longitudes de onda)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-6-las-tres-longitudes-de-onda).
+:::
+
+## 7 · e/m con Zeeman {#ej-7 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 7.** Se realiza una experiencia de Zeeman normal empleando un campo de inducción magnética uniforme de intensidad 3 T. Se observa que la línea de emisión de 422,6 nm se desdobla en tres líneas separadas entre sí en 0,25 Å. Calcular, a partir de estos datos, el cociente $e/m$ para el electrón.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\dfrac em = \dfrac{4\pi c\,\Delta\lambda}{\lambda^2B} = \boxed{1{,}76\times10^{11}\ \text{C/kg}}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, pág. 14.
+
+**📘 Teoría:** [Unidad 7, El átomo en un campo magnético](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-zeeman); [Unidad 7, ejemplo 7 (¿Qué campo hace falta?)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-7-qué-campo-hace-falta).
+:::
+
+## 8 · ¿Qué campo hace falta? {#ej-8 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 8.** Se quiere realizar una experiencia de Zeeman normal con un espectrómetro que puede resolver 0,5 Å para $\lambda = 5000$ Å. Calcular la intensidad del campo de inducción magnética uniforme necesario para realizar la correspondiente experiencia.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{B = 4{,}28\ \text{T}}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, pág. 15.
+
+**📘 Teoría:** [Unidad 7, ejemplo 7 (¿Qué campo hace falta?)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-7-qué-campo-hace-falta).
+:::
+
+## 9 · Mediciones imposibles {#ej-9 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 9.** Se realiza una serie de mediciones de la componente $L_x$ del electrón en el átomo de hidrógeno en presencia de un campo de inducción magnética $B = 0{,}1$ T en la dirección $z$. El estado cuántico del electrón está descripto por la función de onda $\Psi_{311}$. Algunos de los valores obtenidos son los siguientes (expresados en unidades de $\hbar$): −1; −2; 0; −1,5; −1; +1; 0; +1,5; 0; +2; 0; +1. ¿Existe algún problema con estas mediciones?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+**Sí.** Con $l = 1$ solo se puede medir $-\hbar$, 0 o $+\hbar$: $\boxed{\pm1{,}5\ \text{y}\ \pm2\ \text{son imposibles}}$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, pág. 16.
+
+**📘 Teoría:** [Unidad 7, ejemplo 4 (Mediciones imposibles)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-4-mediciones-imposibles).
+:::
+
+## 10 · Máximo, medio y mínimo {#ej-10 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 10.** El estado cuántico del electrón en el átomo de hidrógeno está descripto por la función de onda $\Psi = \dfrac1{\sqrt2}\left(\Psi_{31-1} + \Psi_{411}\right)$.
+
+a) Se realiza una larga serie de mediciones de la componente $L_x$ del electrón en presencia de un campo de inducción magnética $B$ en la dirección $z$. Diga cuáles son los valores máximo, medio y mínimo que espera obtener.
+
+b) Ídem del punto anterior para una serie de mediciones de la componente $L_z$ del electrón.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{+\hbar,\ 0\ \text{y}\ -\hbar}$
+
+b) $\boxed{+\hbar,\ 0\ \text{y}\ -\hbar}$, con una diferencia: $L_z$ **nunca** da 0. Sale $+\hbar$ la mitad de las veces y $-\hbar$ la otra mitad; el 0 es solo el promedio.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, pág. 17.
+
+**📘 Teoría:** [Unidad 7, El momento angular](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-momento-angular); [Unidad 7, ejemplo 4 (Mediciones imposibles)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-4-mediciones-imposibles).
+:::
+
+## 11 · Nítidos y difusos {#ej-11 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 11.** Considerar un electrón en el átomo de hidrógeno descripto por la función de onda $\Psi_{21-1}$.
+
+a) Calcular el valor medio de la componente $z$ del momento dipolar magnético del electrón en dicho estado.
+
+b) Ahora se sumerge la muestra de hidrógeno en un campo de inducción magnética uniforme $B = 0{,}1$ T en la dirección y sentido del eje $z$. ¿Cuánto valen las cantidades $\langle L_x\rangle$, $\langle L_y\rangle$, $\langle L_z\rangle$ y $\langle E\rangle$? Indicar qué observables son nítidos y qué observables son vagos o difusos.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{\langle\mu_z\rangle = +\mu_B}$ (solo el orbital, sin el spin).
+
+b) $\langle L_x\rangle = \langle L_y\rangle = 0$, difusos. $\boxed{\langle L_z\rangle = -\hbar}$ y $\boxed{\langle E\rangle = -3{,}4\ \text{eV} - 5{,}8\times10^{-6}\ \text{eV}}$, nítidos. También $L^2 = 2\hbar^2$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, págs. 18 y 19.
+
+**📘 Teoría:** [Unidad 7, ejemplo 8 (Nítidos y difusos en $\Psi_{21-1}$)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-8-nítidos-y-difusos-en-psi_21-1).
+:::
+
+## 12 · Spin-órbita y Zeeman anómalo {#ej-12 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 12. Se tomó en electrónicos el 10/12/2026.**
+
+a) Considerar átomos monoelectrónicos. ¿Qué es la interacción spin-órbita? Obtener una expresión para la energía de la interacción spin-órbita.
+
+b) ¿Qué es el momento cinético total? Expresar la energía de la interacción spin-órbita en términos de los números cuánticos $j$, $l$ y $s$.
+
+c) Analizar el llamado efecto Zeeman anómalo y en particular considerar la transición en el hidrógeno desde $n$ igual a 2 al estado fundamental según el efecto Zeeman normal y anómalo.
+
+*Nota:* este problema es de fuerte contenido teórico.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Visto desde el electrón, el núcleo gira y le crea un campo $\vec B \propto \vec L$. El imán del spin en ese campo tiene energía $\boxed{\Delta E = \dfrac{1}{2m^2c^2}\,\dfrac1r\dfrac{dU}{dr}\,\vec S\cdot\vec L}$. El factor ½ (Thomas) ya está incluido.
+
+b) $\vec J = \vec L + \vec S$, y $\boxed{\vec S\cdot\vec L = \dfrac{\hbar^2}2\left[j(j + 1) - l(l + 1) - s(s + 1)\right]}$
+
+c) Normal, sin spin: una línea que se abre en **3**. Anómalo: ya sin campo son dos, $2p_{1/2} \to 1s$ y $2p_{3/2} \to 1s$; con campo se abren en 4 y 6, **10** en total.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, págs. 20 a 22.
+
+**📘 Teoría:** [Unidad 7, Spin-órbita y momento total](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-spin-orbita); [Unidad 7, ejemplo 10 (El doblete del sodio)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-10-el-doblete-del-sodio).
+:::
+
+## 13 · Cuatro electrones en un pozo {#ej-13 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 7, adicional 13.** Cuatro electrones no interactuantes se encuentran confinados en un pozo de potencial infinito unidimensional de ancho 6 Å. Tres de dichos electrones ocupan los niveles de energía más bajos posibles. El cuarto electrón se encuentra en el nivel $n = 4$ con $m_s = -1/2$. Sobre el sistema se aplica un campo de inducción magnética uniforme de intensidad 1 T. Si el cuarto electrón pasa desde el nivel $n = 4$ hasta el nivel energético más bajo posible (en un único salto), ¿cuál será la energía del fotón emitido?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Cae al lugar libre de $n = 2$: $E_4 - E_2 = 12E_1 = \boxed{12{,}54\ \text{eV}}$. El campo cambia recién la cuarta cifra decimal.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 7.pdf`, pág. 23 (⚠️).
+
+**📘 Teoría:** [Unidad 7, ejemplo 11 (Cuatro electrones en un pozo, con campo)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-11-cuatro-electrones-en-un-pozo-con-campo).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la pág. 23
+**Qué dice:** 12,48 eV, con el tercer electrón en $m_s = +\frac12$. **Qué va:** 12,54 eV y el tercero con $m_s = -\frac12$, que con campo es el lugar **más bajo** (la carga del electrón es negativa).
+:::
+
+## Del Serway, capítulo 42 {#serway .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Los 15 problemas del libro que pide la guía.** El enunciado completo está en `LibroF4.pdf`, en la página que indica la tabla (es la del PDF, no la impresa). Las resoluciones son de `Guía 7.pdf`; donde hay un guion, no la encontré.
+
+| Nº | Qué pide | Enunciado | Tu resolución |
+|:--|:--|:--|:--|
+| 23 | Hidrógeno contra deuterio | pág. 144 | `Guía 4.pdf`, pág. 31 |
+| 27 | Radio más probable del estado $2p$ | pág. 144 | — |
+| 28 | Probabilidad de hallar al electrón $1s$ entre $a_0/2$ y $3a_0/2$ | pág. 144 | — |
+| 31 | $l$ a partir de $L = 4{,}714\times10^{-34}$ J s | pág. 144 | — |
+| 33 | $L$ en los estados $4d$ y $6f$ | pág. 144 | — |
+| 35 | $L_z$ máximo en la capa N | pág. 144 | — |
+| 41 | Configuración y números cuánticos del oxígeno | pág. 145 | — |
+| 47 | El campo interno del sodio, por el doblete | pág. 145 | `Finales.pdf`, págs. 2, 20 y 143 |
+| 59 | Láser de CO₂ (0,117 eV) | pág. 146 | — |
+| 61 | Fotones en un pulso de rubí | pág. 146 | — |
+| 66 | Gradiente para desviar 1 mm un haz de plata | pág. 147 | ver el [final del 18/07/2025](16-comunes-2025.qmd#f250718-4) |
+| 67 | $\psi_{2s}$, $|\psi|^2$ y $P$ en $r = a_0$ | pág. 147 | — |
+| 69 | Resonancia de spin: frecuencia | pág. 147 | — |
+| 81 | Radio más probable del estado $2s$ | pág. 148 | — |
+| 85 | Tres partículas de spin ½ en una caja: energía mínima | pág. 149 | — |
+
+: {tbl-colwidths="[8,54,18,20]"}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultados
+Los impares son los que publica el libro (`LibroF4.pdf`, págs. 329 a 333); los pares los calculé yo.
+
+- **23.** 0,179 nm
+- **27.** $4a_0$
+- **28.** 0,497
+- **31.** $l = 4$
+- **33.** $\sqrt6\,\hbar$; $2\sqrt3\,\hbar$
+- **35.** $3\hbar$
+- **41.** $1s^2\,2s^2\,2p^4$ (⚠️ ver abajo)
+- **47.** 18,4 T
+- **59.** 28,3 THz; 10,6 μm; infrarrojo
+- **61.** $3{,}49\times10^{16}$
+- **66.** 0,387 T/m (el final del 18/07/2025)
+- **67.** $1{,}57\times10^{14}$ m$^{-3/2}$; $2{,}47\times10^{28}$ m⁻³; $8{,}69\times10^8$ m⁻¹
+- **69.** 9,80 GHz
+- **81.** Mínimos en 0, $2a_0$ e $\infty$; máximos en $(3 \pm \sqrt5)a_0$; el mayor es $5{,}24\,a_0$
+- **85.** $2E_1 + E_2 = \dfrac{3h^2}{4mL^2}$
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con las resoluciones
+**41:** el apéndice del libro responde $1s^2\,2s^2\,2p^3$. Eso son 7 electrones, o sea **nitrógeno**. El oxígeno tiene 8: $1s^2\,2s^2\,2p^4$. Los conjuntos de números cuánticos son los siete que da el libro más otro de $2p$: $n = 2$, $l = 1$ y el $m_l$ que quieras repetir, con el spin opuesto.
+:::

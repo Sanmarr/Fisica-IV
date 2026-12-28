@@ -13,6 +13,7 @@ subtitle: "En el orden en que se resuelve un ejercicio"
 | $m_pc^2$ | 938,3 MeV |
 | 1 u | 931,5 MeV/$c^2$ |
 | $h$ | $6{,}63\times10^{-34}$ J·s |
+| $\hbar c$ | 1973 eV·Å = 197,3 MeV·fm |
 | $hc$ | 1240 eV·nm = 12 400 eV·Å |
 | $k_B$ | $1{,}38\times10^{-23}$ J/K |
 | $\sigma$ | $5{,}67\times10^{-8}$ W/(m²K⁴) |
@@ -108,6 +109,122 @@ Tiempo: $\Delta t = \gamma\,\Delta t_{\text{propio}}$. Longitud: $L = L_{\text{p
 | Aniquilación, ángulos iguales | $E/2$ cada uno, $\cos\theta = pc/E$ |
 | Intensidad que atraviesa | $I = I_0e^{-\mu x}$, $x_{1/2} = \ln2/\mu$ |
 
+## Ondas de materia
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| $\lambda$ de una partícula | $\lambda = h/p$ | siempre |
+| Electrón lento | $\lambda[\text{Å}] = 12{,}27/\sqrt{K[\text{eV}]}$ | $K \ll 511$ keV |
+| Electrón rápido | $\lambda = hc/\sqrt{K^2 + 2K\,mc^2}$ | siempre |
+| Máximos de Bragg | $2d\,\text{sen}\,\theta = n\lambda$ | $\theta$ desde el **plano** |
+| Davisson-Germer | $D\,\text{sen}\,\varphi = n\lambda$, $\theta = (180° - \varphi)/2$ | $\varphi$ entre los dos haces |
+| Velocidad del paquete | $v_g = dE/dp$ | es la de la partícula |
+| Incertidumbre | $\Delta x\,\Delta p_x \ge \hbar/2$, $\Delta E\,\Delta t \ge \hbar/2$ | mismo eje |
+| Energía mínima encerrada | $K \approx \hbar^2/8m\,\Delta x^2$ | estimación |
+| Duración de un nivel | $\Delta t \ge \lambda^2/4\pi c\,\Delta\lambda$ | desde el ancho de la línea |
+
+## Bohr y rayos X
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| Radio | $r_n = 0{,}529\,n^2/Z$ Å | un solo electrón |
+| Energía | $E_n = -13{,}6\,Z^2/n^2$ eV | un solo electrón |
+| Líneas | $\frac1\lambda = RZ^2\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right)$ | $R = 1{,}097\times10^7$ m⁻¹ |
+| Núcleo no fijo | $E \to \frac{\mu}{m_e}E$, $r \to \frac{m_e}{\mu}r$ | $\mu = \frac{m_eM}{m_e + M}$ |
+| Retroceso | $E_\gamma \approx \Delta E\left(1 - \frac{\Delta E}{2Mc^2}\right)$ | átomo quieto |
+| Franck-Hertz, Hg | caídas cada 4,9 V, fotón de 2540 Å | |
+| Rayo X característico | $E = 13{,}6\,(Z - 1)^2\left(1 - \frac{1}{n^2}\right)$ eV | serie K |
+| Condición para verlo | $eV \ge E_K$ (arrancar), no $E_{K\alpha}$ | |
+| Electrón Auger | $K = E_{\text{salto}} - E_{\text{ion}}$ | |
+
+## Schrödinger en una dimensión
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| La ecuación | $-\frac{\hbar^2}{2m}\psi'' + U\psi = E\psi$ | $U$ no depende de $t$ |
+| Solución si $E > U$ | seno y coseno, $k = \sqrt{2m(E - U)}/\hbar$ | región de $U$ constante |
+| Solución si $E < U$ | exponenciales, $\alpha = \sqrt{2m(U - E)}/\hbar$ | ídem |
+| En cada borde | $\psi$ y $\psi'$ continuas | pared infinita: solo $\psi = 0$ |
+| Pozo infinito | $E_n = \frac{h^2}{8mL^2}n^2$, $\psi_n = \sqrt{\frac2L}\,\text{sen}\frac{n\pi x}{L}$ | de 0 a $L$ |
+| Ídem, electrón | $E_n = 37{,}6\,n^2/L^2$ eV | $L$ en Å |
+| Corriente | $J = \frac{i\hbar}{2m}(\Psi\,\partial_x\Psi^* - \Psi^*\partial_x\Psi)$ | onda plana: $\hbar k\vert A\vert^2/m$ |
+| Escalón, $E > U_0$ | $R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2$, $T = 1 - R$ | hay que deducirlo |
+| Escalón, $E < U_0$ | $R = 1$, penetra $1/\alpha$ | |
+| Túnel | $T \approx 16\frac EU\left(1 - \frac EU\right)e^{-2\alpha a}$ | $\alpha a \gg 1$ |
+| Caja 3D | $E = \frac{h^2}{8m}\left(\frac{n_x^2}{a^2} + \frac{n_y^2}{b^2} + \frac{n_z^2}{c^2}\right)$ | paredes infinitas |
+
+## Operadores
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| Momento, energía | $\hat p = -i\hbar\,\partial_x$, $\hat H = \hat p^2/2m + U$ | |
+| Resultado de medir | un autovalor: $\hat A\psi_n = a_n\psi_n$ | siempre |
+| Hermítico | $\langle f, \hat Ag\rangle = \langle\hat Af, g\rangle$ | todo observable |
+| Probabilidad de $a_n$ | $\vert c_n\vert^2$, con $\Psi = \sum c_n\psi_n$ | $\psi_n$ ortonormales |
+| Valor medio | $\langle A\rangle = \sum\vert c_n\vert^2a_n$ | |
+| Dispersión | $\Delta A = \sqrt{\langle A^2\rangle - \langle A\rangle^2}$ | cero ⇔ autoestado |
+| Vaivén de dos niveles | $T = h/(E_2 - E_1)$ | |
+| Incertidumbre general | $\Delta A\,\Delta B \ge \frac12\vert\langle[\hat A, \hat B]\rangle\vert$ | |
+
+## Hidrógeno, spin y láser
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| Números cuánticos | $l < n$, $\vert m_l\vert \le l$, $m_s = \pm\frac12$ | $2n^2$ estados por nivel |
+| Momento angular | $L = \sqrt{l(l+1)}\,\hbar$, $L_z = m_l\hbar$ | |
+| Ángulo con $z$ | $\cos\theta = m_l/\sqrt{l(l+1)}$ | |
+| Probabilidad radial | $P(r) = r^2\vert R\vert^2$ | |
+| Fotón emitido | $\Delta l = \pm1$, $\Delta m_l = 0, \pm1$ | |
+| Zeeman normal | $E = E_n + m_l\,\mu_BB$, $\Delta\lambda = \lambda^2\mu_BB/hc$ | sin contar el spin |
+| Stern-Gerlach | $dB/dy = 2my\,v^2/\mu_Bx^2$ | $y$: desvío dentro del imán |
+| Doblete | $B_{int} = \Delta E/2\mu_B$ | spin-órbita |
+| Momento total | $\vec J = \vec L + \vec S$, $j = \vert l \pm \frac12\vert$ | |
+| Momento magnético | $\vec\mu = -\frac{\mu_B}{\hbar}(\vec J + \vec S)$ | no alineado con $\vec J$ |
+
+$\mu_B = 9{,}27\times10^{-24}$ J/T $= 5{,}79\times10^{-5}$ eV/T.
+
+## Estadística
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| Partículas por energía | $n(E) = g(E)\,f(E)$ | siempre |
+| Dos niveles | $\frac{n_2}{n_1} = \frac{g_2}{g_1}e^{-\Delta E/k_BT}$ | clásica |
+| Velocidades | $v_{mp} = \sqrt{\frac{2k_BT}{m}}$, $\bar v = \sqrt{\frac{8k_BT}{\pi m}}$, $v_{rms} = \sqrt{\frac{3k_BT}{m}}$ | gas clásico |
+| Energía media | $\frac32k_BT$ | gas clásico |
+| Fermi-Dirac | $f = \frac{1}{e^{(E - E_F)/k_BT} + 1}$ | electrones |
+| Densidad de estados | $g(E) = \frac{8\sqrt2\,\pi\,m^{3/2}}{h^3}\sqrt E$ | electrón libre |
+| Electrones por m³ | $n = \rho N_A/M$, por los libres de cada átomo | |
+| Energía de Fermi | $E_F = \frac{h^2}{2m}\left(\frac{3n}{8\pi}\right)^{2/3} = 3{,}65\times10^{-19}\,n^{2/3}$ eV | $T = 0$; $n$ en m⁻³ |
+| Energía media | $\frac35E_F$ | metal, $T = 0$ |
+| Velocidad y temperatura | $v_F = \sqrt{2E_F/m}$, $T_F = E_F/k_B$ | |
+
+A 300 K, $k_BT = 0{,}0259$ eV.
+
+## Conducción y bandas
+
+| Qué busco | Fórmula | Cuándo vale |
+|:--|:--|:--|
+| Corriente | $J = \sigma E = n\,e\,v_d$ | |
+| Conductividad | $\sigma = \frac{ne^2\tau}{m} = \frac{ne^2L}{mv}$ | clásico: $v_{rms}$; cuántico: $v_F$ |
+| Portadores | $\sim e^{-E_g/2k_BT}$ | semiconductor puro |
+| Luz y brecha | $\lambda = 1240/E_g$ nm | $E_g$ en eV |
+
+| Material | Última banda | Brecha |
+|:--|:--|:--|
+| Conductor | a medio llenar, o superpuesta | – |
+| Semiconductor | llena a 0 K | ~1 eV |
+| Aislante | llena | 5 a 10 eV |
+
+## Partículas
+
+| Pregunta | Respuesta |
+|:--|:--|
+| ¿Es su propia antipartícula? | solo si **todas** sus cargas son cero: fotón, Z⁰, π⁰. El neutrón, no |
+| ¿El neutrón tiene momento magnético? | sí, $-1{,}91\,\mu_N$: tiene quarks cargados adentro |
+| Alcance de una fuerza | $\hbar/2mc$, con $m$ la masa del mediador virtual |
+| Se conservan | energía, momento, carga, $B$, $L_e$, $L_\mu$, $L_\tau$ |
+| ¿Por qué oscilan los neutrinos? | sabor = superposición de estados de masa |
+
 ## Los errores más caros del examen
 
 1. Mezclar una afirmación mal con cuentas bien: la cátedra **no da puntaje** en ese ítem.
@@ -116,3 +233,7 @@ Tiempo: $\Delta t = \gamma\,\Delta t_{\text{propio}}$. Longitud: $L = L_{\text{p
 4. Usar $\frac12mu^2$ o $F = ma$ con algo que va rápido.
 5. Usar $pc = K$ para un electrón. Solo vale para fotones.
 6. Dibujar un gráfico sin explicarlo: no puntúa.
+7. En un escalón, escribir $T = |C|^2/|A|^2$: falta $k_2/k_1$.
+8. Decir que una medición puede dar el valor medio: da un autovalor.
+9. Graficar $n(E)$ cuando piden $f_{FD}(E)$.
+10. Explicar un semiconductor sin nombrar las bandas ni la brecha.

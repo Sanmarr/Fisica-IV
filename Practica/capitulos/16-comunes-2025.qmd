@@ -1,0 +1,357 @@
+---
+title: "Finales comunes · 2025"
+subtitle: "Cinco exámenes, sin la parte de nuclear"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import diagramas_practica as D
+```
+
+Cinco fechas, con resolución de la cátedra para casi todo.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| **14/02/2025** | | |
+| [14/02/2025 · 3 · Tres demostraciones](#f250214-3) | cuatro puntos de demostraciones | [Unidad 6, Demostración 2: autofunciones ortogonales](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-ortogonales); [Unidad 5, Los estados ligados no son degenerados](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-no-degenerados); [Unidad 6, Demostración 4: autofunciones comunes ⇒ conmutan](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-conmutan) |
+| **11/07/2025** | | |
+| [11/07/2025 · 1 · Un tercio de la energía](#f250711-1) | Compton, energía máxima | [Unidad 2, ejemplo 6 (El de final: un tercio de la energía)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-6-el-de-final-un-tercio-de-la-energía); [Unidad 2, La demostración](../../../Teoria/_book/capitulos/02-fotones.html#sec-demo-compton) |
+| [11/07/2025 · 2 · El fotón que excita la caja](#f250711-2) | caja en 2D, degeneración | [Unidad 5, ejemplo 11 (El fotón que excita la caja)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-11-el-fotón-que-excita-la-caja) |
+| **18/07/2025** | | |
+| [18/07/2025 · 1 · Pozo con una pared finita](#f250718-1) | trascendente y normalización | [Unidad 5, ejemplo 1 (Pozo con una pared finita)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-1-pozo-con-una-pared-finita) |
+| [18/07/2025 · 2 · Incertidumbre cero](#f250718-2) | demostración | [Unidad 6, Demostración 3: $\Delta A = 0$ si y solo si es un autoestado](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-nitido) |
+| [18/07/2025 · 4 · Stern-Gerlach con números](#f250718-4) | fuerza sobre un imán, spin | [Unidad 7, El spin](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-spin); [Unidad 7, ejemplo 9 (Stern-Gerlach con plata)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-9-stern-gerlach-con-plata) |
+| **12/12/2025** | | |
+| [12/12/2025 · 1 · Pozo infinito con un escalón](#f251212-1) | trascendente, no degeneración | [Unidad 5, ejemplo 3 (Pozo infinito con un escalón adentro)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-3-pozo-infinito-con-un-escalón-adentro); [Unidad 5, Los estados ligados no son degenerados](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-no-degenerados) |
+| [12/12/2025 · 2 · Auger en el cobre](#f251212-2) | Moseley y Auger | [Unidad 4, ejemplo 10 (Auger en el cobre)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-10-auger-en-el-cobre) |
+| [12/12/2025 · 4 · Cuatro preguntas del hidrógeno](#f251212-4) | momento angular y números cuánticos | [Unidad 7, Spin-órbita y momento total](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-spin-orbita); [Unidad 7, El momento angular](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-momento-angular); [Unidad 7, De dónde salen los números cuánticos](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-numeros) |
+| **19/12/2025** | | |
+| [19/12/2025 · 1 · Primero E, después B](#f251219-1) | trabajo de $E$, giro en $B$ | [Unidad 1, Energía](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-energia); [Unidad 1, En un campo magnético](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#en-un-campo-magnético); [Unidad 1, ejemplo 3 (Electrón que gira)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-3-electrón-que-gira) |
+| [19/12/2025 · 2 · Escalón con una fuente beta](#f251219-2) | escalón, transmisión | [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon) |
+| [19/12/2025 · 3 · Virtuales, colector y emisión estimulada](#f251219-3) | preguntas cortas | [Unidad 10, Partículas virtuales](../../../Teoria/_book/capitulos/10-particulas.html#sec-virtuales); [Unidad 2, ¿La función trabajo de quién?](../../../Teoria/_book/capitulos/02-fotones.html#sec-colector); [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+::: {.callout-note collapse="true"}
+### 14/02/2025: qué quedó afuera y qué se repite
+El ejercicio 1 es [el mismo del 10/07/2024](11-electronicos-2024-07.qmd#ej-1). Afuera, por ser de nuclear: el 2 (reacción de Rutherford y equilibrio radiactivo).
+:::
+
+## 14/02/2025 · 3 · Tres demostraciones {#f250214-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 14/02/2025, ejercicio 3 (4 puntos).**
+
+a) *(1,25 puntos)* Demostrar que las autofunciones de un operador hermítico, correspondientes a autovalores distintos, son ortogonales.
+
+b) *(1,5 puntos)* Para una distribución de energía potencial unidimensional demostrar que los estados ligados no son degenerados.
+
+c) *(1,25 puntos)* Sean dos operadores lineales y hermíticos que poseen un conjunto común y completo de autofunciones ortonormales. Demostrar que dichos operadores conmutan.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Hay que llegar a $(a_j - a_k)\displaystyle\int\psi_k^*\psi_j\,d\Omega = 0$. Como $a_j \ne a_k$, la integral es cero.
+
+b) Hay que llegar a $\psi_1 = C\psi_2$, usando que las dos se anulan en el infinito.
+
+c) Hay que llegar a $\hat A\hat B\psi - \hat B\hat A\psi = (ab - ba)\psi = 0$, para **cada** autofunción común. Como forman un conjunto completo, vale para cualquier $\Psi$: $\boxed{[\hat A, \hat B] = 0}$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía de actividades Nº 6.pdf`, págs. 2 a 4 (a); `Segunda Parte/Guía de actividades Nº 6.pdf`, págs. 5 y 6 (c); `finales-electronicos/finales/1. 12-12-2024 Electrónicos.pdf`, pág. 4 (b); `Finales.pdf`, pág. 167; `Finales.pdf`, págs. 184 y 185.
+
+**📘 Teoría:** [Unidad 6, Demostración 2: autofunciones ortogonales](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-ortogonales); [Unidad 5, Los estados ligados no son degenerados](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-no-degenerados); [Unidad 6, Demostración 4: autofunciones comunes ⇒ conmutan](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-conmutan).
+:::
+
+::: {.callout-note collapse="true"}
+### 11/07/2025: qué quedó afuera y qué se repite
+El 4 es [el mismo del 11/12/2023](14-comunes-2021-2023.qmd#f231211-4). Afuera, por ser de nuclear: el 3.
+:::
+
+## 11/07/2025 · 1 · Un tercio de la energía {#f250711-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 11/07/2025, ejercicio 1 (2,25 puntos).** Considerar la dispersión de un fotón incidente por parte de un electrón libre inicialmente en reposo. Sea $E_{inc}$ la energía del fotón incidente, y sea $E_0$ un valor de energía tal que para $E_{inc} < E_0$ resulta imposible que el fotón incidente transfiera un tercio de su energía al electrón, pero para $E_{inc} \ge E_0$ tal cosa sí sería posible. Si $E_{inc} = 4E_0$, y el ángulo de dispersión del fotón es 60°, determinar la energía cinética, la cantidad de movimiento y el ángulo de retroceso con los cuales emerge el electrón.
+
+*Nota:* de usar la fórmula de Compton, para que la respuesta sea considerada, la fórmula deberá demostrarse.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$E_0 = \dfrac{mc^2}{4}$, entonces $E_{inc} = mc^2$. A 60°: $\boxed{K = \dfrac{mc^2}{3} = 0{,}170\ \text{MeV}}$, $\boxed{p_e = \dfrac{\sqrt7}{3}mc = 0{,}451\ \text{MeV}/c}$ y $\boxed{\varphi = 40{,}9°}$.
+
+**📂 Tu resolución:** `more/…182842Z/Resolución examen julio 1 1C - 2025.pdf`, págs. 1 y 2; `Finales.pdf`, págs. 178 y 179; `Finales.pdf`, pág. 168 (⚠️ llega a $E_0 = \tfrac34mc^2$, está mal; tiene una nota para rehacerla).
+
+**📘 Teoría:** [Unidad 2, ejemplo 6 (El de final: un tercio de la energía)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-6-el-de-final-un-tercio-de-la-energía); [Unidad 2, La demostración](../../../Teoria/_book/capitulos/02-fotones.html#sec-demo-compton).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el razonamiento de la resolución
+**Qué dice:** arranca suponiendo que a 60° el electrón se lleva un tercio, $K = \tfrac43E_0$, y de ahí saca $E_0$. **Qué va:** primero hallar $E_0$ con la transferencia **máxima** (fotón a 180°): $\dfrac{2\varepsilon}{1 + 2\varepsilon} = \dfrac13 \Rightarrow \varepsilon = \dfrac14$. **Por qué:** el enunciado no dice que a 60° se lleve un tercio. Da la casualidad de que sí, y por eso el resultado coincide.
+:::
+
+## 11/07/2025 · 2 · El fotón que excita la caja {#f250711-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 11/07/2025, ejercicio 2 (2,25 puntos). Repetido el 16/12/2026.** Un electrón está confinado a moverse en el plano $xy$ en un pozo de potencial bidimensional rectangular que tiene longitudes de $L_x$ y $L_y$. Dentro de la región rectangular la energía potencial es cero. Calcular la energía del fotón necesaria para excitar al electrón desde el estado fundamental hasta el segundo estado excitado si $L_x = L_y = L$.
+
+*Nota:* no se pueden utilizar expresiones (o hacer análisis) de otros problemas que previamente no hayan sido demostradas.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Base $(1,1)$; primer excitado $(1,2)$ y $(2,1)$, que son **uno solo** degenerado; segundo excitado $(2,2)$. $\boxed{hf = E_{22} - E_{11} = \dfrac{3h^2}{4mL^2}}$
+
+**📂 Tu resolución:** `more/…182842Z/Resolución examen julio 1 1C - 2025.pdf`, págs. 3 y 4; `finales-whatsapp/res-final(16-12-2026).jpeg` (arriba a la izquierda y al centro); `Finales.pdf`, págs. 169 y 170; `Finales.pdf`, págs. 180 y 181 (escribe $3\pi^2\hbar^2/mL^2$, que es lo mismo).
+
+**📘 Teoría:** [Unidad 5, ejemplo 11 (El fotón que excita la caja)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-11-el-fotón-que-excita-la-caja).
+:::
+
+::: {.callout-note collapse="true"}
+### 18/07/2025: qué quedó afuera y qué se repite
+Afuera, por ser de nuclear: el ejercicio 3 (partículas alfa sobre berilio).
+:::
+
+## 18/07/2025 · 1 · Pozo con una pared finita {#f250718-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 18/07/2025, ejercicio 1 (2,5 puntos).** Una partícula cuántica de masa $m$ se halla sujeta al potencial: $U(x) = \infty$ ($x < 0$); $U(x) = 0$ ($0 < x < L$); $U(x) = U_0$ ($L < x$), donde $U_0 > 0$. Considerando una energía $0 < E < U_0$:
+
+a) *(1,25 puntos)* Encontrar la ecuación trascendente que cumplen las energías permitidas. Expresar el resultado en términos de $L$, $m$, $E$, $U_0$ y $h$.
+
+b) *(1,25 puntos)* Normalizar la función de onda.
+
+```{python}
+#| label: fig-pared
+#| fig-cap: "El potencial del enunciado (dibujo mío)."
+D.potencial([(0, 4, 0), (4, 8, 5)], E=2.6, marcas={0: "0", 4: "$L$"}, U0=5, paredes=(0, None))
+```
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $k = \sqrt{2mE}/\hbar$ y $\alpha = \sqrt{2m(U_0 - E)}/\hbar$:
+
+a) $\boxed{\tan\left(\dfrac{2\pi L\sqrt{2mE}}{h}\right) = -\sqrt{\dfrac{E}{U_0 - E}}}$
+
+b) $\psi = A\,\text{sen}\,kx$ adentro y $\psi = A\,\text{sen}(kL)\,e^{-\alpha(x - L)}$ afuera, con $\boxed{A^2 = 2\left[L - \dfrac{\text{sen}\,2kL}{2k} + \dfrac{\text{sen}^2kL}{\alpha}\right]^{-1}}$
+
+**📂 Tu resolución:** `more/…182832Z/Resolución examen julio 2 1C- 2025.pdf`, pág. 1; `finales-electronicos/finales/ilovepdf_merged.pdf`, págs. 2, 3 y 6; `Finales.pdf`, págs. 173 y 174 (la constante está escrita de otra forma, equivalente).
+
+**📘 Teoría:** [Unidad 5, ejemplo 1 (Pozo con una pared finita)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-1-pozo-con-una-pared-finita).
+:::
+
+## 18/07/2025 · 2 · Incertidumbre cero {#f250718-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 18/07/2025, ejercicio 2 (2,5 puntos).**
+
+a) *(1,25 puntos)* Demostrar que: "Si la incertidumbre $\Delta A$ es cero, $\hat A\Psi = a\Psi$ donde $a$ es una constante".
+
+b) *(1,25 puntos)* ¿Si $\hat A\Psi = a\Psi$ donde $a$ es una constante, el observable es nítido? Si la respuesta es sí demostrarlo. Si la respuesta es no, explicar por qué.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\Delta A = 0$ da la igualdad en la desigualdad de Schwarz, y eso solo pasa si $\hat A\Psi$ y $\Psi$ son **proporcionales**.
+
+b) **Sí.** $\langle A\rangle = a$ y $\langle A^2\rangle = a^2$, entonces $\boxed{\Delta A = \sqrt{a^2 - a^2} = 0}$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía de actividades Nº 6.pdf`, págs. 4 y 5 (a); `more/…182832Z/Resolución examen julio 2 1C- 2025.pdf`, pág. 2 (b); `finales-electronicos/finales/ilovepdf_merged.pdf`, págs. 4 y 7 (b); `Finales.pdf`, págs. 174 y 175.
+
+**📘 Teoría:** [Unidad 6, Demostración 3: $\Delta A = 0$ si y solo si es un autoestado](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-nitido).
+:::
+
+## 18/07/2025 · 4 · Stern-Gerlach con números {#f250718-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 18/07/2025, ejercicio 4 (2,5 puntos).**
+
+a) *(1,5 puntos)* Un haz de átomos de plata ($m = 1{,}7928\times10^{-25}$ kg) se desplaza una distancia horizontal de 1 m (en la dirección del eje $x$) a través de una región donde existe un campo de inducción magnética no uniforme $B_y$ (en la dirección del eje $y$ positivo). Cada átomo de plata cuando ingresa a esa región tiene una velocidad de 100 m/s en la dirección y sentido del eje $x$, calcular el módulo del gradiente del campo $dB_y/dy$ a fin de desviar el haz 1 mm en la dirección del eje $y$, después de recorrer 1 m en el eje $x$.
+
+b) *(1 punto)* ¿A qué experimento hace referencia este problema? ¿Qué propiedad de las partículas puso en evidencia? ¿Por qué?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\dfrac{dB_y}{dy} = \dfrac{2m\,y\,v^2}{\mu_B\,x^2} = \boxed{0{,}387\ \text{T/m}}$
+
+b) Stern y Gerlach; el **spin** del electrón. Con solo $\vec L$ se esperaba un número **impar** de manchas ($2l + 1$), y salieron **dos**.
+
+**📂 Tu resolución:** `more/…182832Z/Resolución examen julio 2 1C- 2025.pdf`, pág. 4; `finales-electronicos/finales/ilovepdf_merged.pdf`, pág. 9; `finales-electronicos/finales/ilovepdf_merged.pdf`, pág. 5 (con un error); `Finales.pdf`, págs. 176 y 177 (⚠️ da $19{,}64\times10^{-3}$ por poner mal la masa).
+
+**📘 Teoría:** [Unidad 7, El spin](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-spin); [Unidad 7, ejemplo 9 (Stern-Gerlach con plata)](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#ejemplo-9-stern-gerlach-con-plata).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con las resoluciones
+- **La de fondo negro** (`ilovepdf_merged.pdf`, pág. 5) usa $t = 100$ s y le da $3{,}87\times10^{-9}$. **Va** $t = x/v = 1/100 = 0{,}01$ s.
+- **La de la cátedra** da 0,389: el planteo está bien, y con los datos del enunciado son 0,387.
+:::
+
+::: {.callout-note collapse="true"}
+### 12/12/2025: qué quedó afuera y qué se repite
+Afuera, por ser de nuclear: el ejercicio 3 (umbral de una reacción neutrónica).
+:::
+
+## 12/12/2025 · 1 · Pozo infinito con un escalón {#f251212-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 12/12/2025, ejercicio 1 (3 puntos).**
+
+a) *(2 puntos)* Un objeto cuántico de masa $m$ se encuentra en la siguiente distribución de energía potencial:
+
+$$
+U(x) = \begin{cases} \infty & x \le -a \\ 0 & -a < x \le 0 \\ U_0 & 0 < x \le b \\ \infty & x > b \end{cases}
+$$
+
+Para la energía $E < U_0$ obtener la ecuación trascendente que permite calcular los niveles de energía.
+
+b) *(1 punto)* Demostrar que esos niveles de energía no son degenerados.
+
+```{python}
+#| label: fig-escalon
+#| fig-cap: "El potencial del enunciado (dibujo mío)."
+D.potencial([(-5, 0, 0), (0, 2.5, 5)], E=3, marcas={-5: "$-a$", 0: "0", 2.5: "$b$"}, U0=5, paredes=(-5, 2.5))
+```
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{\dfrac{\alpha}{k}\tan ka = -\tanh\alpha b = \dfrac{1 - e^{2\alpha b}}{1 + e^{2\alpha b}}}$, con $k = \sqrt{2mE}/\hbar$ y $\alpha = \sqrt{2m(U_0 - E)}/\hbar$. Comprobada con los niveles numéricos.
+
+b) La demostración de siempre: $\psi_1'\psi_2 - \psi_1\psi_2' = \text{cte} = 0$. Acá la constante se evalúa en la **pared**, donde las dos valen cero.
+
+**📂 Tu resolución:** `more/…182822Z/Resolución del examen diciembre 1 - 2 C 2025.pdf`, págs. 1 y 2 (a); `finales-electronicos/finales/1. 12-12-2024 Electrónicos.pdf`, pág. 4 (b).
+
+**📘 Teoría:** [Unidad 5, ejemplo 3 (Pozo infinito con un escalón adentro)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-3-pozo-infinito-con-un-escalón-adentro); [Unidad 5, Los estados ligados no son degenerados](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-no-degenerados).
+:::
+
+## 12/12/2025 · 2 · Auger en el cobre {#f251212-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 12/12/2025, ejercicio 2 (1,5 puntos).** En el cobre ($Z = 29$) la energía de ionización de la capa M es de 0,074 keV. Calcular la energía cinética del electrón Auger arrancado de la capa M por el fotón X correspondiente a $K_\alpha$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$E_{K_\alpha} = 13{,}6\cdot\tfrac34\cdot28^2 = 8{,}00$ keV, entonces $K = 8{,}00 - 0{,}074 = \boxed{7{,}92\ \text{keV}}$.
+
+**📂 Tu resolución:** `more/…182822Z/Resolución del examen diciembre 1 - 2 C 2025.pdf`, pág. 3.
+
+**📘 Teoría:** [Unidad 4, ejemplo 10 (Auger en el cobre)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-10-auger-en-el-cobre).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el redondeo de la resolución
+La resolución da 7,946 keV porque redondea $\lambda = 1{,}5504$ Å a 1,55 y usa $h = 6{,}63\times10^{-34}$. Sin redondear son 7,92 keV. Los dos valen: el planteo es el mismo.
+:::
+
+## 12/12/2025 · 4 · Cuatro preguntas del hidrógeno {#f251212-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 12/12/2025, ejercicio 4 (4 puntos).**
+
+a) *(1 punto)* Considerar el átomo de hidrógeno. Explicar de manera sencilla y clara cómo se produce y en qué consiste el acoplamiento del vector momento cinético orbital y el vector momento cinético de spin.
+
+b) *(1 punto)* Considerar el átomo de hidrógeno según el modelo de Schrödinger. Explicar en forma completa en qué consiste el llamado efecto de cuantización espacial.
+
+c) *(1 punto)* Considerar el átomo de hidrógeno según el modelo de Schrödinger. Explicar de manera sencilla, completa y clara cómo surgen los números cuánticos.
+
+d) *(1 punto)* Considerar el átomo de hidrógeno según el modelo de Schrödinger. ¿Por qué no está cuantizada la componente $y$ del vector momento cinético orbital del átomo de hidrógeno?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) La interacción spin-órbita acopla $\vec L$ y $\vec S$: los dos precesan alrededor de $\vec J = \vec L + \vec S$, con $J = \sqrt{j(j+1)}\,\hbar$, $J_z = m_j\hbar$ y $j = l \pm \tfrac12$.
+
+b) $\vec L$ solo puede formar ciertos ángulos con el eje $z$: $\cos\theta = \dfrac{L_z}{L} = \dfrac{m_l}{\sqrt{l(l+1)}}$. $L$ y $L_z$ son nítidos; $L_x$ y $L_y$, no.
+
+c) Al separar $\Psi = R(r)f(\theta)g(\phi)$ aparecen dos constantes. Pedir que cada parte sea **aceptable** las cuantiza: $g$ monovaluada da $m_l$; $f$ finita da $l \ge |m_l|$; $R$ finita da $n \ge l + 1$.
+
+d) Porque $\Psi_{nlm_l}$ es autofunción de $\hat L_z$ y **no** de $\hat L_y$, que no conmuta con él. El eje $z$ no es especial: es el que se elige para medir.
+
+**📂 Tu resolución:** `more/…182822Z/Resolución del examen diciembre 1 - 2 C 2025.pdf`, pág. 6 (a y b); `more/…182822Z/Resolución del examen diciembre 1 - 2 C 2025.pdf`, pág. 7 (c y d).
+
+**📘 Teoría:** [Unidad 7, Spin-órbita y momento total](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-spin-orbita); [Unidad 7, El momento angular](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-momento-angular); [Unidad 7, De dónde salen los números cuánticos](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-numeros).
+:::
+
+::: {.callout-note collapse="true"}
+### 19/12/2025: qué quedó afuera y qué se repite
+Afuera, por ser de nuclear: el 3a (reactores). El ejercicio 2 va, porque lo que se toma es el escalón; la parte b usa además la actividad de una fuente, $A = \lambda N$.
+:::
+
+## 19/12/2025 · 1 · Primero E, después B {#f251219-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 19/12/2025, ejercicio 1 (3 puntos).** Un electrón se halla inicialmente en reposo en el origen de coordenadas de un sistema cartesiano. En un instante dado se conecta un campo eléctrico uniforme $\vec E = \dfrac{mc^2}{2eD}\,\hat\imath$, donde $m$ es la masa del electrón, $e$ es la carga fundamental y $D$ es un cierto valor de distancia. Cuando el factor de Lorentz $\gamma$ vinculado con el movimiento del electrón es $\gamma = 5$, se desconecta el campo eléctrico, y simultáneamente se conecta un campo de inducción magnética uniforme $\vec B = \dfrac{mc}{4eD}\,\hat k$. Determinar:
+
+a) la posición del electrón transcurrido un tiempo $t = \dfrac{20\pi D}{c}$ desde que se conecta el campo de inducción magnética. Expresar el resultado en términos únicamente de $D$.
+
+b) ¿Qué vector velocidad tiene el electrón en ese instante?
+
+*Nota:* en las expresiones de $E$ y $B$ la carga eléctrica del electrón es en módulo.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Al cortar $\vec E$ está en $x = -8D$ (el trabajo $eE|x|$ es $4mc^2$). Después gira con $R = 8\sqrt6\,D$ y hace **media vuelta**.
+
+a) $\boxed{\vec r = -8D\,\hat\imath - 16\sqrt6\,D\,\hat\jmath}$
+
+b) $\boxed{\vec u = +0{,}4\sqrt6\,c\,\hat\imath \approx 0{,}98c\,\hat\imath}$
+
+**📂 Tu resolución:** `more/…182759Z/Resolución del examen diciembre 2 - 2 C 2025.pdf`, págs. 1 a 3.
+
+**📘 Teoría:** [Unidad 1, Energía](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-energia); [Unidad 1, En un campo magnético](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#en-un-campo-magnético); [Unidad 1, ejemplo 3 (Electrón que gira)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-3-electrón-que-gira).
+:::
+
+## 19/12/2025 · 2 · Escalón con una fuente beta {#f251219-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 19/12/2025, ejercicio 2 (2,5 puntos).** Considerar una distribución de energía potencial tipo escalón clásica: en la región negativa del eje $x$ la energía potencial es cero y en $x = 0$ la energía potencial pasa a valer $U_0$ (valor que se extiende en toda la región positiva del eje $x$). En un experimento realizado en la región donde se tiene la distribución de energía potencial anterior, se coloca en el punto $x_1$, que se encuentra en la región negativa del eje $x$ (considerar que $x_1$ es muy grande), una muestra de una sustancia radioactiva de masa $m$ y número másico $A$ que es un emisor beta negativo. Mediante un arreglo especial, se logra que todas las partículas beta emitidas por la muestra radioactiva se desplacen inicialmente en la dirección del eje $x$ y en el sentido $+x$. Las partículas beta (de masa $m_e$) emitidas al llegar a $x = 0$ se enfrentan con el escalón de potencial de altura $U_0$. En el punto $x_2$ (en la región positiva del eje $x$) se mide: una actividad $A_2$ y la cantidad de movimiento de las partículas beta $p_2$. Determinar:
+
+a) una expresión para la energía cinética de las partículas beta al ser emitidas.
+
+b) una expresión para calcular la constante de desintegración $\lambda$ de la sustancia radioactiva.
+
+*Nota:* expresar los resultados sólo en términos de los datos: $p_2$, $m_e$, $U_0$, $A_2$, $m$, $N_A$ (número de Avogadro) y $A$ (el número másico). Considerar para todo el problema que las velocidades involucradas son mucho menores que la de la luz. Si utiliza expresiones del escalón de potencial deben ser previamente justificadas.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{K_1 = \dfrac{p_2^2}{2m_e} + U_0}$
+
+b) Llega solo la fracción transmitida: $A_2 = \lambda\dfrac{mN_A}{A}\,T$ con $T = \dfrac{4k_1k_2}{(k_1 + k_2)^2}$. Con $p_1 = \sqrt{p_2^2 + 2m_eU_0}$: $\boxed{\lambda = \dfrac{A_2\,A\,(p_1 + p_2)^2}{4\,m\,N_A\,p_1\,p_2}}$
+
+**📂 Tu resolución:** `more/…182759Z/Resolución del examen diciembre 2 - 2 C 2025.pdf`, págs. 4 y 5; `more/…183017Z/2C 2023/2da Fecha/Resolución del examen finaldic2.pdf`, págs. 3 y 4 (la misma hoja); `Finales.pdf`, pág. 97.
+
+**📘 Teoría:** [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon).
+:::
+
+## 19/12/2025 · 3 · Virtuales, colector y emisión estimulada {#f251219-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final 19/12/2025, ejercicios 3b, 3c y 3d (3 puntos).** 
+
+**b)** *(1 punto)* ¿Qué son las partículas virtuales? Dé dos ejemplos.
+
+**c)** *(1 punto)* Explicar brevemente y en forma sencilla la razón por la cual en el experimento de Millikan del efecto fotoeléctrico se termina calculando la función trabajo del colector.
+
+**d)** *(1 punto)* Explicar en forma sencilla qué es la emisión estimulada. ¿Cuál es la diferencia con la emisión espontánea?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+**b)** Existen durante un tiempo tan corto que $\Delta E\,\Delta t \ge \hbar/2$ les "presta" la energía, y no se detectan individualmente. Transmiten las fuerzas. Ejemplos: el fotón virtual (electromagnética) y los gluones (fuerte); también W y Z (débil).
+
+**c)** Emisor y colector están unidos por un cable, así que se igualan sus niveles de Fermi y aparece entre ellos una diferencia de potencial de contacto $(\phi_c - \phi_e)/e$. El voltímetro no la muestra. Al sumarla, $\phi_e$ se cancela y queda $\boxed{eV_s = hf - \phi_{colector}}$.
+
+**d)** En la **estimulada** un fotón de energía $E_2 - E_1$ provoca el salto, y el que sale es idéntico al que llegó. En la **espontánea** nadie la provoca: el átomo baja solo, en unos $10^{-8}$ s, y el fotón sale en cualquier dirección.
+
+**📂 Tu resolución:** `more/…182759Z/Resolución del examen diciembre 2 - 2 C 2025.pdf`, pág. 6 (b y c); `more/…182759Z/Resolución del examen diciembre 2 - 2 C 2025.pdf`, pág. 7 (c y d).
+
+**📘 Teoría:** [Unidad 10, Partículas virtuales](../../../Teoria/_book/capitulos/10-particulas.html#sec-virtuales); [Unidad 2, ¿La función trabajo de quién?](../../../Teoria/_book/capitulos/02-fotones.html#sec-colector); [Unidad 7, El láser](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-laser).
+:::

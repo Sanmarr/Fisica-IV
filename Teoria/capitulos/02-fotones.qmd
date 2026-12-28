@@ -617,7 +617,9 @@ $$
 
 $$
 -2E_0E'\cos\theta = -2E_0E' + 2(E_0 - E')\,mc^2
-\quad\Longrightarrow\quad
+$$
+
+$$
 E_0E'(1 - \cos\theta) = (E_0 - E')\,mc^2
 $$
 

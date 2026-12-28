@@ -1,0 +1,406 @@
+---
+title: "Guía 6 · Operadores y superposición"
+subtitle: "Dieciocho adicionales y uno del Serway"
+---
+
+La cátedra trae resueltas las demostraciones (5 a 10) en la misma guía: son **las que se toman en el final**, así que estudialas de ahí. Tus resoluciones están en `Guía 6.pdf`. Si tenés poco tiempo: 5, 7, 11a, 13 y 18.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| **Operadores** | | |
+| [1 · Suma y producto de lineales](#ej-1) | demostración corta | [Unidad 6, Qué es un operador](../../../Teoria/_book/capitulos/06-operadores.html#sec-operador) |
+| [2 · ¿Lineal o no?](#ej-2) | definición de linealidad | [Unidad 6, Qué es un operador](../../../Teoria/_book/capitulos/06-operadores.html#sec-operador) |
+| [3 · El momento es hermítico](#ej-3) | demostración | [Unidad 6, Operadores hermíticos: las demostraciones](../../../Teoria/_book/capitulos/06-operadores.html#sec-hermiticos) |
+| [4 · Hamiltoniano con campos](#ej-4) | plantear | [Unidad 6, Qué es un operador](../../../Teoria/_book/capitulos/06-operadores.html#sec-operador) |
+| **Las demostraciones** | | |
+| [5 · Autovalores reales, autofunciones ortogonales](#ej-5) | demostración de final | [Unidad 6, Demostración 1: los autovalores son reales](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-reales); [Unidad 6, Demostración 2: autofunciones ortogonales](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-ortogonales) |
+| [6 · Incertidumbre cero](#ej-6) | demostración de final | [Unidad 6, Demostración 3: $\Delta A = 0$ si y solo si es un autoestado](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-nitido) |
+| [7 · Autofunciones comunes ⇒ conmutan](#ej-7) | demostración de final | [Unidad 6, Demostración 4: autofunciones comunes ⇒ conmutan](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-conmutan) |
+| [8 · Heisenberg desde el conmutador](#ej-8) | reemplazar | [Unidad 6, Conmutadores: qué se puede saber junto](../../../Teoria/_book/capitulos/06-operadores.html#sec-conmutadores) |
+| [9 · Los coeficientes suman 1](#ej-9) | demostración | [Unidad 6, Superposición](../../../Teoria/_book/capitulos/06-operadores.html#sec-superposicion) |
+| [10 · Qué representan los coeficientes](#ej-10) | demostración | [Unidad 6, Superposición](../../../Teoria/_book/capitulos/06-operadores.html#sec-superposicion); [Unidad 6, Valores medios y dispersiones](../../../Teoria/_book/capitulos/06-operadores.html#sec-valores-medios) |
+| [11 · Degeneración](#ej-11) | demostración de final | [Unidad 5, Los estados ligados no son degenerados](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-no-degenerados); [Unidad 5, ejemplo 5 (Leer el espectro en el dibujo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-5-leer-el-espectro-en-el-dibujo) |
+| **Superposición en el pozo infinito** | | |
+| [12 · El pozo infinito y Heisenberg](#ej-12) | valores medios | [Unidad 6, ejemplo 7 (El pozo infinito y Heisenberg)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-7-el-pozo-infinito-y-heisenberg) |
+| [13 · Mitad y mitad](#ej-13) | normalizar, $\langle E\rangle$ | [Unidad 6, Superposición](../../../Teoria/_book/capitulos/06-operadores.html#sec-superposicion) |
+| [14 · Encontrar los coeficientes](#ej-14) | dos ecuaciones | [Unidad 6, ejemplo 1 (Encontrar los coeficientes)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-1-encontrar-los-coeficientes) |
+| [15 · ¿Son compatibles estas mediciones?](#ej-15) | dispersión | [Unidad 6, ejemplo 9 (¿Son compatibles estas mediciones?)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-9-son-compatibles-estas-mediciones) |
+| [16 · Escribir el estado a partir de mediciones](#ej-16) | probabilidades a coeficientes | [Unidad 6, ejemplo 2 (Escribir el estado a partir de mediciones)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-2-escribir-el-estado-a-partir-de-mediciones) |
+| [17 · Normalizar y dar probabilidades](#ej-17) | reconocer $\psi_n$ | [Unidad 6, ejemplo 3 (Normalizar y dar probabilidades)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-3-normalizar-y-dar-probabilidades) |
+| [18 · El electrón que va y viene](#ej-18) | superposición que oscila | [Unidad 6, ejemplo 6 (El electrón que va y viene)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-6-el-electrón-que-va-y-viene) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## 1 · Suma y producto de lineales {#ej-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 1.** Considerar dos operadores lineales $\hat A$ y $\hat B$. Si definimos los operadores $\hat C = \hat A + \hat B$ y $\hat C = \hat A\hat B = \hat A(\hat B)$, demostrar que ambos son operadores lineales.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Hay que llegar a $\boxed{\hat C(af + bg) = a\hat Cf + b\hat Cg}$ aplicando primero la linealidad de $\hat B$ y después la de $\hat A$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, pág. 2.
+
+**📘 Teoría:** [Unidad 6, Qué es un operador](../../../Teoria/_book/capitulos/06-operadores.html#sec-operador).
+:::
+
+## 2 · ¿Lineal o no? {#ej-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 2.**
+
+a) Demostrar que las siguientes ecuaciones son lineales:
+
+$$
+\frac{\partial^2u}{\partial x^2} - \frac1{c^2}\frac{\partial^2u}{\partial t^2} = 0 \qquad \frac{\partial^2u}{\partial t\,\partial x} = 0 \qquad \frac{\partial^2u}{\partial x^2} + f(x, t)\frac{\partial u}{\partial x} - \frac{\partial u}{\partial t} = 0 \qquad \frac{\partial u}{\partial t} + \int_a^bu\,dx = 0
+$$
+
+b) Demostrar que las siguientes ecuaciones no son lineales:
+
+$$
+\frac{\partial u}{\partial t} + \frac{\partial u}{\partial x} - f(x, t) = 0 \qquad \frac{\partial u}{\partial t}\,\frac{\partial u}{\partial x} + u(x, t) = 0
+$$
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) En las cuatro, si $u$ y $v$ son soluciones, $au + bv$ también.
+
+b) La primera falla por $f$, que no lleva $u$: al sumar dos soluciones queda $(a + b)f$ y no $f$. La segunda falla por el **producto** de derivadas, que da términos cruzados.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, págs. 3 a 5.
+
+**📘 Teoría:** [Unidad 6, Qué es un operador](../../../Teoria/_book/capitulos/06-operadores.html#sec-operador).
+:::
+
+## 3 · El momento es hermítico {#ej-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 3.** Demostrar que el operador $\hat p_x$ es lineal y hermítico.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Es lineal porque la derivada lo es. Para la hermiticidad se **integra por partes**: el término de borde se anula porque $\psi \to 0$ en el infinito, y la $i$ se lleva el signo menos: $\boxed{\langle\phi, \hat p\psi\rangle = \langle\hat p\phi, \psi\rangle}$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, pág. 5.
+
+**📘 Teoría:** [Unidad 6, Operadores hermíticos: las demostraciones](../../../Teoria/_book/capitulos/06-operadores.html#sec-hermiticos).
+:::
+
+## 4 · Hamiltoniano con campos {#ej-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 4.** Escribir el operador de Hamilton para una partícula cuántica cargada en un campo eléctrico y magnético.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{\hat H = \dfrac{1}{2m}\left(-i\hbar\nabla - q\vec A\right)^2 + q\phi}$, con $\vec B = \nabla\times\vec A$ y $\vec E = -\nabla\phi - \dfrac{\partial\vec A}{\partial t}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, pág. 6 (⚠️).
+
+**📘 Teoría:** [Unidad 6, Qué es un operador](../../../Teoria/_book/capitulos/06-operadores.html#sec-operador).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la pág. 6
+**Qué dice:** $\dfrac{\hat p - q\hat A}{2m} + q\phi$. **Qué va:** el paréntesis **al cuadrado**. Sin el cuadrado ni siquiera tiene unidades de energía.
+:::
+
+## 5 · Autovalores reales, autofunciones ortogonales {#ej-5 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 5. La a se tomó en electrónicos el 10/07/2024.**
+
+a) Demostrar que los autovalores de un operador hermítico son reales.
+
+b) Demostrar que las autofunciones, de un operador hermítico, correspondientes a autovalores distintos son ortogonales.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $(a_n - a_n^*)\displaystyle\int\psi_n^*\psi_n\,d\Omega = 0 \Rightarrow \boxed{a_n = a_n^*}$
+
+b) $(a_j - a_k)\displaystyle\int\psi_k^*\psi_j\,d\Omega = 0$ con $a_j \ne a_k$ $\Rightarrow \boxed{\langle\psi_k, \psi_j\rangle = 0}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía de actividades Nº 6.pdf`, págs. 1 a 4 (de la cátedra); `Segunda Parte/Guía 6.pdf`, pág. 7.
+
+**📘 Teoría:** [Unidad 6, Demostración 1: los autovalores son reales](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-reales); [Unidad 6, Demostración 2: autofunciones ortogonales](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-ortogonales).
+:::
+
+## 6 · Incertidumbre cero {#ej-6 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 6.** Demostrar que: "Si la incertidumbre $\Delta A$ es cero, $\hat A\Psi = a\Psi$ donde $a$ es una constante". ¿Si $\hat A\Psi = a\Psi$, la incertidumbre $\Delta A$ es cero?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+**Ida:** $\langle A^2\rangle = \langle A\rangle^2$ es la igualdad en la desigualdad de Schwarz, que solo vale si $\hat A\Psi$ y $\Psi$ son proporcionales.
+
+**Vuelta:** **sí**. $\langle A\rangle = a$ y $\langle A^2\rangle = a^2$, entonces $\Delta A = 0$.
+
+**📂 Tu resolución:** `Segunda Parte/Guía de actividades Nº 6.pdf`, págs. 4 y 5 (la ida); `Segunda Parte/Guía 6.pdf`, págs. 8 y 9 (⚠️ la vuelta).
+
+**📘 Teoría:** [Unidad 6, Demostración 3: $\Delta A = 0$ si y solo si es un autoestado](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-nitido).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con la vuelta
+**Qué dice** (pág. 9): "no vale para el otro lado". **Qué va:** sí vale. **Por qué:** se traba en $\langle\Psi, \hat A^2\Psi\rangle$, y alcanza con aplicar $\hat A$ dos veces: $\hat A(\hat A\Psi) = \hat A(a\Psi) = a^2\Psi$. Lo toman: final del 18/07/2025, ejercicio 2b.
+:::
+
+## 7 · Autofunciones comunes ⇒ conmutan {#ej-7 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 7.** Sean dos operadores lineales y hermíticos que poseen un conjunto común y completo de autofunciones ortonormales. Demostrar que dichos operadores conmutan.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\hat A\hat B\psi_n = a_nb_n\psi_n = \hat B\hat A\psi_n$ para cada autofunción. Como el conjunto es **completo**, vale para cualquier $\Psi$: $\boxed{[\hat A, \hat B] = 0}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía de actividades Nº 6.pdf`, págs. 5 y 6 (de la cátedra); `Segunda Parte/Guía 6.pdf`, pág. 10 (le falta decir que el conjunto es completo).
+
+**📘 Teoría:** [Unidad 6, Demostración 4: autofunciones comunes ⇒ conmutan](../../../Teoria/_book/capitulos/06-operadores.html#sec-demo-conmutan).
+:::
+
+## 8 · Heisenberg desde el conmutador {#ej-8 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 8.** A partir de $\Delta A\,\Delta B \ge \dfrac12\left|\displaystyle\int_\Omega\Psi^*\left([\hat A, \hat B]\Psi\right)d\omega\right|$ y de $[\hat x, \hat p_x] = i\hbar$, obtener el principio de incertidumbre para $x$ y $p_x$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{\Delta x\,\Delta p_x \ge \dfrac\hbar2}$, porque $|i| = 1$ y $\Psi$ está normalizada.
+
+**📂 Tu resolución:** `Segunda Parte/Guía de actividades Nº 6.pdf`, pág. 6 (de la cátedra); `Segunda Parte/Guía 6.pdf`, pág. 10.
+
+**📘 Teoría:** [Unidad 6, Conmutadores: qué se puede saber junto](../../../Teoria/_book/capitulos/06-operadores.html#sec-conmutadores).
+:::
+
+## 9 · Los coeficientes suman 1 {#ej-9 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 9.** El vector posición, la cantidad de movimiento, la energía cinética, la energía potencial, la energía total y el momento cinético son magnitudes físicas que pueden ser representadas por operadores lineales y hermíticos y, además, poseen un conjunto completo de autofunciones ortonormales. Esto quiere decir que la función de estado puede ser escrita como $\Psi(\vec r, t) = \displaystyle\sum_ic_i(t)\,\phi_i(\vec r)$, donde los $c_i(t)$ son coeficientes complejos que dependen del tiempo y las $\phi_i$ son las autofunciones de cualquiera de los operadores mencionados. Demostrar que $\displaystyle\sum_i|c_i(t)|^2 = 1$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Se reemplaza en la normalización. Los términos cruzados se anulan por ortogonalidad y los otros valen 1: $\boxed{\sum|c_i|^2 = 1}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía de actividades Nº 6.pdf`, págs. 6 y 7 (de la cátedra); `Segunda Parte/Guía 6.pdf`, pág. 11.
+
+**📘 Teoría:** [Unidad 6, Superposición](../../../Teoria/_book/capitulos/06-operadores.html#sec-superposicion).
+:::
+
+## 10 · Qué representan los coeficientes {#ej-10 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 10.** A partir de la definición del valor medio de un observable $A$, demostrar que $\langle A\rangle = \displaystyle\sum_i|c_i(t)|^2a_i$, donde los $a_i$ son los autovalores de $\hat A$. ¿Qué representan los coeficientes $c_i(t)$? Si $\Psi_1$ es autofunción de $\hat A$, demostrar que $|c_1|$ es igual a 1 y los demás coeficientes son cero. ¿Cómo se puede interpretar este resultado?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$|c_i|^2$ es $\boxed{\text{la probabilidad de medir } a_i}$. En un autoestado hay un solo resultado posible, con probabilidad 1: la magnitud es **nítida**.
+
+**📂 Tu resolución:** `Segunda Parte/Guía de actividades Nº 6.pdf`, págs. 8 y 9 (de la cátedra); `Segunda Parte/Guía 6.pdf`, pág. 12.
+
+**📘 Teoría:** [Unidad 6, Superposición](../../../Teoria/_book/capitulos/06-operadores.html#sec-superposicion); [Unidad 6, Valores medios y dispersiones](../../../Teoria/_book/capitulos/06-operadores.html#sec-valores-medios).
+:::
+
+## 11 · Degeneración {#ej-11 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 11. La a se tomó en electrónicos el 12/12/2024.**
+
+a) Para una distribución de energía potencial unidimensional demostrar que los estados ligados no son degenerados.
+
+b) Si se tienen en cuenta los problemas unidimensionales analizados en la guía N° 5, indicar en alguna distribución de energía potencial dónde el espectro en energía sea continuo y doblemente degenerado.
+
+c) A partir de la definición de observable y el conocimiento de los operadores cuánticos, ¿tiene sentido definir el operador masa?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Dos soluciones con la misma $E$ cumplen $\psi_1'\psi_2 - \psi_1\psi_2' = \text{cte}$. Como son ligadas, la constante es 0 y $\boxed{\psi_1 = C\psi_2}$.
+
+b) El escalón con $E > U_0$, la barrera o la partícula libre.
+
+c) **No.** En esta teoría la masa es un **parámetro** de la ecuación, el mismo para cualquier estado; no es algo que dependa de $\Psi$ y que haya que medir.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, págs. 13 a 15.
+
+**📘 Teoría:** [Unidad 5, Los estados ligados no son degenerados](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-no-degenerados); [Unidad 5, ejemplo 5 (Leer el espectro en el dibujo)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-5-leer-el-espectro-en-el-dibujo).
+:::
+
+## 12 · El pozo infinito y Heisenberg {#ej-12 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 12.** Considerar un pozo de potencial infinito como el de los adicionales de la guía 5 (paredes en 0 y $L$; ver la nota). Para el estado de menor energía:
+
+a) calcular los valores medios de $x$, $p_x$, $x^2$ y $p_x^2$;
+
+b) comprobar que se verifica el principio de incertidumbre.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\langle x\rangle = \dfrac L2$, $\langle p\rangle = 0$, $\langle x^2\rangle = L^2\left(\dfrac13 - \dfrac1{2\pi^2}\right) = 0{,}283\,L^2$ y $\langle p^2\rangle = \dfrac{\pi^2\hbar^2}{L^2}$
+
+b) $\Delta x = 0{,}181\,L$ y $\Delta p = \dfrac{\pi\hbar}{L}$: $\boxed{\Delta x\,\Delta p = 0{,}57\,\hbar \ge 0{,}5\,\hbar}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, págs. 16 y 17 (⚠️).
+
+**📘 Teoría:** [Unidad 6, ejemplo 7 (El pozo infinito y Heisenberg)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-7-el-pozo-infinito-y-heisenberg).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el enunciado y la pág. 17
+**En el enunciado:** dice "como el definido en el problema 3 parte b", pero en la guía 5 actual el pozo infinito es el **4**. En la parte b está centrado: ahí $\langle x\rangle = 0$ y $\langle x^2\rangle = 0{,}033\,L^2$. Las dispersiones no cambian.
+
+**En la resolución:** deja $\Delta x$ sin terminar ("muy feo") y se olvida de restar $\langle x\rangle^2$. Además, en los senos y cosenos pone $\text{sen}(\pi L)$ donde va $\text{sen}\,\pi = 0$. Bien hecho queda 0,181 $L$.
+:::
+
+## 13 · Mitad y mitad {#ej-13 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 13.** Considerar una partícula cuántica en un pozo infinito unidimensional. La misma está descripta por la función de onda normalizada $\Psi = C\{\Psi_1 + \Psi_2\}$ ($\Psi_n$ son las soluciones independientes del tiempo de la ecuación de Schrödinger del pozo infinito). Calcular el valor de la constante $C$ y escriba $\Psi(t)$. Calcular el valor medio de la energía en el estado $\Psi(t)$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{C = \dfrac1{\sqrt2}}$, $\Psi(x, t) = \dfrac1{\sqrt2}\left(\psi_1e^{-iE_1t/\hbar} + \psi_2e^{-iE_2t/\hbar}\right)$ y $\boxed{\langle E\rangle = \dfrac{E_1 + E_2}2 = \dfrac52E_1}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, págs. 18 y 19.
+
+**📘 Teoría:** [Unidad 6, Superposición](../../../Teoria/_book/capitulos/06-operadores.html#sec-superposicion).
+:::
+
+## 14 · Encontrar los coeficientes {#ej-14 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 14.** Se tiene una partícula cuántica en un pozo de potencial infinito unidimensional. La misma está representada por la autofunción $\psi(x) = a\,\psi_2(x) + b\,\psi_3(x)$, donde $\psi_n(x)$ es la $n$-ésima autofunción (independiente del tiempo) del pozo infinito. Sabiendo que el valor medio de la energía de la partícula en ese estado es $\langle E\rangle = 8{,}75\,E_1$, donde $E_1$ es la energía del estado fundamental del pozo infinito, calcule el valor de las constantes $a$ y $b$. ¿Es la energía de la partícula cuántica una cantidad observable "nítida"?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{a = 0{,}224}$ y $\boxed{b = 0{,}975}$. **No es nítida**: se mide $4E_1$ el 5 % de las veces y $9E_1$ el 95 %. (Y $\psi$ no es una autofunción, aunque el enunciado la llame así.)
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, pág. 20.
+
+**📘 Teoría:** [Unidad 6, ejemplo 1 (Encontrar los coeficientes)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-1-encontrar-los-coeficientes).
+:::
+
+## 15 · ¿Son compatibles estas mediciones? {#ej-15 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 15.** Se realiza una serie de mediciones de la cantidad de movimiento lineal de una partícula cuántica confinada en un pozo infinito unidimensional de ancho 1 nm. Se obtienen los siguientes valores (expresados en unidades de $10^{-26}$ kg m/s): 2,5; 3,4; 2,6; 4,7; 1,2; 8,2; 3,4; 2,8; 5,4; 6. ¿Es esto compatible con el principio de incertidumbre? Justificar.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\Delta p = 1{,}96\times10^{-26}$ kg m/s. Con $\Delta x$ a lo sumo 1 nm, $\Delta x\,\Delta p = 1{,}96\times10^{-35} < \dfrac\hbar2 = 5{,}27\times10^{-35}$ J s: **no es compatible**.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, pág. 21.
+
+**📘 Teoría:** [Unidad 6, ejemplo 9 (¿Son compatibles estas mediciones?)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-9-son-compatibles-estas-mediciones).
+:::
+
+## 16 · Escribir el estado a partir de mediciones {#ej-16 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 16.** Considere un objeto cuántico confinado a una distribución de energía potencial infinita unidimensional de ancho $L = \pi$ nm. Luego de una larga serie de mediciones de la energía del objeto cuántico se obtuvo en el 40 % de los casos $E_1 = 1$ eV, en el 35 % de los casos $E_2 = 25$ eV y en el 25 % de los casos $E_3 = 36$ eV.
+
+a) Escribir la función de onda $\Psi(x, t)$.
+
+b) Calcular el valor medio de la cantidad de movimiento del objeto cuántico en el estado $\Psi(x, t)$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Las energías son $n^2$ eV: $n = 1$, 5 y 6.
+
+a) $\boxed{\Psi = \sqrt{\dfrac2\pi}\left(\sqrt{0{,}4}\,\text{sen}\,x\,e^{-iE_1t/\hbar} + \sqrt{0{,}35}\,\text{sen}\,5x\,e^{-iE_2t/\hbar} + \sqrt{0{,}25}\,\text{sen}\,6x\,e^{-iE_3t/\hbar}\right)}$, con $x$ en nm.
+
+b) Oscila: $\boxed{\langle p\rangle = \hbar\left[0{,}138\,\text{sen}\dfrac{(E_3 - E_1)t}\hbar + 2{,}05\,\text{sen}\dfrac{(E_3 - E_2)t}\hbar\right]\ \text{nm}^{-1}}$. El cruce de $n = 1$ con $n = 5$ no aporta, porque los dos tienen la misma simetría. Su promedio en el tiempo es 0.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, págs. 22 y 23 (lo deja con exponenciales complejas; agrupadas dan los senos de acá).
+
+**📘 Teoría:** [Unidad 6, ejemplo 2 (Escribir el estado a partir de mediciones)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-2-escribir-el-estado-a-partir-de-mediciones).
+:::
+
+## 17 · Normalizar y dar probabilidades {#ej-17 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 17.** Un objeto cuántico de masa $m$ se encuentra en un pozo de potencial infinito de ancho $L$ (las paredes infinitas se encuentran en $x = 0$ y $x = L$). Se sabe que el estado del objeto cuántico está descripto por:
+
+$$
+\psi(x) = \frac1{\sqrt{10L}}\,\text{sen}\frac{\pi x}L + A\sqrt{\frac2L}\,\text{sen}\frac{2\pi x}L + \frac3{\sqrt{5L}}\,\text{sen}\frac{3\pi x}L
+$$
+
+donde cada sumando es una solución de estado estacionario de la ecuación de Schrödinger independiente del tiempo.
+
+a) Escribir la función de onda normalizada asociada al estado indicado.
+
+b) Si se hacen mediciones de la energía del objeto cuántico en el estado indicado, establecer qué valores de energía se miden y determinar la correspondiente probabilidad (se tiene que poder expresar en números).
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{\psi = \dfrac1{\sqrt{20}}\psi_1 + \dfrac1{\sqrt{20}}\psi_2 + \dfrac3{\sqrt{10}}\psi_3}$, o sea $A = 1/\sqrt{20}$.
+
+b) $E_1$ con 5 %, $4E_1$ con 5 % y $9E_1$ con 90 %.
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, págs. 24 y 25.
+
+**📘 Teoría:** [Unidad 6, ejemplo 3 (Normalizar y dar probabilidades)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-3-normalizar-y-dar-probabilidades).
+:::
+
+## 18 · El electrón que va y viene {#ej-18 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Guía de actividades Nº 6, adicional 18.** Un electrón se encuentra dentro de un pozo de potencial infinito centrado unidimensional de ancho $L = 1\times10^{-9}$ m. El estado cuántico del electrón está representado por $\Psi(x, t) = \dfrac1{\sqrt2}(\Psi_1 + \Psi_2)$, siendo $\Psi_1$ y $\Psi_2$ las funciones de onda (normalizadas) correspondientes al pozo de potencial infinito centrado unidimensional del estado base y el primer estado excitado.
+
+a) Encontrar el valor medio de la energía.
+
+b) Encontrar el período de oscilación del valor medio de la posición para el electrón dentro del pozo infinito en el estado indicado.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$E_1 = 0{,}376$ eV.
+
+a) $\langle E\rangle = \dfrac52E_1 = \boxed{0{,}94\ \text{eV}}$
+
+b) $T = \dfrac{h}{E_2 - E_1} = \boxed{3{,}7\times10^{-15}\ \text{s}}$
+
+**📂 Tu resolución:** `Segunda Parte/Guía 6.pdf`, pág. 26 (planteado, sin los números); `Finales.pdf`, págs. 87 y 88 (el mismo planteo, con $L = 3{,}48$ nm; ⚠️ al final escribe 44,4 s y son 44,4 fs).
+
+**📘 Teoría:** [Unidad 6, ejemplo 6 (El electrón que va y viene)](../../../Teoria/_book/capitulos/06-operadores.html#ejemplo-6-el-electrón-que-va-y-viene).
+:::
+
+## Del Serway, capítulo 41 {#serway .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 El único problema del libro que pide la guía: el 64.** El enunciado completo está en `LibroF4.pdf`, pág. 105.
+
+a) Encontrar la constante de normalización $A$ de $\psi = A\left[\text{sen}\dfrac{\pi x}L + 4\,\text{sen}\dfrac{2\pi x}L\right]$ en una caja de 0 a $L$.
+
+b) Para $\psi = A\cos\dfrac{\pi x}{2a} + B\,\text{sen}\dfrac{\pi x}a$ entre $-a$ y $a$, hallar la relación entre $A$ y $B$ que pide la normalización.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{A = \sqrt{\dfrac{2}{17L}}}$
+
+b) $\boxed{|A|^2 + |B|^2 = \dfrac1a}$
+
+Lo calculé yo: el libro no publica los pares.
+
+**📂 Tu resolución:** **no la encontré en el material**.
+:::

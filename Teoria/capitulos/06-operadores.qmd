@@ -1,0 +1,559 @@
+---
+title: "Operadores"
+subtitle: "Qué puede dar una medición, y con qué probabilidad"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import numpy as np
+import diagramas_u6 as D6
+```
+
+Al terminar esta unidad vas a poder:
+
+- escribir las seis demostraciones que toma la cátedra, sin memorizarlas a ciegas;
+- decir qué valores puede dar una medición, con qué probabilidad y cuál es el promedio;
+- calcular dispersiones $\Delta x$, $\Delta p$, $\Delta E$, y reconocer un observable **nítido**;
+- decidir si dos magnitudes se pueden conocer a la vez.
+
+```{python}
+#| label: fig-mapa-u6
+#| fig-cap: "El recorrido. En naranja, lo que se tomó."
+D6.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+Son puntos baratos: casi todo es una demostración corta que **ya sabés que te pueden pedir**.
+
+| Dónde | Qué | Puntos |
+|:--|:--|:-:|
+| **Electrónicos**, 10/07/2024 | autovalores de un hermítico son reales | 1,25 |
+| **Electrónicos**, 12/12/2024 | estados ligados no degenerados (está en la [unidad 5](05-schrodinger-1d.qmd#sec-no-degenerados)) | 1,5 |
+| Común, 14/02/2025 | ortogonalidad; autofunciones comunes ⇒ conmutan | 1,25 y 1,25 |
+| Común, 18/07/2025 | $\Delta A = 0$ ⇔ autoestado | 1,25 y 1,25 |
+| Común, 12/12/2024, tema 2 | un estado del pozo visto desde $\hat p$; superposición | 1,5 y 1,5 |
+| Comunes, 11/12/2023 y 16/12/2026 | ancho de un pozo a partir de $\Delta p$ | 2,5 |
+| Común, 18/07/2024 | $\Delta L_x\,\Delta L_y$ | 1,5 |
+
+Si tenés poco tiempo: [las demostraciones](#sec-hermiticos) y [la superposición](#sec-superposicion).
+:::
+
+**En el libro (Serway):** sección 41.1, para valores medios. Los operadores salen de las clases y de la guía 6.
+
+## Qué es un operador {#sec-operador}
+
+En la unidad 5 vimos que derivar la onda respecto de $x$ "saca" su momento. Esa es la idea general: **a cada magnitud física le corresponde un operador**, una cosa que se le hace a la función de onda.
+
+Un operador es un bloque: entra una función, sale otra. Se escribe con sombrero.
+
+| Magnitud (observable) | Operador | Qué hace |
+|:--|:--|:--|
+| Posición | $\hat x = x$ | multiplica por $x$ |
+| Momento | $\hat p_x = -i\hbar\,\dfrac{\partial}{\partial x}$ | deriva |
+| Energía cinética | $\hat K = \dfrac{\hat p^2}{2m} = -\dfrac{\hbar^2}{2m}\dfrac{\partial^2}{\partial x^2}$ | deriva dos veces |
+| Energía total (hamiltoniano) | $\hat H = -\dfrac{\hbar^2}{2m}\dfrac{\partial^2}{\partial x^2} + U(x)$ | |
+| Energía, por el tiempo | $\hat E = i\hbar\,\dfrac{\partial}{\partial t}$ | |
+| Momento angular en $z$ | $\hat L_z = -i\hbar\,\dfrac{\partial}{\partial\varphi}$ | deriva en el ángulo |
+
+La ecuación de Schrödinger, en este idioma, es $\hat H\psi = E\psi$.
+
+Los operadores de la cuántica son **lineales**: $\hat A(af + bg) = a\hat Af + b\hat Ag$, con $a$ y $b$ constantes. Es la misma linealidad de los sistemas LTI: la respuesta a una suma es la suma de las respuestas.
+
+**La masa no es un operador.** Es un parámetro, un número fijo. No hay "autovalores de masa" que salgan distintos al medir. *(Guía 6, adicional 11c.)*
+
+### Autofunciones y autovalores
+
+En general el operador cambia la forma de la función. Pero hay funciones especiales a las que solo las **multiplica por un número**:
+
+$$
+\boxed{\hat A\,\psi_n = a_n\,\psi_n}
+$$
+
+$\psi_n$ es una **autofunción** y $a_n$ su **autovalor**. Es lo mismo que autovectores y autovalores de una matriz.
+
+```{python}
+#| label: fig-autofuncion
+#| fig-cap: "A la izquierda, el operador devuelve la misma curva, más chica: es autofunción. A la derecha devuelve una constante, que no se parece a la parábola: no lo es."
+D6.autofuncion()
+```
+
+**Un ejemplo que se usa mucho:** $e^{ikx}$ es autofunción de $\hat p$.
+
+$$
+\hat p\,e^{ikx} = -i\hbar\,(ik)\,e^{ikx} = \hbar k\,e^{ikx} \quad\Longrightarrow\quad \text{autovalor } \hbar k
+$$
+
+### Las reglas de la medición
+
+Estas cuatro reglas son postulados. Todo el resto de la unidad sale de acá.
+
+1. El estado de la partícula es $\Psi$. Cada observable tiene un operador **lineal y hermítico**.
+2. Al medir $A$, **el resultado siempre es uno de los autovalores** $a_n$. Nunca otro número.
+3. Si $\Psi = \sum c_n\psi_n$, la probabilidad de obtener $a_n$ es $|c_n|^2$.
+4. **Después** de medir $a_n$, el estado queda en $\psi_n$. Si volvés a medir enseguida, da lo mismo.
+
+```{python}
+#| label: fig-medicion
+#| fig-cap: "Medir es una bifurcación. No se puede predecir el camino, solo la probabilidad de cada uno."
+D6.medicion()
+```
+
+## Operadores hermíticos: las demostraciones {#sec-hermiticos}
+
+### El producto interno
+
+Para escribir corto, se define
+
+$$
+\langle f, g\rangle = \int f^*g\,dx
+$$
+
+Es el producto escalar, pero con funciones. Dos funciones son **ortogonales** si da cero, y una está **normalizada** si $\langle f, f\rangle = 1$. Si se cumplen las dos cosas, son **ortonormales**. Los senos y cosenos de Fourier son el ejemplo que ya conocés.
+
+Dos propiedades: una constante sale **sin conjugar** del segundo lugar y **conjugada** del primero:
+
+$$
+\langle f, cg\rangle = c\,\langle f, g\rangle \qquad\qquad \langle cf, g\rangle = c^*\langle f, g\rangle
+$$
+
+### Qué es ser hermítico
+
+$\hat A$ es **hermítico** si se lo puede pasar de un lado al otro del producto interno:
+
+$$
+\boxed{\langle f, \hat Ag\rangle = \langle\hat Af, g\rangle} \qquad\text{es decir}\qquad \int f^*(\hat Ag)\,dx = \int(\hat Af)^*g\,dx
+$$
+
+Equivale a una matriz simétrica (si es real) o igual a su transpuesta conjugada (si es compleja).
+
+**Ejemplo: $\hat p$ es hermítico.** *(Guía 6, adicional 3.)* Integrá por partes:
+
+$$
+\int f^*\left(-i\hbar\frac{dg}{dx}\right)dx = \underbrace{-i\hbar\,f^*g\,\Big|_{-\infty}^{\infty}}_{0} + i\hbar\int\frac{df^*}{dx}\,g\,dx = \int\left(-i\hbar\frac{df}{dx}\right)^*g\,dx
+$$
+
+El término de borde es cero porque las funciones se anulan en el infinito. En el último paso, el $+i$ se hizo $-i$ al meterlo adentro del conjugado. Sin la $i$ no sería hermítico: por eso está.
+
+### Demostración 1: los autovalores son reales {#sec-demo-reales}
+
+*Final de **electrónicos** del 10/07/2024, ejercicio 3a (1,25 puntos).*
+
+**Por qué importa:** el resultado de una medición es un autovalor, y un instrumento no marca números complejos.
+
+Sea $\hat A\psi = a\psi$, con $\hat A$ hermítico. Calculá $\langle\psi, \hat A\psi\rangle$ de las dos maneras:
+
+- Con $\hat A$ a la derecha: $\langle\psi, \hat A\psi\rangle = \langle\psi, a\psi\rangle = a\,\langle\psi,\psi\rangle$.
+- Con $\hat A$ a la izquierda: $\langle\hat A\psi, \psi\rangle = \langle a\psi, \psi\rangle = a^*\langle\psi,\psi\rangle$.
+
+Como $\hat A$ es hermítico, son iguales:
+
+$$
+(a - a^*)\,\langle\psi,\psi\rangle = 0
+$$
+
+Y $\langle\psi,\psi\rangle = \int|\psi|^2dx \ne 0$, porque $\psi$ no es la función nula. Entonces
+
+$$
+\boxed{a = a^*} \quad\Longrightarrow\quad a\ \text{es real. ∎}
+$$
+
+### Demostración 2: autofunciones ortogonales {#sec-demo-ortogonales}
+
+*Final común del 14/02/2025, ejercicio 3a (1,25 puntos).* Las autofunciones de un hermítico con autovalores **distintos** son ortogonales.
+
+Sean $\hat A\psi_1 = a_1\psi_1$ y $\hat A\psi_2 = a_2\psi_2$, con $a_1 \ne a_2$. El mismo truco, ahora con dos funciones:
+
+- $\langle\psi_1, \hat A\psi_2\rangle = a_2\,\langle\psi_1,\psi_2\rangle$.
+- $\langle\hat A\psi_1, \psi_2\rangle = a_1^*\,\langle\psi_1,\psi_2\rangle = a_1\,\langle\psi_1,\psi_2\rangle$, porque $a_1$ es real (demostración 1).
+
+Son iguales por ser hermítico:
+
+$$
+(a_2 - a_1)\,\langle\psi_1,\psi_2\rangle = 0
+$$
+
+Como $a_1 \ne a_2$ por hipótesis, tiene que ser $\boxed{\langle\psi_1,\psi_2\rangle = 0}$. ∎
+
+### Demostración 3: $\Delta A = 0$ si y solo si es un autoestado {#sec-demo-nitido}
+
+*Final común del 18/07/2025, ejercicio 2 (1,25 cada mitad).*
+
+La dispersión es $\Delta A = \sqrt{\langle A^2\rangle - \langle A\rangle^2}$. Si vale cero, la medición da siempre lo mismo, y el observable se llama **nítido**. Si no, es **difuso**.
+
+**Ida: si $\hat A\psi = a\psi$, entonces $\Delta A = 0$.** Con $\psi$ normalizada:
+
+$$
+\langle A\rangle = \langle\psi, \hat A\psi\rangle = a \qquad\qquad \langle A^2\rangle = \langle\psi, \hat A(\hat A\psi)\rangle = a\,\langle\psi, \hat A\psi\rangle = a^2
+$$
+
+$$
+\Delta A = \sqrt{a^2 - a^2} = 0
+$$
+
+**Vuelta: si $\Delta A = 0$, entonces $\hat A\psi = a\psi$.**
+
+*Paso 1.* Como $\hat A$ es hermítico, pasá uno de los dos al otro lado: $\langle A^2\rangle = \langle\psi, \hat A\hat A\psi\rangle = \langle\hat A\psi, \hat A\psi\rangle$.
+
+*Paso 2.* La **desigualdad de Schwarz** dice que $|\langle f, g\rangle|^2 \le \langle f, f\rangle\,\langle g, g\rangle$, y que el **igual** vale solo si $f$ y $g$ son **proporcionales**. (Con vectores: el producto escalar iguala al producto de los módulos solo si son paralelos.)
+
+*Paso 3.* Tomá $f = \psi$ y $g = \hat A\psi$. Si $\Delta A = 0$, $\langle A\rangle^2 = \langle A^2\rangle$, es decir,
+
+$$
+\langle\psi, \hat A\psi\rangle^2 = \underbrace{\langle\psi,\psi\rangle}_{1}\,\langle\hat A\psi, \hat A\psi\rangle
+$$
+
+*Paso 4.* Es justo el caso del igual. Entonces $\hat A\psi$ y $\psi$ son proporcionales: $\boxed{\hat A\psi = a\,\psi}$. ∎
+
+::: {.callout-warning}
+### ⚠️ Ojo con la guía 6 resuelta
+**Qué dice:** en el ejercicio 6, que la propiedad "no vale para el otro lado", y la cuenta queda sin terminar. **Qué va:** **vale en los dos sentidos**, y la ida se tomó en el final del 18/07/2025. **Por qué se trabó:** le falta usar que $\hat A(a\psi) = a\,\hat A\psi$, por linealidad.
+:::
+
+### Demostración 4: autofunciones comunes ⇒ conmutan {#sec-demo-conmutan}
+
+El **conmutador** mide si importa el orden: $[\hat A, \hat B] = \hat A\hat B - \hat B\hat A$. Si da cero, los operadores **conmutan**.
+
+*Final común del 14/02/2025, ejercicio 3c (1,25 puntos).* $\hat A$ y $\hat B$ tienen un conjunto común y completo de autofunciones. Demostrá que conmutan.
+
+Para cada autofunción común, $\hat A\psi_n = a_n\psi_n$ y $\hat B\psi_n = b_n\psi_n$. Aplicá uno después del otro:
+
+$$
+\hat A\hat B\,\psi_n = \hat A(b_n\psi_n) = b_n\hat A\psi_n = b_na_n\psi_n
+$$
+
+$$
+\hat B\hat A\,\psi_n = \hat B(a_n\psi_n) = a_n\hat B\psi_n = a_nb_n\psi_n
+$$
+
+Los números sí conmutan, así que $(\hat A\hat B - \hat B\hat A)\psi_n = 0$ para **todas** las $\psi_n$.
+
+Falta un paso que muchos olvidan: hay que probarlo para cualquier función. Como el conjunto es **completo**, toda función se escribe $f = \sum c_n\psi_n$. Por linealidad, $[\hat A, \hat B]f = \sum c_n[\hat A, \hat B]\psi_n = 0$. Entonces $\boxed{[\hat A, \hat B] = 0}$. ∎
+
+El recíproco también vale: si conmutan, tienen un conjunto completo de autofunciones comunes. La cátedra lo acepta sin demostración.
+
+## Superposición {#sec-superposicion}
+
+### El estado general
+
+Las autofunciones de un operador forman un conjunto **completo**: cualquier estado es una combinación de ellas, igual que cualquier señal periódica es una serie de Fourier.
+
+$$
+\Psi = \sum_nc_n\psi_n
+$$
+
+¿Cómo se encuentra $c_n$? Proyectando, como un coeficiente de Fourier: $c_n = \langle\psi_n, \Psi\rangle$.
+
+### Demostración 5: las probabilidades suman 1
+
+*(Guía 6, adicional 9.)* Normalizá $\Psi$ y usá que las $\psi_n$ son ortonormales:
+
+$$
+1 = \langle\Psi,\Psi\rangle = \sum_m\sum_nc_m^*c_n\underbrace{\langle\psi_m,\psi_n\rangle}_{1\text{ si }m = n\text{, si no }0} = \sum_n|c_n|^2 \quad\Longrightarrow\quad \boxed{\sum_n|c_n|^2 = 1}
+$$
+
+### Demostración 6: el valor medio
+
+El **valor medio** es el promedio de muchas mediciones sobre sistemas idénticos: $\langle A\rangle = \langle\Psi, \hat A\Psi\rangle$. *(Guía 6, adicional 10.)*
+
+$$
+\langle A\rangle = \sum_m\sum_nc_m^*c_n\,\langle\psi_m, \hat A\psi_n\rangle = \sum_m\sum_nc_m^*c_n\,a_n\langle\psi_m,\psi_n\rangle
+$$
+
+$$
+\boxed{\langle A\rangle = \sum_n|c_n|^2a_n}
+$$
+
+Es un promedio pesado: cada resultado por su peso. Eso es lo que justifica llamar **probabilidad** a $|c_n|^2$.
+
+::: {.callout-important}
+### Receta: problemas de superposición
+1. Escribí el estado como $\sum c_n\psi_n$ con las $\psi_n$ **normalizadas**. Si los senos vienen con otro factor, sacá $\sqrt{2/L}$ de cada uno.
+2. Normalizá: $\sum|c_n|^2 = 1$.
+3. **Qué puede salir:** los autovalores de los $n$ que aparecen, y ninguno más.
+4. **Probabilidad:** $|c_n|^2$. El cuadrado, no el coeficiente.
+5. **Promedio:** $\sum|c_n|^2a_n$. **Dispersión:** $\sqrt{\langle A^2\rangle - \langle A\rangle^2}$.
+6. **Con el tiempo:** cada término lleva **su propia** exponencial $e^{-iE_nt/\hbar}$.
+:::
+
+### Ejemplo 1 · Encontrar los coeficientes {.unnumbered}
+
+*Guía 6, adicional 14.* En un pozo infinito, $\psi = a\psi_2 + b\psi_3$ y $\langle E\rangle = 8{,}75\,E_1$. Hallá $a$ y $b$. ¿Es nítida la energía?
+
+En el pozo, $E_n = n^2E_1$: los valores posibles son $4E_1$ y $9E_1$.
+
+$$
+a^2 + b^2 = 1 \qquad\qquad 4a^2 + 9b^2 = 8{,}75
+$$
+
+Restá cuatro veces la primera: $5b^2 = 4{,}75 \Rightarrow b^2 = 0{,}95$ y $a^2 = 0{,}05$. Tomándolos reales y positivos, $\boxed{a = 0{,}224,\ b = 0{,}975}$.
+
+```{python}
+#| label: fig-barras
+#| fig-cap: "Una medición da 4E₁ o 9E₁. El promedio está en el medio, en un valor que ninguna medición da jamás."
+D6.barras()
+```
+
+**No es nítida**: puede salir una u otra.
+
+### Ejemplo 2 · Escribir el estado a partir de mediciones {.unnumbered}
+
+*Guía 6, adicional 16a.* En un pozo infinito de ancho $L = \pi$ nm se midió muchas veces la energía: 1 eV (40 %), 25 eV (35 %) y 36 eV (25 %). Escribí $\Psi(x,t)$.
+
+**Paso 1. ¿Qué niveles son?** $E_n = n^2E_1$. Con $E_1 = 1$ eV: 25 es $n = 5$ y 36 es $n = 6$. No son 1, 2 y 3.
+
+**Paso 2. Coeficientes:** la raíz de la probabilidad.
+
+$$
+\Psi = \sqrt{0{,}4}\,\psi_1e^{-iE_1t/\hbar} + \sqrt{0{,}35}\,\psi_5e^{-iE_5t/\hbar} + \sqrt{0{,}25}\,\psi_6e^{-iE_6t/\hbar}
+$$
+
+con $\psi_n = \sqrt{\frac2\pi}\,\text{sen}(nx)$ y $x$ en nm.
+
+Las mediciones de energía no dicen nada sobre la **fase** de cada coeficiente. Los tomamos reales y positivos.
+
+Valor medio: $\langle E\rangle = 0{,}4\cdot1 + 0{,}35\cdot25 + 0{,}25\cdot36 = 18{,}15$ eV.
+
+### Ejemplo 3 · Normalizar y dar probabilidades {.unnumbered}
+
+*Guía 6, adicional 17.* En un pozo de 0 a $L$:
+
+$$
+\psi = \frac{1}{\sqrt{10L}}\,\text{sen}\frac{\pi x}{L} + A\sqrt{\frac2L}\,\text{sen}\frac{2\pi x}{L} + \frac{3}{\sqrt{5L}}\,\text{sen}\frac{3\pi x}{L}
+$$
+
+Sacá $\sqrt{2/L}$ en cada término. Primero: $\dfrac{1}{\sqrt{10L}} = c_1\sqrt{\dfrac2L} \Rightarrow c_1^2 = \dfrac{1}{20}$. Tercero: $c_3^2 = \dfrac95\cdot\dfrac12 = \dfrac{9}{10}$. Entonces $A^2 = 1 - \dfrac1{20} - \dfrac{18}{20} = \dfrac{1}{20}$.
+
+| Energía | $E_1$ | $4E_1$ | $9E_1$ |
+|:--|:-:|:-:|:-:|
+| Probabilidad | 5 % | 5 % | 90 % |
+
+### Ejemplo 4 · Un estado del pozo, mirado desde el momento {.unnumbered}
+
+*Final común del 12/12/2024 (tema 2), ejercicio 1a (1,5 puntos).* Un electrón en un pozo infinito de ancho $a$ está en un estado con cuatro semiondas y energía cinética 4 eV. Mostrá que es combinación de autofunciones de $\hat p_x$. Hallá los autovalores de $\hat H$ y $\hat p_x$, y sus probabilidades.
+
+**Paso 1. El estado.** Cuatro semiondas es $n = 4$: $\psi_4 = \sqrt{\dfrac2a}\,\text{sen}\,k_4x$, con $k_4 = 4\pi/a$.
+
+**Paso 2. Euler.**
+
+$$
+\psi_4 = \sqrt{\frac2a}\,\frac{e^{ik_4x} - e^{-ik_4x}}{2i} = \frac{1}{\sqrt2\,i}\underbrace{\frac{e^{ik_4x}}{\sqrt a}}_{\phi_+} - \frac{1}{\sqrt2\,i}\underbrace{\frac{e^{-ik_4x}}{\sqrt a}}_{\phi_-}
+$$
+
+$\phi_\pm$ están normalizadas en el ancho $a$ y son autofunciones de $\hat p$, con autovalores $\pm\hbar k_4$.
+
+**Paso 3. Números.** El autovalor de $\hat H$ es **4 eV**. El del momento, en módulo:
+
+$$
+pc = \sqrt{2mc^2K} = \sqrt{2\cdot511\,000\cdot4} = 2022\ \text{eV} \quad\Longrightarrow\quad \boxed{p = \pm2022\ \text{eV}/c}
+$$
+
+**Paso 4. Probabilidades.** $\left|\dfrac{1}{\sqrt2i}\right|^2 = \boxed{\dfrac12}$ cada una.
+
+**Lectura:** el estado estacionario es una onda que va y otra que vuelve. La energía es nítida; el momento, no.
+
+### Ejemplo 5 · Mostrar que no es un autoestado {.unnumbered}
+
+*El mismo final, ejercicio 1b (1,5 puntos).* $\Psi(x,0) = \frac{1}{\sqrt2}(\psi_1 + \psi_2)$. Demostrá que no es autoestado de la energía. ¿Qué significa físicamente?
+
+Aplicá $\hat H$:
+
+$$
+\hat H\Psi = \tfrac{1}{\sqrt2}(E_1\psi_1 + E_2\psi_2)
+$$
+
+Para que fuera $E\,\Psi$ haría falta $E_1 = E = E_2$, y son distintas. **No es autofunción.**
+
+**Significado:** la energía no está determinada. Una medición da $E_1$ o $E_2$, con 50 % cada una. El promedio es $\frac{E_1 + E_2}{2}$, y la dispersión:
+
+$$
+\Delta E = \sqrt{\frac{E_1^2 + E_2^2}{2} - \left(\frac{E_1 + E_2}{2}\right)^2} = \frac{E_2 - E_1}{2} \ne 0
+$$
+
+Con los datos de ese problema ($E_4 = 4$ eV): $E_1 = 0{,}25$, $E_2 = 1$ y $\Delta E = 0{,}375$ eV.
+
+### Ejemplo 6 · El electrón que va y viene {.unnumbered}
+
+*Guía 6, adicional 18.* Ese mismo estado, en un pozo centrado de $L = 1$ nm. Hallá $\langle E\rangle$ y el período con que oscila $\langle x\rangle$.
+
+**a)** $E_1 = 0{,}376$ eV y $E_2 = 4E_1$: $\langle E\rangle = \frac52E_1 = \boxed{0{,}94\ \text{eV}}$. No depende del tiempo: la energía media se conserva.
+
+**b)** Con el tiempo, cada término gira a su ritmo:
+
+$$
+|\Psi|^2 = \frac12\left[\psi_1^2 + \psi_2^2 + 2\psi_1\psi_2\cos\left(\frac{E_2 - E_1}{\hbar}t\right)\right]
+$$
+
+Al calcular $\langle x\rangle$, los dos primeros dan cero, porque son simétricos. Queda solo el cruzado, que oscila con $\omega = (E_2 - E_1)/\hbar$:
+
+$$
+T = \frac{2\pi}{\omega} = \frac{h}{E_2 - E_1} = \frac{4{,}14\times10^{-15}\ \text{eV·s}}{1{,}128\ \text{eV}} = \boxed{3{,}7\times10^{-15}\ \text{s}}
+$$
+
+```{python}
+#| label: fig-vaiven
+#| fig-cap: "Arriba, la densidad de probabilidad en cuatro instantes; la línea naranja es ⟨x⟩. Un solo estado estacionario no se mueve. La suma de dos, sí."
+D6.vaiven()
+```
+
+Es el batido de dos tonos. Y ese vaivén de carga es una pequeña antena con frecuencia $(E_2 - E_1)/h$: la del fotón que emite al pasar de un nivel al otro.
+
+## Valores medios y dispersiones {#sec-valores-medios}
+
+### En un estado cualquiera
+
+$$
+\langle x\rangle = \int x\,|\psi|^2dx \qquad \langle p\rangle = \int\psi^*(-i\hbar\psi')\,dx \qquad \langle p^2\rangle = \int\psi^*(-\hbar^2\psi'')\,dx
+$$
+
+En la posición, el operador solo multiplica y se puede juntar $\psi^*\psi$. En el momento **no**: primero se deriva $\psi$ y después se multiplica por $\psi^*$.
+
+### Ejemplo 7 · El pozo infinito y Heisenberg {.unnumbered}
+
+*Guía 6, adicional 12.* Para el estado fundamental del pozo entre 0 y $L$, hallá $\langle x\rangle$, $\langle p\rangle$, $\langle x^2\rangle$ y $\langle p^2\rangle$, y comprobá la incertidumbre.
+
+**Por simetría:** $\langle x\rangle = L/2$ y $\langle p\rangle = 0$, porque va y viene.
+
+**El momento.** Adentro del pozo toda la energía es cinética: $\hat p^2\psi_n = 2mE_n\psi_n$. Sin integrar:
+
+$$
+\langle p^2\rangle = 2mE_1 = \frac{\pi^2\hbar^2}{L^2} \quad\Longrightarrow\quad \Delta p = \frac{\pi\hbar}{L}
+$$
+
+**La posición.** $\langle x^2\rangle = \dfrac2L\displaystyle\int_0^Lx^2\,\text{sen}^2\frac{\pi x}{L}dx = L^2\left(\frac13 - \frac{1}{2\pi^2}\right)$, y
+
+$$
+\Delta x = L\sqrt{\frac13 - \frac{1}{2\pi^2} - \frac14} = 0{,}181\,L
+$$
+
+**El producto:** $\Delta x\,\Delta p = 0{,}181\cdot\pi\,\hbar = \boxed{0{,}57\,\hbar \ge 0{,}5\,\hbar}$ ✔
+
+```{python}
+#| echo: true
+from scipy.integrate import quad
+P = lambda x: 2 * np.sin(np.pi * x)**2                     # |psi|², con L = 1
+x1, x2 = (quad(lambda x: x**n * P(x), 0, 1)[0] for n in (1, 2))
+dx = np.sqrt(x2 - x1**2)
+print(f"<x> = {x1:.3f} L,  dx = {dx:.4f} L,  dx·dp = {dx * np.pi:.3f} hbar")
+```
+
+::: {.callout-warning}
+### ⚠️ Ojo con la guía 6 resuelta
+**Qué dice:** en el ejercicio 12, $\Delta x$ queda como una raíz con $\text{sen}(\pi L)$ y $\cos(\pi L)$, "muy feo". **Qué va:** $\Delta x = 0{,}181\,L$. **Por qué:** se perdió la $L$ adentro del seno al integrar (no se puede tomar el seno de una longitud), y no se restó $\langle x\rangle^2$.
+:::
+
+### Ejemplo 8 · El ancho del pozo a partir de $\Delta p$ {.unnumbered}
+
+*Finales comunes del 11/12/2023 y del 16/12/2026 (2,5 puntos).* Pozo infinito centrado de ancho $a$. La energía es $E = \left(\dfrac{3\pi\hbar}{a\sqrt{2m}}\right)^2$ y $\Delta p_x = 6{,}324\,\pi\times10^{-34}$ J·s/Å. Hallá $a$.
+
+**Paso 1. ¿Qué estado es?** $E_n = \dfrac{n^2\pi^2\hbar^2}{2ma^2} = \left(\dfrac{n\pi\hbar}{a\sqrt{2m}}\right)^2$. Comparando, $n = 3$.
+
+**Paso 2. $\langle p\rangle = 0$**, porque el pozo es simétrico: $\psi_3$ es par, su derivada es impar, y la integral del producto entre límites simétricos es cero.
+
+**Paso 3. $\langle p^2\rangle$.** Con $\psi_3 = \sqrt{2/a}\cos(3\pi x/a)$:
+
+$$
+\langle p^2\rangle = \frac2a\,\hbar^2\left(\frac{3\pi}{a}\right)^2\underbrace{\int_{-a/2}^{a/2}\cos^2\frac{3\pi x}{a}dx}_{a/2} = \left(\frac{3\pi\hbar}{a}\right)^2 \quad\Longrightarrow\quad \Delta p = \frac{3\pi\hbar}{a}
+$$
+
+**Paso 4.** $a = \dfrac{3\pi\hbar}{\Delta p} = \dfrac{3\cdot1{,}054\times10^{-34}}{6{,}324\times10^{-34}} = \boxed{0{,}5\ \text{Å}}$
+
+### Ejemplo 9 · ¿Son compatibles estas mediciones? {.unnumbered}
+
+*Guía 6, adicional 15.* En un pozo de 1 nm se midió el momento diez veces, en $10^{-26}$ kg·m/s: 2,5; 3,4; 2,6; 4,7; 1,2; 8,2; 3,4; 2,8; 5,4; 6. ¿Es compatible con la incertidumbre?
+
+Calculá la dispersión: $\langle p\rangle = 4{,}02$, $\Delta p = \sqrt{\langle p^2\rangle - \langle p\rangle^2} = 1{,}96$, en esas unidades. Lo más que puede valer $\Delta x$ es del orden del ancho, 1 nm:
+
+$$
+\Delta x\,\Delta p \approx 10^{-9}\cdot1{,}96\times10^{-26} = 1{,}96\times10^{-35}\ \text{J·s} \;<\; \frac\hbar2 = 5{,}3\times10^{-35}\ \text{J·s}
+$$
+
+**No es compatible.** Aun con el $\Delta x$ más grande posible no llega al mínimo. Otra pista: todos los valores son positivos, y una partícula encerrada va y viene.
+
+## Conmutadores: qué se puede saber junto {#sec-conmutadores}
+
+### El más famoso
+
+Aplicá $[\hat x, \hat p]$ a una función cualquiera $f$. **Siempre ponele algo a la derecha**, porque si no la derivada no tiene sobre qué actuar:
+
+$$
+[\hat x, \hat p]f = x(-i\hbar f') - (-i\hbar)(xf)' = -i\hbar xf' + i\hbar(f + xf') = i\hbar f
+$$
+
+$$
+\boxed{[\hat x, \hat p] = i\hbar}
+$$
+
+### La incertidumbre general
+
+Para dos observables cualesquiera (la cátedra da esta fórmula como dato):
+
+$$
+\boxed{\Delta A\,\Delta B \ge \frac12\left|\int\Psi^*[\hat A, \hat B]\Psi\,dx\right|}
+$$
+
+Con $\hat x$ y $\hat p$: $\Delta x\,\Delta p \ge \frac12|i\hbar|\int|\Psi|^2dx = \dfrac\hbar2$. **Ahí está Heisenberg.** *(Guía 6, adicional 8.)*
+
+| El conmutador | Quiere decir |
+|:--|:--|
+| es cero | comparten autofunciones: **se pueden conocer a la vez**, las dos nítidas |
+| no es cero | medir una arruina la otra |
+
+Ejemplos de la primera: $\hat x$ con $\hat p_y$; $\hat L^2$ con $\hat L_z$. De la segunda: $\hat x$ con $\hat p_x$; $\hat L_x$ con $\hat L_y$.
+
+### Ejemplo 10 · Las componentes del momento angular {.unnumbered}
+
+*Final común del 18/07/2024, ejercicio 2b (1,5 puntos).* Sabiendo que $[\hat L_x, \hat L_y] = i\hbar\hat L_z$, calculá $\Delta L_x\,\Delta L_y$. ¿Cómo se interpreta?
+
+$$
+\Delta L_x\,\Delta L_y \ge \frac12\left|\int\Psi^*(i\hbar\hat L_z\Psi)\,dV\right| = \frac\hbar2\,|\langle L_z\rangle|
+$$
+
+Si el átomo está en un estado con $L_z = m_l\hbar$, queda $\boxed{\Delta L_x\,\Delta L_y \ge \dfrac{|m_l|\hbar^2}{2}}$.
+
+**Interpretación:** si $\langle L_z\rangle \ne 0$, $L_x$ y $L_y$ **no pueden ser nítidas a la vez**. No se conoce la dirección del vector $\vec L$: a lo sumo, su módulo y **una** componente. (La nota del examen aclara que "interpretar no es enunciar el principio".) Vuelve en la [unidad 7](07-hidrogeno-y-spin.qmd).
+
+### Cargas en campos
+
+*Guía 6, adicional 4.* Para una carga $q$ en un campo eléctrico y magnético, se usan el potencial escalar $\phi$ y el vector $\vec A$ (con $\vec B = \nabla\times\vec A$), y se reemplaza $\hat{\vec p}$ por $\hat{\vec p} - q\vec A$:
+
+$$
+\hat H = \frac{(-i\hbar\nabla - q\vec A)^2}{2m} + q\phi
+$$
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**Operadores:** $\hat p = -i\hbar\,\partial_x$ · $\hat H = \hat p^2/2m + U$ · $\hat E = i\hbar\,\partial_t$ · $\hat L_z = -i\hbar\,\partial_\varphi$.
+
+**Autovalores:** $\hat A\psi_n = a_n\psi_n$. Una medición da siempre un $a_n$ y deja el estado en $\psi_n$.
+
+**Hermítico:** $\langle f, \hat Ag\rangle = \langle\hat Af, g\rangle$.
+
+**Truco de las demostraciones 1 y 2:** calcular $\langle\psi_1, \hat A\psi_2\rangle$ por los dos lados y restar.
+
+**Nítido:** $\Delta A = 0 \Leftrightarrow \hat A\psi = a\psi$. La ida es reemplazar; la vuelta es Schwarz.
+
+**Superposición:** $\Psi = \sum c_n\psi_ne^{-iE_nt/\hbar}$ · $\sum|c_n|^2 = 1$ · $P(a_n) = |c_n|^2$ · $\langle A\rangle = \sum|c_n|^2a_n$.
+
+**Dos niveles:** oscila con $T = h/(E_2 - E_1)$.
+
+**Pozo infinito:** $\langle p\rangle = 0$ · $\Delta p = n\pi\hbar/L$ · $\Delta x = L\sqrt{\frac{1}{12} - \frac{1}{2\pi^2n^2}}$.
+
+**Conmutadores:** $[\hat x, \hat p] = i\hbar$ · $[\hat L_x, \hat L_y] = i\hbar\hat L_z$ · $\Delta A\,\Delta B \ge \frac12|\langle[\hat A, \hat B]\rangle|$.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Tomar $c_n$ como probabilidad. Es $|c_n|^2$.
+- Decir que una medición puede dar $\langle E\rangle$. Da un autovalor.
+- Ponerle una sola exponencial del tiempo a una superposición.
+- En la demostración 1, no aclarar que $\langle\psi,\psi\rangle \ne 0$; en la 2, no usar que los autovalores son reales y distintos.
+- En la 4, probarlo para una autofunción y no para cualquier función.
+- Calcular un conmutador sin aplicarlo a una función.
+- Olvidar conjugar una constante cuando sale del primer lugar del producto interno.
+:::

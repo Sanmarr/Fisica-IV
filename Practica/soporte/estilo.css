@@ -1,0 +1,6 @@
+/* las figuras nunca más anchas que la columna */
+.cell-output-display img, figure img { max-width: 100%; height: auto; }
+/* ecuaciones largas: scroll horizontal en vez de cortarse */
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+/* salida del código */
+.cell-output-stdout pre { background: #f6f7f8; border-left: 3px solid #c2c2c2; padding: .6rem .9rem; }

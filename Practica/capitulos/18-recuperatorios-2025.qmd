@@ -1,0 +1,269 @@
+---
+title: "Recuperatorios · 2025"
+subtitle: "Tres exámenes: relatividad, fotones, ondas de materia, Bohr y potenciales"
+---
+
+No son finales, pero los escribe la misma cátedra con el mismo estilo, y casi no tienen nuclear. Sirven para los temas de la primera mitad. Los números del ejercicio son los del examen.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| **Recuperatorio plus integrador, 1.er cuatrimestre** | | |
+| [Recup. plus 1C · 1 · El pozo delta](#r8-1) | $R$ y $T$ con salto en la derivada | [Unidad 5, ejemplo 9 (El pozo delta)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-9-el-pozo-delta) |
+| [Recup. plus 1C · 2 · Continuidad y corriente en el escalón](#r8-2) | corriente de probabilidad | [Unidad 5, La corriente de probabilidad](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-corriente); [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon) |
+| [Recup. plus 1C · 3 · Frecuencia y longitud de onda](#r8-3) | De Broglie relativista | [Unidad 3, Una identidad que se tomó](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#una-identidad-que-se-tomó) |
+| [Recup. plus 1C · 4 · Dos verdadero o falso](#r8-4) | series de Bohr, umbral de pares | [Unidad 4, ejemplo 4 (¿Es de Brackett?)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-4-es-de-brackett); [Unidad 2, Cuánta energía hace falta](../../../Teoria/_book/capitulos/02-fotones.html#sec-umbral-par) |
+| **Recuperatorio plus, 2.º cuatrimestre** | | |
+| [Recup. plus 2C · 1 · Compton y después Bragg](#r10-1) | Compton, De Broglie y Bragg | [Unidad 3, ejemplo 3 (Compton y después Bragg)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-3-compton-y-después-bragg) |
+| [Recup. plus 2C · 2 · Umbral de pares en dos sistemas](#r10-2) | umbral, Doppler | [Unidad 2, ejemplo 8 (El de recuperatorio: dos sistemas)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-8-el-de-recuperatorio-dos-sistemas) |
+| [Recup. plus 2C · 3 · Velocidad a partir de Δx](#r10-3) | incertidumbre y relatividad | [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre); [Unidad 3, Pasar la incertidumbre de una magnitud a otra](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#pasar-la-incertidumbre-de-una-magnitud-a-otra) |
+| [Recup. plus 2C · 4 · La fuerza relativista](#r10-4) | demostración | [Unidad 1, Fuerza: por qué ya no es $ma$](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-fuerza) |
+| **Recuperatorio integrador, 2.º cuatrimestre** | | |
+| [Recup. 2C · 2 · Un selector de neutrones](#r24-2) | De Broglie, difracción | [Unidad 3, ejemplo 5 (Un selector de neutrones)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-5-un-selector-de-neutrones) |
+| [Recup. 2C · 3 · Thomson con electrones relativistas](#r24-3) | selector de velocidades, giro en $B$ | [Unidad 1, En un campo magnético](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#en-un-campo-magnético); [Unidad 1, ejemplo 3 (Electrón que gira)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-3-electrón-que-gira); [Unidad 3, La hipótesis de De Broglie](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-de-broglie) |
+| [Recup. 2C · 4 · El choque elástico de Franck y Hertz](#r24-4) | choque elástico | [Unidad 4, ejemplo 6 (El choque elástico, en números)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-6-el-choque-elástico-en-números) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## Recup. plus 1C · 1 · El pozo delta {#r8-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio plus examen integrador 2025, ejercicio 1 (2,5 puntos). Es el adicional 13 de la guía 5.** La distribución de energía potencial de la figura se la conoce con el nombre de "pozo delta". Se define $U = S/L$ donde $S$ es la llamada intensidad del pozo y $L$ el ancho. El efecto de un pozo delta es introducir una discontinuidad en la pendiente de la autofunción del hamiltoniano en el punto donde se localiza el pozo ($x = 0$), aunque la autofunción sigue siendo continua en ese punto. Considerar que para esta situación se cumple:
+
+$$
+\left.\frac{d\psi}{dx}\right|_{0^+} - \left.\frac{d\psi}{dx}\right|_{0^-} = -\frac{2mS}{\hbar^2}\,\psi(0)
+$$
+
+donde $m$ es la masa del objeto cuántico. Un objeto cuántico se mueve en esta distribución de energía potencial desde la izquierda con una energía $E$ positiva. Calcular los coeficientes de reflexión y transmisión en $x = 0$.
+
+![El pozo delta (figura de la guía 5 de la cátedra).](../soporte/img/g5-13.png){#fig-delta width=45%}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$\boxed{R = \dfrac{1}{1 + \dfrac{2\hbar^2E}{mS^2}}}$ y $\boxed{T = 1 - R = \dfrac{1}{1 + \dfrac{mS^2}{2\hbar^2E}}}$
+
+**📂 Tu resolución:** `finales-electronicos/finales/8. Recuperatorio Plus Integrador 1C.pdf`, pág. 2; `Segunda Parte/Guía 5.pdf`, págs. 39 y 40.
+
+**📘 Teoría:** [Unidad 5, ejemplo 9 (El pozo delta)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-9-el-pozo-delta).
+:::
+
+## Recup. plus 1C · 2 · Continuidad y corriente en el escalón {#r8-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio plus examen integrador 2025, ejercicio 2 (3 puntos).**
+
+a) *(1 punto)* Obtener la ecuación de continuidad unidimensional de la Mecánica Cuántica Ondulatoria.
+
+b) *(2 puntos)* Se tiene una región del eje $x$ donde la energía potencial es de la forma: $U(x) = 0$ para todo $x < 0$ y $U(x) = U_0$ para todo $x > 0$. Considerar que un objeto cuántico de masa $m$ se mueve en esa región desde menos infinito hacia el origen con una energía $E$ mayor que $U_0$. Calcular la densidad de corriente de probabilidad en la región entre menos infinito y cero. ¿Cómo se puede interpretar el resultado?
+
+*Nota:* el resultado debe quedar expresado en términos de una sola constante (sin determinar), $\hbar$, $m$ y los números de onda asociados al objeto cuántico.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\dfrac{\partial P}{\partial t} + \dfrac{\partial j}{\partial x} = 0$, con $j = \dfrac{\hbar}{2mi}\left(\Psi^*\dfrac{\partial\Psi}{\partial x} - \Psi\dfrac{\partial\Psi^*}{\partial x}\right)$.
+
+b) $j = \dfrac{\hbar k_1}{m}\left(|A|^2 - |B|^2\right) = \boxed{\dfrac{\hbar k_1}{m}|A|^2\,\dfrac{4k_1k_2}{(k_1 + k_2)^2}}$. Es la incidente menos la reflejada, no depende de $x$ y vale lo mismo que la transmitida.
+
+**📂 Tu resolución:** `finales-electronicos/finales/8. Recuperatorio Plus Integrador 1C.pdf`, pág. 3 (b); `more/…183017Z/1C 2024/2da Fecha/Resolución finaljulio 2 - 2024 1C.pdf`, pág. 4 (a); `Segunda Parte/Guía 5.pdf`, págs. 41 y 42.
+
+**📘 Teoría:** [Unidad 5, La corriente de probabilidad](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-corriente); [Unidad 5, El escalón](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#sec-escalon).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con las corrientes parciales
+En la resolución escribe $|j_{inc}| = \hbar k_1 m|A|^2$. La masa va **dividiendo**: $\hbar k_1|A|^2/m$. En el resultado final está bien.
+:::
+
+## Recup. plus 1C · 3 · Frecuencia y longitud de onda {#r8-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio plus examen integrador 2025, ejercicio 3 (2 puntos).**
+
+a) *(1,25 puntos)* Demostrar que la frecuencia $f$ y la longitud de onda $\lambda$ de un objeto cuántico, que realiza un movimiento libre, están relacionadas mediante la expresión:
+
+$$
+\left(\frac fc\right)^2 = \frac1{\lambda^2} + \frac1{\lambda_C^2}
+$$
+
+donde $\lambda_C$ es la longitud de onda Compton del objeto cuántico. *Nota:* la necesidad de utilizar razonamientos relativistas o no forma parte del análisis del problema.
+
+b) *(0,75 puntos)* ¿Será posible alguna vez para un objeto cuántico de masa diferente de cero tener la misma longitud de onda y la misma frecuencia que un fotón? Justificar claramente la respuesta.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) Sale de $E^2 = (pc)^2 + (mc^2)^2$ con $E = hf$, $p = h/\lambda$ y $mc = h/\lambda_C$, dividiendo por $(hc)^2$.
+
+b) **No.** El fotón cumple $f/c = 1/\lambda$, y eso pide $1/\lambda_C = 0$, o sea $m = 0$.
+
+**📂 Tu resolución:** `finales-electronicos/finales/8. Recuperatorio Plus Integrador 1C.pdf`, pág. 4; `Primera Parte/Exámenes.pdf`, pág. 82; `Primera Parte/Guía 3.pdf`, pág. 45.
+
+**📘 Teoría:** [Unidad 3, Una identidad que se tomó](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#una-identidad-que-se-tomó).
+:::
+
+## Recup. plus 1C · 4 · Dos verdadero o falso {#r8-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio plus examen integrador 2025, ejercicio 4 (2,5 puntos).**
+
+a) *(1 punto)* Indicar si el siguiente enunciado es verdadero o falso: cuando un átomo de hidrógeno espontáneamente pasa del estado de energía −0,544 eV al estado de energía −1,51 eV el fotón emitido corresponde a la segunda línea de la serie de Brackett. (No tener en cuenta ni la corrección por masa reducida ni la corrección por energía cinética de retroceso.) Justificar la respuesta.
+
+b) *(1,5 puntos)* Indicar si el siguiente enunciado es verdadero o falso: un fotón tiene la energía umbral para producir un par electrón-positrón al interaccionar con un núcleo (muy masivo) en el sistema del laboratorio. Entonces el fotón también tiene energía suficiente para producir un par electrón-positrón al interaccionar con un protón libre en el sistema del laboratorio. Justificar la respuesta.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) **Falso.** Es $n = 5 \to 3$: segunda línea de **Paschen**. La segunda de Brackett es $6 \to 4$.
+
+b) **Falso.** El umbral es $hf = 2mc^2\left(1 + \dfrac mM\right)$. El protón es más liviano que el núcleo, se lleva más energía al retroceder y el umbral es un poco mayor.
+
+**📂 Tu resolución:** `finales-electronicos/finales/8. Recuperatorio Plus Integrador 1C.pdf`, pág. 5.
+
+**📘 Teoría:** [Unidad 4, ejemplo 4 (¿Es de Brackett?)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-4-es-de-brackett); [Unidad 2, Cuánta energía hace falta](../../../Teoria/_book/capitulos/02-fotones.html#sec-umbral-par).
+:::
+
+## Recup. plus 2C · 1 · Compton y después Bragg {#r10-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio examen integrador plus, 2.º cuatrimestre 2025, ejercicio 1 (2,5 puntos).** En un experimento de Compton se detectan el fotón y el electrón dispersados. Los ángulos medidos respecto de la dirección del fotón incidente son de 14,74° para el fotón y de 82,08° para el electrón. El electrón dispersado se utiliza luego en un experimento de Davisson-Germer con un cristal de níquel. Se sabe que el cristal de níquel está dispuesto de tal manera que la superficie del cristal es perpendicular a la dirección del electrón dispersado en el experimento de Compton y que tal superficie constituye un plano principal de Bragg. También se sabe que la reflexión de los electrones que produce máximos de interferencia no corresponde a un plano principal y la distancia interplanar es de 0,091 nm. ¿A qué ángulo, respecto del plano de Bragg del cristal de níquel, se espera encontrar el máximo de interferencia?
+
+*Nota:* no es necesario demostrar ninguna fórmula que pudiera ser usada en la resolución del problema; despreciar los efectos de refracción en el cristal de níquel.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+El fotón incidente trae 38,6 keV y el electrón sale con $K = 96$ eV, o sea $\lambda = 1{,}25$ Å. Con Bragg, $\boxed{\theta = 43{,}5°}$.
+
+**📂 Tu resolución:** `finales-electronicos/finales/10. Recuperatorio.pdf`, pág. 2; `Primera Parte/Exámenes.pdf`, págs. 101 y 102 (43,16°); `Primera Parte/Exámenes.pdf`, págs. 121 y 122 (⚠️ 37,77°, por redondeo).
+
+**📘 Teoría:** [Unidad 3, ejemplo 3 (Compton y después Bragg)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-3-compton-y-después-bragg).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con el resultado del PDF
+**Qué dice:** 41,67°. **Qué va:** 43,5°. **Por qué:** redondea $\lambda' - \lambda$ a $8\times10^{-14}$ m, con una sola cifra. La diferencia es chica y el error se amplifica. El planteo está bien.
+:::
+
+## Recup. plus 2C · 2 · Umbral de pares en dos sistemas {#r10-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio examen integrador plus, 2.º cuatrimestre 2025, ejercicio 2 (3 puntos). Es el adicional 14 de la guía 2.** Un fotón gamma puede crear un par electrón-positrón en la vecindad de un electrón. Calcular la energía del fotón en condición umbral en el sistema del laboratorio y en el CM. ¿Cómo se relacionan esas dos energías? Justificar analíticamente.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Laboratorio: $\boxed{4mc^2}$. Centro de masa: $\boxed{\tfrac43mc^2}$. Las une el **Doppler** relativista con $v = 0{,}8c$: $\sqrt{\dfrac{1 + 0{,}8}{1 - 0{,}8}} = 3$.
+
+**📂 Tu resolución:** `finales-electronicos/finales/10. Recuperatorio.pdf`, pág. 3; `Primera Parte/Exámenes.pdf`, pág. 51 (una variante); `Primera Parte/Guía 2.pdf`, págs. 21 a 25, 49 y 50.
+
+**📘 Teoría:** [Unidad 2, ejemplo 8 (El de recuperatorio: dos sistemas)](../../../Teoria/_book/capitulos/02-fotones.html#ejemplo-8-el-de-recuperatorio-dos-sistemas).
+:::
+
+## Recup. plus 2C · 3 · Velocidad a partir de Δx {#r10-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio examen integrador plus, 2.º cuatrimestre 2025, ejercicio 3 (2 puntos).** Calcular la velocidad de un electrón libre, para el cual la incertidumbre mínima en la posición es $1{,}5\times10^{-13}$ m. Considerar que $\Delta E \approx E$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+La resolución toma $p \approx E/c$, con lo que $\Delta p \approx E/c = \gamma mc$. De $\Delta x\,\Delta p = \hbar/2$ sale $\gamma = 1{,}29$ y $\boxed{u \approx 0{,}63c}$.
+
+**📂 Tu resolución:** `finales-electronicos/finales/10. Recuperatorio.pdf`, pág. 4; `Primera Parte/Exámenes.pdf`, pág. 74; `Primera Parte/Exámenes.pdf`, pág. 122; `Segunda Parte/Guía 5.pdf`, pág. 44.
+
+**📘 Teoría:** [Unidad 3, El principio de incertidumbre](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-incertidumbre); [Unidad 3, Pasar la incertidumbre de una magnitud a otra](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#pasar-la-incertidumbre-de-una-magnitud-a-otra).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con este ejercicio: el resultado depende de la aproximación
+La resolución desprecia la energía en reposo para escribir $p = E/c$, pero después obtiene $\gamma = 1{,}29$, donde la energía en reposo **es casi todo**. No es consistente.
+
+- Si en cambio tomás $\Delta p \approx p = \gamma mu$, da $\gamma\beta = 1{,}29$ y $u = 0{,}79c$.
+- Si derivás exacto, $\Delta p = \Delta E/u$, con $\Delta E = E$ no hay solución.
+
+No tengo la resolución de la cátedra para este. En el examen, dejá escrita la aproximación que uses. Es una buena pregunta para una clase de consulta.
+:::
+
+## Recup. plus 2C · 4 · La fuerza relativista {#r10-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio examen integrador plus, 2.º cuatrimestre 2025, ejercicio 4 (2,5 puntos). Es el adicional 2 de la guía 1.** Demostrar que:
+
+$$
+\vec F = \frac{\vec F\cdot\vec u}{c^2}\,\vec u + \frac{m}{\sqrt{1 - \frac{u^2}{c^2}}}\,\frac{d\vec u}{dt} = \frac{\vec F\cdot\vec u}{c^2}\,\vec u + \frac{m}{\sqrt{1 - \frac{u^2}{c^2}}}\,\vec a
+$$
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Se deriva $\vec p = \gamma m\vec u$ como producto. El término con $d\gamma/dt$ se reemplaza usando la potencia: $\vec F\cdot\vec u = \dfrac{dK}{dt} = mc^2\dfrac{d\gamma}{dt}$.
+
+**📂 Tu resolución:** `finales-electronicos/finales/10. Recuperatorio.pdf`, pág. 5; `Primera Parte/Guía de actividades Nº 1.pdf`, págs. 1 y 2; `Primera Parte/Exámenes.pdf`, pág. 111.
+
+**📘 Teoría:** [Unidad 1, Fuerza: por qué ya no es $ma$](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#sec-fuerza).
+:::
+
+::: {.callout-note collapse="true"}
+### Recuperatorio integrador, 2.º cuatrimestre: qué quedó afuera y qué se repite
+El 1 es el mismo de la [segunda fecha de diciembre de 2023](14-comunes-2021-2023.qmd#f2312b-1).
+:::
+
+## Recup. 2C · 2 · Un selector de neutrones {#r24-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio examen integrador 2025, 2.º cuatrimestre, ejercicio 2 (2,5 puntos).** El dispositivo esquematizado en la figura es un selector mecánico de velocidades. Consiste en dos discos paralelos, separados en una distancia de 0,5 m, y unidos a un eje concéntrico transversal, que gira con velocidad angular constante $\omega = 1393{,}77$ rad/s. Ambos discos tienen en su borde una pequeñísima ranura radial. El ángulo entre la ranura del disco A y la del disco B es de 10° (ver figura). Sobre el disco A incide un haz de neutrones ($m = 1{,}674\times10^{-27}$ kg) con velocidades paralelas al eje de rotación, pero de distintas rapideces entre sí. Suponga que el dispositivo tiene dos tipos de discos intercambiables. Un par de discos tienen ranuras de 1 μm de ancho, y en el otro par el ancho de las mismas es 30 Å. Si se desea obtener a la salida del dispositivo un haz de neutrones monoenergéticos (lo más monoenergético que permita el selector de velocidades), ¿cuál de los dos juegos de discos elegiría? ¿Qué fenómeno físico está presente en este experimento? Justificar analíticamente su respuesta.
+
+*Nota:* las velocidades involucradas en el experimento permiten emplear la aproximación no relativista.
+
+![El selector (figura del examen).](../soporte/img/r24-2.png){#fig-selector width=60%}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+$v = 3993$ m/s y $\lambda = 0{,}99$ Å. Conviene la ranura de $\boxed{1\ \mu\text{m}}$, diez mil veces mayor que $\lambda$: casi no difracta. Con 30 Å la **difracción** abre el haz unos 2° y arruina la selección.
+
+**📂 Tu resolución:** `finales-electronicos/finales/PHOTO-2026-02-05-14-27-24.pdf`, pág. 3; `Primera Parte/Exámenes.pdf`, pág. 80; `Primera Parte/Exámenes.pdf`, pág. 114.
+
+**📘 Teoría:** [Unidad 3, ejemplo 5 (Un selector de neutrones)](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#ejemplo-5-un-selector-de-neutrones).
+:::
+
+## Recup. 2C · 3 · Thomson con electrones relativistas {#r24-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio examen integrador 2025, 2.º cuatrimestre, ejercicio 3 (2,5 puntos).** G. Neumann fue uno de los primeros en realizar un experimento tipo Thomson con **electrones relativistas**. El aparato utilizado por Neumann, que se muestra en la figura, utiliza una fuente radiactiva de radio para conseguir tener disponibles electrones de alta velocidad. El campo de inducción magnética $\vec B$ está dispuesto para actuar sobre los electrones a lo largo de toda su trayectoria, desde la fuente radiactiva hasta el detector. En la región entre placas los campos eléctricos $\vec E$ y de inducción magnética $\vec B$ actúan combinados formando un selector de velocidades. En la región fuera de las placas, de longitud $l$, sólo actúa el campo de inducción magnética $\vec B$.
+
+a) Si $d = 2{,}51\times10^{-4}$ m, $B = 0{,}0177$ T, $l = 0{,}0247$ m y $V = 1060$ V, calcular el menor valor de $y$.
+
+b) ¿Se podrían interpretar los resultados obtenidos utilizando el comportamiento como onda de estos electrones? Justificar la respuesta analíticamente.
+
+![El aparato de Neumann (figura del examen).](../soporte/img/r24-3.png){#fig-neumann width=75%}
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $u = \dfrac{V}{dB} = 0{,}795c$ y $r = \dfrac{\gamma mu}{eB} = 12{,}7$ cm. Entonces $y = r - \sqrt{r^2 - l^2} = \boxed{2{,}43\ \text{mm}}$.
+
+b) No. $\lambda = h/p = 0{,}0185$ Å, cien millones de veces menor que $d$: no hay difracción y se comportan como **partículas**.
+
+**📂 Tu resolución:** `finales-electronicos/finales/PHOTO-2026-02-05-14-27-24.pdf`, pág. 4; `Primera Parte/Exámenes.pdf`, pág. 61.
+
+**📘 Teoría:** [Unidad 1, En un campo magnético](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#en-un-campo-magnético); [Unidad 1, ejemplo 3 (Electrón que gira)](../../../Teoria/_book/capitulos/01-dinamica-relativista.html#ejemplo-3-electrón-que-gira); [Unidad 3, La hipótesis de De Broglie](../../../Teoria/_book/capitulos/03-ondas-de-materia.html#sec-de-broglie).
+:::
+
+## Recup. 2C · 4 · El choque elástico de Franck y Hertz {#r24-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Recuperatorio examen integrador 2025, 2.º cuatrimestre, ejercicio 4 (2,5 puntos).** Un electrón con una energía cinética inicial $K_i$ realiza un choque elástico contra un átomo de mercurio (en estado base) en reposo. Luego del choque el electrón invierte su sentido. Demostrar que el cociente $(\Delta K/K_i) \approx 4m_e/M$, donde $\Delta K$ es la variación de energía cinética del electrón, $m_e$ es la masa del electrón y $M$ es la masa del átomo de mercurio. ¿El átomo de mercurio se excitó? Justificar la respuesta.
+
+*Nota:* las estimaciones realizadas deben ser debidamente justificadas.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+De conservar $p$ y $K$: $\dfrac{\Delta K}{K_i} = \dfrac{4m_eM}{(M + m_e)^2} \approx \boxed{\dfrac{4m_e}{M}} \approx 10^{-5}$, porque $m_e \ll M$. **No se excitó**: en un choque elástico la energía interna no cambia.
+
+**📂 Tu resolución:** `finales-electronicos/finales/PHOTO-2026-02-05-14-27-24.pdf`, pág. 5; `Segunda Parte/Guía 5.pdf`, pág. 43.
+
+**📘 Teoría:** [Unidad 4, ejemplo 6 (El choque elástico, en números)](../../../Teoria/_book/capitulos/04-bohr-y-rayos-x.html#ejemplo-6-el-choque-elástico-en-números).
+:::

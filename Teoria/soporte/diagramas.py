@@ -232,3 +232,22 @@ def circuito_rc():
     c.cable((1.5, 0), (1.5, -0.2))
     c.gnd(1.5, -0.2)
     return _fin()
+
+
+def recorrido(filas, w=3.2, sep=0.55, tam=0.66):
+    """Mapa de un capítulo en varias filas. Cada paso es (título, texto, se_tomó)."""
+    n = max(len(f) for f in filas)
+    alto = 1.7
+    c = Lienzo((-0.1, n * w + (n - 1) * sep + 0.1), (-alto * (len(filas) - 1) - 0.7, 0.7), tam)
+    for i, fila in enumerate(filas):
+        y = -alto * i
+        for k, (t, s, toma) in enumerate(fila):
+            x = w / 2 + k * (w + sep)
+            bloque(c, x, y, w, 1.1, t, s, NARANJA_SUAVE if toma else AZUL_SUAVE, NARANJA if toma else AZUL)
+            if k < len(fila) - 1:
+                c.flecha((x + w / 2, y), (x + w / 2 + sep, y))
+        if i < len(filas) - 1:
+            xf = w / 2 + (len(fila) - 1) * (w + sep)
+            c.cable((xf, y - 0.55), (xf, y - 0.85), (w / 2, y - 0.85))
+            c.flecha((w / 2, y - 0.85), (w / 2, y - 1.15))
+    return _fin()

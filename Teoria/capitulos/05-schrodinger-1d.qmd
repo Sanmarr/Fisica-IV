@@ -1,0 +1,862 @@
+---
+title: "Schrödinger en 1D"
+subtitle: "Siempre el mismo método: una onda por región y empalmar"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import numpy as np
+import diagramas_u5 as D5
+```
+
+Al terminar esta unidad vas a poder:
+
+- mirar un dibujo de $U(x)$ y escribir la forma de $\psi$ en cada región, sin resolver nada;
+- encontrar los niveles de un pozo, o la **ecuación trascendente** que los da;
+- calcular qué fracción de un haz rebota en un escalón o atraviesa una barrera;
+- deducir la ecuación de continuidad y la corriente de probabilidad;
+- demostrar que los estados ligados en 1D no son degenerados.
+
+```{python}
+#| label: fig-mapa-u5
+#| fig-cap: "El recorrido. En naranja, lo que se tomó en finales o recuperatorios."
+D5.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+**Es la unidad más importante para tu final.** Un potencial en 1D apareció en los tres finales de electrónicos.
+
+| Dónde | Qué | Puntos |
+|:--|:--|:-:|
+| **Electrónicos**, 10/07/2024 | escalón, hallar $E$ sabiendo $R$ | 2,5 |
+| **Electrónicos**, 12/12/2024 | Davisson-Germer como escalón, corriente reflejada | 3 |
+| **Electrónicos**, 12/12/2024 | estados ligados no degenerados | 1,5 |
+| **Electrónicos**, 10/12/2026 | pozo infinito con barrera al medio, $E > U_0$ | 2,5 |
+| Comunes, 07/07 y 10/12/2026 | lo mismo, con $E < U_0$ | 2,5 |
+| Común, 12/12/2025 | pozo infinito con un escalón adentro; no degeneración | 2 y 1 |
+| Común, 18/07/2025 | pozo con una pared finita, y normalizar | 2,5 |
+| Común, 18/07/2024 | dibujar un potencial según su espectro; continuidad y $J$ | 1,25 y 1,25 |
+| Comunes, 11/07/2025, 07/07 y 16/12/2026 | caja en 2D o 3D | 2,5 |
+| Común, dic. 2024, 2.ª fecha | te dan $\psi$ y $U$, hallar $E$ | 2,5 |
+| Recuperatorio plus de 2025 | pozo delta; $J$ en un escalón | 2,5 y 2 |
+
+La nota de casi todos dice que **no se pueden usar fórmulas sin justificarlas**. Por eso acá está cada deducción.
+
+Si tenés poco tiempo: [el método](#sec-metodo), [trascendentes](#sec-trascendentes) y [escalón](#sec-escalon).
+:::
+
+**En el libro (Serway):** secciones 41.1 a 41.6.
+
+## La ecuación {#sec-ecuacion}
+
+### Qué es la función de onda
+
+En la unidad 3 dijimos que la materia se propaga como una onda, pero no **qué** ondula. Lo que ondula es la **función de onda** $\Psi(x,t)$. Es un número complejo y no se puede medir. Lo que sí tiene significado es su módulo al cuadrado (Born):
+
+$$
+\boxed{P(x,t) = |\Psi(x,t)|^2 = \Psi^*\Psi}
+$$
+
+es la **densidad de probabilidad**. La probabilidad de encontrar la partícula entre $a$ y $b$ es $\int_a^b|\Psi|^2dx$.
+
+Como en algún lado tiene que estar, la probabilidad total es 1. Eso es **normalizar**:
+
+$$
+\int_{-\infty}^{\infty}|\Psi|^2dx = 1
+$$
+
+### De dónde sale la ecuación
+
+No se demuestra: es un postulado, como las leyes de Newton. Pero se puede ver por qué tiene esa forma.
+
+Una partícula libre con $p$ y $E$ definidos es una onda plana. Con $p = \hbar k$ y $E = \hbar\omega$:
+
+$$
+\Psi = A\,e^{i(kx - \omega t)} = A\,e^{\frac i\hbar(px - Et)}
+$$
+
+Derivá:
+
+$$
+-i\hbar\frac{\partial\Psi}{\partial x} = p\,\Psi \qquad\qquad i\hbar\frac{\partial\Psi}{\partial t} = E\,\Psi
+$$
+
+Derivar respecto de $x$ "saca" el momento, y respecto de $t$, la energía. Como $E = \dfrac{p^2}{2m} + U$, reemplazando $p^2$ por derivar dos veces:
+
+$$
+\boxed{-\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2} + U(x)\Psi = i\hbar\frac{\partial\Psi}{\partial t}}
+$$
+
+Es la **ecuación de Schrödinger dependiente del tiempo**. No es relativista, porque usa $K = p^2/2m$.
+
+### Sacarse de encima el tiempo
+
+Si $U$ no depende de $t$, se puede proponer $\Psi(x,t) = \psi(x)\,\phi(t)$. Reemplazá y dividí por $\psi\phi$:
+
+$$
+\underbrace{-\frac{\hbar^2}{2m}\frac{\psi''}{\psi} + U(x)}_{\text{solo depende de }x} = \underbrace{i\hbar\frac{1}{\phi}\frac{d\phi}{dt}}_{\text{solo depende de }t}
+$$
+
+La izquierda no cambia si movés $t$, y la derecha no cambia si movés $x$. Como son iguales, las dos son una **constante**. Tiene unidades de energía: es $E$.
+
+- De la derecha: $\dfrac{d\phi}{dt} = -\dfrac{iE}{\hbar}\phi \Rightarrow \phi = e^{-iEt/\hbar}$.
+- De la izquierda, la ecuación **independiente del tiempo**, que es la que vas a usar siempre:
+
+$$
+\boxed{-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + U(x)\,\psi = E\,\psi}
+$$
+
+La solución completa es $\Psi(x,t) = \psi(x)\,e^{-iEt/\hbar}$. Se llama **estado estacionario** porque la probabilidad no cambia con el tiempo: $|\Psi|^2 = |\psi|^2\cdot|e^{-iEt/\hbar}|^2 = |\psi|^2$.
+
+Es como un fasor: la dependencia temporal es siempre la misma exponencial, y te quedás con la amplitud.
+
+::: {.callout-warning}
+### ¿La suma de dos estados estacionarios es estacionaria?
+**No**, salvo que tengan la misma energía. En $\psi_1e^{-iE_1t/\hbar} + \psi_2e^{-iE_2t/\hbar}$ no podés sacar factor común del tiempo. Al calcular $|\Psi|^2$ queda un término que oscila con $\omega = (E_2 - E_1)/\hbar$. Es el batido de dos tonos. Sigue en la [unidad 6](06-operadores.qmd).
+:::
+
+### Qué se le exige a $\psi$
+
+| Condición | Por qué |
+|:--|:--|
+| **Continua** | la probabilidad no puede saltar |
+| **Derivada continua** | si no, $\psi''$ sería infinita, y con $U$ finito no puede |
+| **Finita** (acotada) | no hay probabilidades infinitas |
+| **Monovaluada** | una sola probabilidad por punto |
+| **De cuadrado integrable** | para poder normalizarla |
+
+La única excepción a la segunda es donde **$U$ es infinito**: ahí $\psi$ es continua, pero su derivada puede tener un quiebre.
+
+## El método para cualquier potencial {#sec-metodo}
+
+Todos los problemas de examen tienen $U$ **constante por tramos**. Dentro de cada tramo, la ecuación es
+
+$$
+\psi'' = -\frac{2m(E - U)}{\hbar^2}\,\psi
+$$
+
+y la solución depende solo de quién es más grande.
+
+```{python}
+#| label: fig-formas
+#| fig-cap: "Las dos únicas formas posibles. Donde la energía alcanza, la onda oscila. Donde no alcanza, decae sin cortarse de golpe."
+D5.dos_formas()
+```
+
+| Región | Definí | Solución |
+|:--|:--|:--|
+| $E > U$ | $k = \dfrac{\sqrt{2m(E - U)}}{\hbar}$ | $A\,\text{sen}\,kx + B\cos kx$, o bien $Ae^{ikx} + Be^{-ikx}$ |
+| $E < U$ | $\alpha = \dfrac{\sqrt{2m(U - E)}}{\hbar}$ | $Ce^{\alpha x} + De^{-\alpha x}$ |
+| $U = \infty$ | | $\psi = 0$ |
+
+$k$ y $\alpha$ son siempre positivos. En la segunda fila la partícula está en una **región prohibida clásicamente**: tendría energía cinética negativa. La cuántica lo permite, con probabilidad que cae rápido.
+
+::: {.callout-important}
+### Receta: potenciales por tramos
+1. **Dibujá $U(x)$** y marcá $E$ como una línea horizontal. Numerá las regiones.
+2. **Escribí $\psi$ en cada región** con la tabla. En un pozo conviene seno y coseno; si hay un haz que viaja, exponenciales $e^{\pm ikx}$.
+3. **Tachá lo que no puede ser:** la exponencial que crece hacia el infinito, y la onda que viene de un lado donde no hay fuente.
+4. **Empalmá:** $\psi$ y $\psi'$ continuas en cada borde. En una pared infinita, solo $\psi = 0$.
+5. **Resolvé el sistema.** Si es un pozo, queda una condición sobre $E$: son los niveles. Si es un haz, quedan $R$ y $T$.
+6. Si $U(x)$ es **simétrico**, buscá por separado las soluciones pares y las impares. Trabajás la mitad.
+:::
+
+### La partícula libre
+
+Si $U = 0$ en todo el espacio, $\psi = Ae^{ikx} + Be^{-ikx}$: una onda hacia la derecha y otra hacia la izquierda, con $E = \dfrac{\hbar^2k^2}{2m}$. No hay bordes que cumplir, así que **cualquier $E > 0$ vale**: espectro continuo.
+
+Una onda sola, $Ae^{ikx}$, tiene $|\psi|^2 = |A|^2$ constante. **No se puede normalizar**: la integral da infinito. Tiene $\Delta p = 0$, y por eso $\Delta x = \infty$. Para una partícula libre real se arma un paquete de ondas.
+
+## Pozo infinito {#sec-pozo-infinito}
+
+Una partícula encerrada entre paredes imposibles, de $x = 0$ a $x = L$.
+
+**Paso 1. Regiones.** Afuera, $\psi = 0$. Adentro, $U = 0$: $\psi = A\,\text{sen}\,kx + B\cos kx$.
+
+**Paso 2. Bordes.** En $x = 0$: $B = 0$. En $x = L$: $A\,\text{sen}\,kL = 0$. No puede ser $A = 0$, porque no habría partícula. Entonces $kL = n\pi$.
+
+**Paso 3. Energía.** Con $E = \hbar^2k^2/2m$:
+
+$$
+\boxed{E_n = \frac{\pi^2\hbar^2}{2mL^2}\,n^2 = \frac{h^2}{8mL^2}\,n^2}, \qquad n = 1, 2, 3, \dots
+$$
+
+**Paso 4. Normalizar.** $\displaystyle\int_0^LA^2\,\text{sen}^2\frac{n\pi x}{L}\,dx = A^2\,\frac L2 = 1$:
+
+$$
+\boxed{\psi_n(x) = \sqrt{\frac2L}\,\text{sen}\frac{n\pi x}{L}}
+$$
+
+```{python}
+#| label: fig-pozo-infinito
+#| fig-cap: "Son las ondas de una cuerda atada en las dos puntas. Los niveles no están a la misma distancia: crecen como n²."
+D5.pozo_infinito()
+```
+
+¿Por qué no $n = 0$? Porque sería $\psi = 0$ en todos lados. Y si $E$ fuera 0 estaría quieta, con $\Delta p = 0$ en un lugar acotado: violaría la incertidumbre.
+
+Un número para tener a mano: para un **electrón**, $E_1 = \dfrac{37{,}6\ \text{eV·Å}^2}{L^2}$. En una caja de 10 Å, 0,376 eV.
+
+**¿De dónde sale que la energía es discreta?** De los bordes. Lo que está **ligado** tiene niveles; lo que está **libre**, no. Es la idea más importante de la unidad.
+
+### Si el pozo está centrado
+
+Para paredes en $\pm a/2$, corré el origen. Las soluciones quedan pares o impares:
+
+$$
+\psi_n = \sqrt{\frac2a}\cos\frac{n\pi x}{a}\ \ (n\ \text{impar}) \qquad\qquad \psi_n = \sqrt{\frac2a}\,\text{sen}\frac{n\pi x}{a}\ \ (n\ \text{par})
+$$
+
+Las energías son las mismas: mover el eje no cambia la física. En el examen podés poner el cero donde más te convenga.
+
+::: {.callout-warning}
+### ⚠️ Ojo con el resumen
+`Resumen_F4___2da_Parte.pdf` (pág. 5) dibuja el pozo entre $-a$ y $a$, pero escribe $\psi = \sqrt{2/L}\,\text{sen}(n\pi x/L)$, que es la del pozo entre **0 y $L$**. En $x = -a$ esa función no se anula para todo $n$. Fijate siempre dónde está el origen.
+:::
+
+## Una pared finita: ecuaciones trascendentes {#sec-trascendentes}
+
+### Ejemplo 1 · Pozo con una pared finita {.unnumbered}
+
+*Final común del 18/07/2025, ejercicio 1 (2,5 puntos).* $U = \infty$ para $x < 0$, $U = 0$ para $0 < x < L$, $U = U_0$ para $x > L$. Con $0 < E < U_0$: a) encontrá la ecuación que cumplen las energías; b) normalizá.
+
+```{python}
+#| label: fig-semi
+#| fig-cap: "Electrón, con L = 3 Å y U₀ = 20 eV. Adentro oscila; en la pared finita se mete un poco y decae."
+D5.semi_infinito()
+```
+
+**Paso 1. Escribir $\psi$.** Con $k = \dfrac{\sqrt{2mE}}{\hbar}$ y $\alpha = \dfrac{\sqrt{2m(U_0 - E)}}{\hbar}$:
+
+- $x < 0$: $\psi = 0$.
+- $0 < x < L$: $\psi = A\,\text{sen}\,kx$. (El coseno se va porque $\psi(0) = 0$.)
+- $x > L$: $\psi = Be^{-\alpha x}$. (La $e^{+\alpha x}$ se va porque crece sin límite.)
+
+**Paso 2. Empalmar en $x = L$.**
+
+$$
+A\,\text{sen}\,kL = Be^{-\alpha L} \qquad\qquad kA\cos kL = -\alpha Be^{-\alpha L}
+$$
+
+**Paso 3. Dividir** la primera por la segunda. Las constantes se van:
+
+$$
+\frac{\tan kL}{k} = -\frac1\alpha \quad\Longrightarrow\quad \boxed{\tan\left(\frac{2\pi L\sqrt{2mE}}{h}\right) = -\sqrt{\frac{E}{U_0 - E}}}
+$$
+
+La incógnita $E$ está adentro de una tangente y de una raíz: **no se puede despejar**. Eso es una ecuación **trascendente**. Se resuelve gráficamente o con la computadora, y los cruces son los niveles.
+
+```{python}
+#| label: fig-trascendente
+#| fig-cap: "El mismo pozo. Cada cruce es un nivel permitido. Hay una cantidad finita: dos."
+D5.grafico_trascendente()
+```
+
+```{python}
+#| echo: true
+from scipy.optimize import brentq
+L, U0, k1 = 3.0, 20.0, 0.51232          # Å, eV; k de un electrón de 1 eV, en 1/Å
+def f(E):                                # sin la tangente, que tiene saltos
+    k, a = k1 * np.sqrt(E), k1 * np.sqrt(U0 - E)
+    return k * np.cos(k * L) + a * np.sin(k * L)
+print("pared finita:  ", [round(brentq(f, a, b), 2) for a, b in ((1, 6), (8, 18))])
+print("pared infinita:", [round(37.603 * n**2 / L**2, 2) for n in (1, 2)])
+```
+
+✔ Los niveles quedan **más abajo** que con pared infinita. Tiene sentido: la onda ocupa un poco más de lugar y su $\lambda$ es más larga.
+
+**Paso 4. Normalizar.** Del empalme, $B = A\,\text{sen}(kL)\,e^{\alpha L}$. La probabilidad total es la suma de los dos tramos:
+
+$$
+A^2\int_0^L\text{sen}^2kx\,dx + A^2\,\text{sen}^2(kL)\,e^{2\alpha L}\int_L^\infty e^{-2\alpha x}dx = 1
+$$
+
+$$
+A^2\left[\frac L2 - \frac{\text{sen}\,2kL}{4k}\right] + A^2\,\frac{\text{sen}^2kL}{2\alpha} = 1
+\quad\Longrightarrow\quad
+\boxed{A^2 = \frac{2}{L - \dfrac{\text{sen}\,2kL}{2k} + \dfrac{\text{sen}^2kL}{\alpha}}}
+$$
+
+### Cuánto se mete: la longitud de penetración
+
+En la región prohibida $\psi \propto e^{-\alpha x}$. La distancia en la que cae a $1/e$ es
+
+$$
+\boxed{\delta = \frac1\alpha = \frac{\hbar}{\sqrt{2m(U_0 - E)}}}
+$$
+
+Es el $\tau$ de una exponencial, pero en metros. Para un electrón, $\delta[\text{Å}] = \dfrac{1{,}95}{\sqrt{(U_0 - E)[\text{eV}]}}$. En el cobre, donde faltan 4 eV para salir, $\delta = 0{,}98$ Å: menos que un átomo. *(Final común del 09/12/2021.)*
+
+### El pozo finito simétrico
+
+Con $U = 0$ entre $-L/2$ y $L/2$, y $U_0$ afuera, usá la simetría.
+
+```{python}
+#| label: fig-finito
+#| fig-cap: "Los tres estados de un pozo de 3 Å y 20 eV. Alternan par, impar, par. El de arriba, casi afuera, es el que más se desparrama."
+D5.finito_vs_infinito()
+```
+
+| | Adentro | Afuera ($x > L/2$) | Condición |
+|:--|:--|:--|:--|
+| Par | $A\cos kx$ | $Be^{-\alpha x}$ | $k\tan\dfrac{kL}{2} = \alpha$ |
+| Impar | $A\,\text{sen}\,kx$ | $Be^{-\alpha x}$ | $k\cot\dfrac{kL}{2} = -\alpha$ |
+
+Sale igual que en el ejemplo 1: escribí $\psi$ y $\psi'$ en $x = L/2$ y dividí. Un pozo simétrico siempre tiene **al menos un** estado ligado, por poco profundo que sea.
+
+¿Por qué se pueden separar en pares e impares? Porque si $U(-x) = U(x)$ y $\psi(x)$ es solución, $\psi(-x)$ también lo es, con la misma energía. Como no hay degeneración (lo demostramos [más abajo](#sec-no-degenerados)), son la misma función salvo una constante: $\psi(-x) = c\,\psi(x)$. Aplicado dos veces, $c^2 = 1$, y $c = \pm1$.
+
+### Ejemplo 2 · El del último final de electrónicos {.unnumbered}
+
+*Final de **electrónicos** del 10/12/2026, ejercicio 1 (2,5 puntos).* $U = \infty$ para $|x| > a$, $U = 0$ para $b < |x| < a$ y $U = U_0$ para $|x| < b$. Para $E > U_0$, obtené la o las ecuaciones trascendentes de los niveles.
+
+```{python}
+#| label: fig-barrera-central
+#| fig-cap: "Con a = 5 Å, b = 1 Å y U₀ = 5 eV. Tres de los niveles que quedan por encima de la barrera. Entre −b y b la onda oscila más lento, porque tiene menos energía cinética."
+D5.pozo_con_barrera()
+```
+
+**Paso 1. Las dos $k$.** Como $E > U_0$, en **todos** lados oscila:
+
+$$
+k = \frac{\sqrt{2mE}}{\hbar}\ \ (b < |x| < a) \qquad\qquad \beta = \frac{\sqrt{2m(E - U_0)}}{\hbar}\ \ (|x| < b)
+$$
+
+**Paso 2. Usar la simetría.** $U(-x) = U(x)$: busco las pares y las impares por separado, y alcanza con mirar $x > 0$.
+
+**Paso 3. Elegir bien la función de la derecha.** En $b < x < a$ tiene que anularse en $x = a$. En lugar de arrastrar seno y coseno, escribila ya anulada:
+
+$$
+\psi = F\,\text{sen}\,k(a - x)
+$$
+
+**Paso 4. Soluciones pares.** En el centro, $\psi = C\cos\beta x$. Empalme en $x = b$:
+
+$$
+C\cos\beta b = F\,\text{sen}\,k(a - b) \qquad\qquad -\beta C\,\text{sen}\,\beta b = -kF\cos k(a - b)
+$$
+
+Dividí la segunda por la primera:
+
+$$
+\boxed{\beta\tan(\beta b) = k\cot[k(a - b)]} \qquad\text{(pares)}
+$$
+
+**Paso 5. Soluciones impares.** En el centro, $\psi = C\,\text{sen}\,\beta x$:
+
+$$
+C\,\text{sen}\,\beta b = F\,\text{sen}\,k(a - b) \qquad\qquad \beta C\cos\beta b = -kF\cos k(a - b)
+$$
+
+$$
+\boxed{\beta\cot(\beta b) = -k\cot[k(a - b)]} \qquad\text{(impares)}
+$$
+
+✔ **Control.** Si $U_0 = 0$, $\beta = k$. La de las pares da $\tan kb\,\tan k(a-b) = 1$, o sea $\cos ka = 0$, y la de las impares $\text{sen}\,ka = 0$. Juntas, $ka = n\pi/2$: el pozo infinito de ancho $2a$.
+
+**Si te piden $E < U_0$** *(finales comunes del 07/07/2026 y del 10/12/2026)*, el centro es prohibido. Cambiá $\cos\beta x$ por $\cosh\alpha x$ y $\text{sen}\,\beta x$ por $\text{senh}\,\alpha x$, con $\alpha = \sqrt{2m(U_0 - E)}/\hbar$. El mismo empalme da
+
+$$
+\boxed{\alpha\tanh(\alpha b) = -k\cot[k(a - b)]}\ \text{(pares)}
+$$
+
+$$
+\boxed{\alpha\coth(\alpha b) = -k\cot[k(a - b)]}\ \text{(impares)}
+$$
+
+La cátedra llega a lo mismo sin usar la simetría, con seis constantes y una página y media de cuentas. Vale igual: si usás la paridad, **justificala** con una línea.
+
+Para estar seguros, comparo las ecuaciones con otra forma de resolver el problema, sin usarlas: partir el pozo en 4000 pedacitos y diagonalizar.
+
+```{python}
+#| echo: true
+from scipy.linalg import eigh_tridiagonal
+a, b, U0, q = 5.0, 1.0, 5.0, 0.51232
+k = lambda E: q * np.sqrt(E)
+par = lambda E: k(E) * np.cos(k(E) * (a - b)) * np.cos(k(E - U0) * b) \
+    - k(E - U0) * np.sin(k(E - U0) * b) * np.sin(k(E) * (a - b))
+imp = lambda E: k(E) * np.cos(k(E) * (a - b)) * np.sin(k(E - U0) * b) \
+    + k(E - U0) * np.cos(k(E - U0) * b) * np.sin(k(E) * (a - b))
+r = [brentq(par, 5.05, 6), brentq(imp, 6, 8), brentq(par, 9, 12), brentq(imp, 13, 16)]
+print("trascendentes:  ", np.round(r, 2))
+
+x = np.linspace(-a, a, 4002)[1:-1]
+t = 1 / (q * (x[1] - x[0]))**2                       # hbar²/(2 m dx²), en eV
+diag = 2 * t + U0 * (abs(x) < b)
+E = eigh_tridiagonal(diag, -t * np.ones(len(x) - 1), eigvals_only=True)
+print("diagonalizando: ", np.round(E[E > U0][:4], 2))
+```
+
+### Ejemplo 3 · Pozo infinito con un escalón adentro {.unnumbered}
+
+*Final común del 12/12/2025, ejercicio 1a (2 puntos).* $U = \infty$ para $x < -a$ y $x > b$; $U = 0$ para $-a < x < 0$; $U = U_0$ para $0 < x < b$. Con $E < U_0$, hallá la ecuación trascendente.
+
+No es simétrico: no hay pares ni impares. Pero el truco de escribir cada función ya anulada en su pared sirve igual:
+
+$$
+\psi_2 = A\,\text{sen}\,k(x + a) \qquad\qquad \psi_3 = D\,\text{senh}\,\alpha(b - x)
+$$
+
+En $x = 0$: $\ A\,\text{sen}\,ka = D\,\text{senh}\,\alpha b\ $ y $\ kA\cos ka = -\alpha D\cosh\alpha b$. Dividiendo:
+
+$$
+\boxed{\frac{\tan ka}{k} = -\frac{\tanh\alpha b}{\alpha}}
+$$
+
+La cátedra lo escribe como $\dfrac\alpha k\tan ka = \dfrac{1 - e^{2\alpha b}}{1 + e^{2\alpha b}}$. Es lo mismo, porque el lado derecho es $-\tanh\alpha b$.
+
+### Ejemplo 4 · Cuando te dan $\psi$ {.unnumbered}
+
+*Final común, diciembre de 2024, 2.ª fecha, ejercicio 3 (2,5 puntos).* En $-L < x < L$, $U = \dfrac{-\hbar^2x^2}{mL^2(L^2 - x^2)}$ y $\psi = A\left(1 - \dfrac{x^2}{L^2}\right)$. Afuera, $U = \infty$. Hallá $E$ y la probabilidad de encontrarla entre $-L/3$ y $L/3$.
+
+No hay que resolver nada: **reemplazá** $\psi$ en la ecuación y despejá $E$.
+
+**a)** $\psi'' = -\dfrac{2A}{L^2}$. Entonces
+
+$$
+E = -\frac{\hbar^2}{2m}\frac{\psi''}{\psi} + U = \frac{\hbar^2}{m(L^2 - x^2)} - \frac{\hbar^2x^2}{mL^2(L^2 - x^2)}
+$$
+
+$$
+E = \frac{\hbar^2}{mL^2}\cdot\frac{L^2 - x^2}{L^2 - x^2} = \boxed{\frac{\hbar^2}{mL^2} = \frac{h^2}{4\pi^2mL^2}}
+$$
+
+✔ La $x$ se canceló. Si te queda una $x$, hay un error, porque $E$ es una constante.
+
+**b)** Normalizar: $A^2\displaystyle\int_{-L}^{L}\left(1 - \frac{x^2}{L^2}\right)^2dx = A^2\,\frac{16L}{15} = 1$. Con $u = x/L$:
+
+$$
+P = \frac{15}{16}\int_{-1/3}^{1/3}(1 - 2u^2 + u^4)\,du = \frac{15}{8}\left(\frac13 - \frac{2}{81} + \frac{1}{1215}\right) = \boxed{\frac{47}{81} = 0{,}58}
+$$
+
+## Los estados ligados no son degenerados {#sec-no-degenerados}
+
+**Degenerado** quiere decir que hay dos estados **distintos** con la **misma** energía. En un pozo 1D no pasa nunca.
+
+Se pidió en el final de **electrónicos** del 12/12/2024 (1,5 puntos), en el común del 14/02/2025 (1,5) y en el del 12/12/2025 (1). Aprendela.
+
+**Hipótesis.** Supongamos dos funciones $\psi_1$ y $\psi_2$ con la misma $E$, las dos ligadas.
+
+**Paso 1.** Las dos cumplen Schrödinger:
+
+$$
+-\frac{\hbar^2}{2m}\psi_1'' + (U - E)\psi_1 = 0 \qquad\qquad -\frac{\hbar^2}{2m}\psi_2'' + (U - E)\psi_2 = 0
+$$
+
+**Paso 2.** Multiplicá la primera por $\psi_2$, la segunda por $\psi_1$ y restá. El término con $U - E$ se va:
+
+$$
+\psi_2\psi_1'' - \psi_1\psi_2'' = 0
+$$
+
+**Paso 3.** Eso es una derivada exacta (probalo derivando el producto):
+
+$$
+\frac{d}{dx}\left(\psi_2\psi_1' - \psi_1\psi_2'\right) = 0 \quad\Longrightarrow\quad \psi_2\psi_1' - \psi_1\psi_2' = \text{cte}
+$$
+
+**Paso 4.** ¿Cuánto vale la constante? Como son **estados ligados**, $\psi_1, \psi_2 \to 0$ cuando $|x| \to \infty$. Entonces la constante es **cero**. (Con paredes infinitas pasa lo mismo: en la pared las dos valen cero.)
+
+**Paso 5.** Queda $\dfrac{\psi_1'}{\psi_1} = \dfrac{\psi_2'}{\psi_2}$. Integrá:
+
+$$
+\ln\psi_1 = \ln\psi_2 + \text{cte} \quad\Longrightarrow\quad \boxed{\psi_1 = c\,\psi_2}
+$$
+
+Son proporcionales, o sea, **el mismo estado físico**. Contradice la hipótesis: no hay dos estados distintos con la misma energía. ∎
+
+La clave es el paso 4. **Si no son ligados, la constante puede no ser cero** y la demostración se cae. Por eso una partícula libre sí es degenerada: $e^{ikx}$ y $e^{-ikx}$ tienen la misma energía y son estados distintos.
+
+### Ejemplo 5 · Leer el espectro en el dibujo {.unnumbered}
+
+*Final común del 18/07/2024, ejercicio 3a (1,25 puntos).* Dibujá un potencial donde se vean: un estado no degenerado con espectro discreto, uno no degenerado con espectro continuo, y uno doblemente degenerado con espectro continuo.
+
+```{python}
+#| label: fig-espectros
+#| fig-cap: "Un solo dibujo con las tres respuestas. Contá por cuántos lados se puede escapar: esa es la degeneración del continuo."
+D5.espectros()
+```
+
+- **$E_1 < U_0$:** encerrada por los dos lados. Discreto; por la demostración anterior, no degenerado.
+- **$U_0 < E_2 < U_1$:** escapa solo hacia la derecha. Es continuo, porque de ese lado no hay borde que cumplir. A la izquierda queda una sola exponencial posible, y eso fija una única solución: no degenerado.
+- **$E_3 > U_1$:** escapa por los dos lados. Hay dos soluciones independientes para la misma $E$: la que entra desde la izquierda y la que entra desde la derecha. Continuo y doblemente degenerado.
+
+## La corriente de probabilidad {#sec-corriente}
+
+Cuando hay un haz, no interesa "dónde está" sino **cuántas pasan por segundo**. Hace falta el equivalente de la corriente eléctrica.
+
+### Ecuación de continuidad
+
+En electricidad, si la carga en un tramo baja es porque salió corriente: $\dfrac{\partial\rho}{\partial t} + \dfrac{\partial J}{\partial x} = 0$. Con la probabilidad pasa lo mismo. Vamos a encontrar $J$. *(Pedido en el final común del 18/07/2024 y en el recuperatorio plus de 2025.)*
+
+**Paso 1.** Schrödinger y su conjugada ($U$ es real):
+
+$$
+-\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2} + U\Psi = i\hbar\frac{\partial\Psi}{\partial t} \qquad\qquad -\frac{\hbar^2}{2m}\frac{\partial^2\Psi^*}{\partial x^2} + U\Psi^* = -i\hbar\frac{\partial\Psi^*}{\partial t}
+$$
+
+**Paso 2.** La primera por $\Psi^*$, la segunda por $\Psi$, y restá. Se va $U$:
+
+$$
+-\frac{\hbar^2}{2m}\left(\Psi^*\frac{\partial^2\Psi}{\partial x^2} - \Psi\frac{\partial^2\Psi^*}{\partial x^2}\right) = i\hbar\left(\Psi^*\frac{\partial\Psi}{\partial t} + \Psi\frac{\partial\Psi^*}{\partial t}\right)
+$$
+
+**Paso 3.** El paréntesis de la derecha es la derivada de un producto: $\dfrac{\partial}{\partial t}(\Psi^*\Psi) = \dfrac{\partial P}{\partial t}$. El de la izquierda también es una derivada: $\dfrac{\partial}{\partial x}\left(\Psi^*\dfrac{\partial\Psi}{\partial x} - \Psi\dfrac{\partial\Psi^*}{\partial x}\right)$.
+
+**Paso 4.** Dividí por $i\hbar$, y usá $-\dfrac{1}{i} = i$:
+
+$$
+\boxed{\frac{\partial P}{\partial t} + \frac{\partial J}{\partial x} = 0} \qquad\text{con}\qquad \boxed{J = \frac{i\hbar}{2m}\left(\Psi\frac{\partial\Psi^*}{\partial x} - \Psi^*\frac{\partial\Psi}{\partial x}\right)}
+$$
+
+### Cuánto vale J en cada caso
+
+| Onda | $J$ | Lectura |
+|:--|:--|:--|
+| $Ae^{i(kx - \omega t)}$, hacia la derecha | $+\dfrac{\hbar k}{m}\,\lvert A\rvert^2$ | velocidad × densidad |
+| $Ae^{-i(kx + \omega t)}$, hacia la izquierda | $-\dfrac{\hbar k}{m}\,\lvert A\rvert^2$ | igual, con signo menos |
+| $Ce^{-\alpha x}$, evanescente | $0$ | no transporta nada |
+| cualquier $\psi$ real | $0$ | onda estacionaria |
+
+La primera, en detalle: $\dfrac{\partial\Psi}{\partial x} = ik\Psi$ y $\dfrac{\partial\Psi^*}{\partial x} = -ik\Psi^*$. Entonces $J = \dfrac{i\hbar}{2m}(-ik|A|^2 - ik|A|^2) = \dfrac{\hbar k}{m}|A|^2$. Es igual a $v\cdot|A|^2$, como $J = qnv$ en un cable.
+
+::: {.callout-warning}
+### ⚠️ Ojo con la guía 5 resuelta
+**Qué dice:** al calcular $J$ de una "onda evanescente" usa $\Psi = Be^{-i(kx + \omega t)}$ y obtiene $-\hbar|B|/m$. **Qué va:** esa es una onda **viajera** hacia la izquierda, y su corriente es $-\hbar k|B|^2/m$ (faltan $k$ y el cuadrado). La evanescente es $e^{-\alpha x}$, con exponente **real**, y su corriente es **cero**.
+:::
+
+### Reflexión y transmisión
+
+$$
+\boxed{R = \frac{|J_{\text{ref}}|}{|J_{\text{inc}}|}} \qquad\qquad \boxed{T = \frac{|J_{\text{trans}}|}{|J_{\text{inc}}|}} \qquad\qquad R + T = 1
+$$
+
+$R$ es la probabilidad de rebotar y $T$ la de pasar. Ojo: $T = \dfrac{k_2|C|^2}{k_1|A|^2}$. Lleva el cociente de las $k$ porque la velocidad cambia. En $R$ no aparece, porque la reflejada va por el mismo medio que la incidente.
+
+## El escalón {#sec-escalon}
+
+Un haz viene desde la izquierda por $U = 0$ y en $x = 0$ encuentra $U = U_0$.
+
+```{python}
+#| label: fig-escalon
+#| fig-cap: "Arriba, la densidad de probabilidad. A la izquierda del escalón hay ondulaciones porque se suman la onda que llega y la que vuelve."
+D5.escalon()
+```
+
+### Con más energía que el escalón
+
+**Paso 1. Funciones de onda.** $k_1 = \dfrac{\sqrt{2mE}}{\hbar}$ y $k_2 = \dfrac{\sqrt{2m(E - U_0)}}{\hbar}$:
+
+$$
+\psi_1 = \underbrace{Ae^{ik_1x}}_{\text{incidente}} + \underbrace{Be^{-ik_1x}}_{\text{reflejada}} \qquad\qquad \psi_2 = \underbrace{Ce^{ik_2x}}_{\text{transmitida}}
+$$
+
+En la región 2 no va $e^{-ik_2x}$: nada viene desde la derecha.
+
+**Paso 2. Empalme en $x = 0$:** $\ A + B = C\ $ y $\ k_1(A - B) = k_2C$.
+
+**Paso 3. Resolver.** Reemplazá $C$ en la segunda: $k_1(A - B) = k_2(A + B)$.
+
+$$
+\frac BA = \frac{k_1 - k_2}{k_1 + k_2} \qquad\qquad \frac CA = \frac{2k_1}{k_1 + k_2}
+$$
+
+**Paso 4. Los coeficientes.**
+
+$$
+\boxed{R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2} \qquad\qquad \boxed{T = \frac{k_2}{k_1}\left|\frac CA\right|^2 = \frac{4k_1k_2}{(k_1 + k_2)^2}}
+$$
+
+✔ $R + T = \dfrac{(k_1 - k_2)^2 + 4k_1k_2}{(k_1 + k_2)^2} = 1$.
+
+**¿Te suena?** Es el coeficiente de reflexión de una línea de transmisión, $\Gamma = \dfrac{Z_L - Z_0}{Z_L + Z_0}$. Una partícula con energía de sobra igual puede rebotar, porque hay una **desadaptación**. Clásicamente pasarían todas.
+
+### Con menos energía
+
+En la región 2, $\psi_2 = Ce^{-\alpha x}$. El empalme da $\dfrac BA = \dfrac{k_1 - i\alpha}{k_1 + i\alpha}$. Numerador y denominador son conjugados, tienen el mismo módulo:
+
+$$
+\boxed{R = 1, \qquad T = 0}
+$$
+
+**Rebotan todas**, aunque la onda se mete una distancia $\delta = 1/\alpha$. No hay contradicción: entra y vuelve, y la corriente neta adentro es cero. El espectro es continuo en los dos casos, no degenerado si $E < U_0$ y doblemente degenerado si $E > U_0$.
+
+::: {.callout-warning}
+### ⚠️ Ojo con el resumen
+En `Resumen_F4___2da_Parte.pdf`, la ecuación (2.21) pone $R = |A|^2/|B|^2$. **Va al revés:** $R = |B|^2/|A|^2$, reflejada sobre incidente. Así como está daría un número mayor que 1. Y a la transmisión también la llama $R$: es $T$.
+:::
+
+### Ejemplo 6 · Hallar E a partir de R {.unnumbered}
+
+*Final de **electrónicos** del 10/07/2024, ejercicio 2 (2,5 puntos).* Electrones de energía $E$ encuentran en $x = 0$ un escalón de altura $U_0 = 20$ eV, con $E > U_0$. Se midió $R = 0{,}64$. Hallá $E$.
+
+**Paso 1.** Deducir $R$ (los cuatro pasos de arriba, con la definición por corrientes: la nota lo exige).
+
+**Paso 2. Raíz.** Como $k_1 > k_2$, tomo el signo positivo: $\dfrac{k_1 - k_2}{k_1 + k_2} = 0{,}8$.
+
+**Paso 3. Despejar el cociente.** $k_1 - k_2 = 0{,}8k_1 + 0{,}8k_2 \Rightarrow 0{,}2k_1 = 1{,}8k_2 \Rightarrow \dfrac{k_1}{k_2} = 9$.
+
+**Paso 4. Volver a la energía.** $\dfrac{k_1^2}{k_2^2} = \dfrac{E}{E - 20} = 81$:
+
+$$
+E = 81E - 1620 \quad\Longrightarrow\quad \boxed{E = \frac{1620}{80} = 20{,}25\ \text{eV}}
+$$
+
+✔ Es mayor que 20. Está apenas por encima, y por eso rebota tanto.
+
+### Ejemplo 7 · Davisson-Germer como escalón {.unnumbered}
+
+*Final de **electrónicos** del 12/12/2024, ejercicio 1 (3 puntos).* Electrones de 54 eV viajan por el vacío y llegan de frente a una superficie metálica. Al entrar, su energía cinética **aumenta** en 10 eV. a) Dibujá la distribución de energía potencial. b) Si la corriente incidente es 0,1 mA, ¿cuánta se refleja?
+
+**a)** La energía total se conserva: $E = 54$ eV siempre. Si adentro la cinética es 64 eV, la potencial tiene que ser $54 - 64 = -10$ eV. Es un escalón **hacia abajo**. Físicamente: los iones positivos del metal atraen al electrón.
+
+```{python}
+#| label: fig-escalon-niquel
+#| fig-cap: "El eje x es perpendicular a la superficie. Lo que cambia es la potencial, no la total."
+D5.escalon_niquel()
+```
+
+**b)** La deducción es la misma; solo cambia que ahora $k_2 > k_1$. Las $k$ son proporcionales a $\sqrt K$, y las constantes se cancelan:
+
+$$
+R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2 = \left(\frac{\sqrt{54} - \sqrt{64}}{\sqrt{54} + \sqrt{64}}\right)^2 = \left(\frac{-0{,}652}{15{,}35}\right)^2 = 1{,}8\times10^{-3}
+$$
+
+La corriente eléctrica es la carga por la corriente de partículas, así que se refleja la misma fracción:
+
+$$
+I_{\text{ref}} = R\,I = 1{,}8\times10^{-3}\cdot0{,}1\ \text{mA} = \boxed{0{,}18\ \text{µA}}
+$$
+
+**Rebotan aunque el escalón baje.** Lo que importa es que cambie la $k$, no si sube o baja.
+
+### Ejemplo 8 · Las amplitudes a partir de un conteo {.unnumbered}
+
+*Guía 5, adicional 11.* Un haz incide sobre una barrera. Del otro lado el potencial es $U_1 = 0{,}02E$. De cada 1000 partículas, 800 se reflejan y 200 pasan. Escribí las ondas reflejada y transmitida en función de la amplitud incidente $A$. Dato: $\sqrt{2mE}/\hbar = 1$ nm⁻¹.
+
+$R = 0{,}8 = \dfrac{|B|^2}{|A|^2} \Rightarrow |B| = 0{,}894|A|$.
+
+Del otro lado, $k_3 = \sqrt{0{,}98}\cdot1 = 0{,}99$ nm⁻¹. **Acá no te olvides de las $k$:**
+
+$$
+T = 0{,}2 = \frac{k_3|F|^2}{k_1|A|^2} \quad\Longrightarrow\quad |F| = |A|\sqrt{\frac{0{,}2}{0{,}99}} = 0{,}449\,|A|
+$$
+
+Entonces, con $x$ en nm, $\psi_{\text{ref}} = 0{,}894A\,e^{-ix}$ y $\psi_{\text{trans}} = 0{,}449A\,e^{i\,0{,}99x}$, salvo una fase que las corrientes no determinan.
+
+### Ejemplo 9 · El pozo delta {.unnumbered}
+
+*Recuperatorio plus de 2025, ejercicio 1 (2,5 puntos).* Un pozo infinitamente angosto y profundo en $x = 0$. $\psi$ es continua, pero la derivada **salta**: $\psi'(0^+) - \psi'(0^-) = -\dfrac{2mS}{\hbar^2}\psi(0)$. Hallá $R$ y $T$ para $E > 0$.
+
+El método es el mismo; solo cambia la segunda condición. A los dos lados $U = 0$, así que hay una sola $k$. Llamá $\gamma = 2mS/\hbar^2$.
+
+- $\psi$ continua: $A + B = C$.
+- Salto: $ikC - ik(A - B) = -\gamma C$. Reemplazando $C$: $2ikB = -\gamma(A + B)$.
+
+$$
+\frac BA = \frac{-\gamma}{\gamma + 2ik} \quad\Longrightarrow\quad \boxed{R = \frac{\gamma^2}{\gamma^2 + 4k^2}} \qquad \boxed{T = \frac{4k^2}{\gamma^2 + 4k^2}} \qquad k^2 = \frac{2mE}{\hbar^2}
+$$
+
+✔ Si $S = 0$, pasa todo. Si $E$ es muy grande, también.
+
+## La barrera y el efecto túnel {#sec-barrera}
+
+Ahora $U$ vuelve a cero después de una distancia $a$. Con $E < U$, clásicamente no pasa nadie. Pero la onda no alcanza a apagarse adentro, y **del otro lado sale algo**.
+
+```{python}
+#| label: fig-barrera
+#| fig-cap: "Electrón de 5 eV contra una barrera de 8 eV y 2,4 Å (parte real de ψ). Del otro lado tiene la misma energía, así que la misma λ. Lo que baja es la amplitud."
+D5.barrera()
+```
+
+El empalme en los dos bordes da cuatro ecuaciones. El resultado:
+
+$$
+\boxed{T = \left[1 + \frac{U^2}{4E(U - E)}\,\text{senh}^2(\alpha a)\right]^{-1}} \qquad\text{con } \alpha = \frac{\sqrt{2m(U - E)}}{\hbar}
+$$
+
+::: {.callout-note collapse="true"}
+### Demostración: el coeficiente de transmisión de la barrera
+**Regiones.** Antes: $Ae^{ikx} + Be^{-ikx}$. Adentro: $Ce^{\alpha x} + De^{-\alpha x}$. Después: $Fe^{ikx}$.
+
+**Empezá por el final, $x = a$.** De $\psi$ y $\psi'/\alpha$ continuas:
+
+$$
+Ce^{\alpha a} + De^{-\alpha a} = Fe^{ika} \qquad\qquad Ce^{\alpha a} - De^{-\alpha a} = \frac{ik}{\alpha}Fe^{ika}
+$$
+
+Sumando y restando:
+
+$$
+C = \frac F2e^{ika}e^{-\alpha a}\left(1 + \frac{ik}\alpha\right) \qquad\qquad D = \frac F2e^{ika}e^{\alpha a}\left(1 - \frac{ik}\alpha\right)
+$$
+
+**Ahora $x = 0$.** $A + B = C + D$ y $A - B = \dfrac{\alpha}{ik}(C - D)$. Sumando:
+
+$$
+2A = C\left(1 - \frac{i\alpha}k\right) + D\left(1 + \frac{i\alpha}k\right)
+$$
+
+**Reemplazá.** Los productos dan $\left(1 + \frac{ik}\alpha\right)\left(1 - \frac{i\alpha}k\right) = 2 - i\left(\frac\alpha k - \frac k\alpha\right)$, y el otro es su conjugado:
+
+$$
+\frac AF = e^{ika}\left[\cosh\alpha a + \frac i2\left(\frac\alpha k - \frac k\alpha\right)\text{senh}\,\alpha a\right]
+$$
+
+**Módulo al cuadrado**, usando $\cosh^2 = 1 + \text{senh}^2$:
+
+$$
+\frac1T = \left|\frac AF\right|^2 = 1 + \left[1 + \frac14\left(\frac\alpha k - \frac k\alpha\right)^2\right]\text{senh}^2\alpha a = 1 + \frac14\left(\frac\alpha k + \frac k\alpha\right)^2\text{senh}^2\alpha a
+$$
+
+Y $\left(\dfrac\alpha k + \dfrac k\alpha\right)^2 = \dfrac{(\alpha^2 + k^2)^2}{\alpha^2k^2} = \dfrac{U^2}{E(U - E)}$. (Acá $T = |F/A|^2$ porque la $k$ es la misma antes y después.) ∎
+:::
+
+### La aproximación útil
+
+Si la barrera es ancha o alta ($\alpha a \gg 1$), $\text{senh}\,\alpha a \approx \frac12e^{\alpha a}$:
+
+$$
+\boxed{T \approx 16\,\frac EU\left(1 - \frac EU\right)e^{-2\alpha a}} \qquad\text{y, más grueso, } T \sim e^{-2\alpha a}
+$$
+
+La exponencial manda. Un electrón de 5 eV contra 8 eV:
+
+| Ancho | $T$ |
+|:--|:--|
+| 1 Å | 0,48 |
+| 2 Å | 0,10 |
+| 5 Å | $5\times10^{-4}$ |
+| 10 Å | $7\times10^{-8}$ |
+
+Por eso el **microscopio de efecto túnel** ve átomos: con una barrera de 4 eV, acercar la punta 1 Å multiplica la corriente por casi ocho. En un transistor es un problema: con el óxido de la compuerta de pocos átomos, hay fuga por túnel.
+
+### Con más energía que la barrera
+
+Cambiá $\alpha$ por $ik_2$ y el seno hiperbólico se hace seno:
+
+$$
+T = \left[1 + \frac{U^2}{4E(E - U)}\,\text{sen}^2(k_2a)\right]^{-1}
+$$
+
+Si $k_2a = n\pi$, $T = 1$: **pasa todo**. Son las **resonancias de transmisión**. Las ondas que rebotan en un borde y en el otro se cancelan entre sí, como en una capa antirreflejo.
+
+```{python}
+#| label: fig-t-barrera
+#| fig-cap: "Barrera de 8 eV y 5 Å. Clásicamente es un escalón: no pasa nada o pasa todo. La cuántica suaviza la esquina y agrega picos donde T = 1."
+D5.t_de_barrera()
+```
+
+### Ejemplo 10 · Quién atraviesa mejor {.unnumbered}
+
+*Guía 5, adicional 10.* Una barrera de 40 MeV y $10^{-14}$ m. Llegan electrones, protones y partículas alfa, todos con 3 MeV. ¿Cuál pasa más?
+
+La energía es la misma para los tres. Lo único que cambia es la **masa**, que está en $\alpha \propto \sqrt m$, dentro de la exponencial:
+
+```{python}
+#| echo: true
+hb, MeV, a = 1.0546e-34, 1.6022e-13, 1e-14
+for nombre, m in (("electrón", 9.109e-31), ("protón", 1.6726e-27), ("alfa", 6.6447e-27)):
+    al = np.sqrt(2 * m * 37 * MeV) / hb
+    T = 1 / (1 + 40**2 / (4 * 3 * 37) * np.sinh(al * a)**2)
+    print(f"{nombre:9s} alfa·a = {al * a:6.2f}   T = {T:.1e}")
+```
+
+**Pasa más el electrón y menos la alfa.** A más masa, menos túnel. (Un electrón de 3 MeV es relativista y esta fórmula no lo es, así que su $T$ no es exacta; el orden sí.)
+
+## Cajas en 2D y 3D {#sec-cajas}
+
+### Separar variables otra vez
+
+En una caja rectangular con $U = 0$ adentro, la ecuación tiene una derivada segunda por eje. Proponé $\psi(x,y) = X(x)\,Y(y)$ y dividí por $XY$:
+
+$$
+-\frac{\hbar^2}{2m}\frac{X''}{X} - \frac{\hbar^2}{2m}\frac{Y''}{Y} = E
+$$
+
+Cada término depende de una sola variable y la suma es constante: cada uno es constante. **Son dos pozos infinitos independientes**, y las energías se suman:
+
+$$
+\boxed{E = \frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2}\right)} \qquad \psi = \sqrt{\frac{2}{L_x}}\sqrt{\frac{2}{L_y}}\,\text{sen}\frac{n_x\pi x}{L_x}\,\text{sen}\frac{n_y\pi y}{L_y}
+$$
+
+En 3D se agrega un término igual para $z$.
+
+### Ejemplo 11 · El fotón que excita la caja {.unnumbered}
+
+*Finales comunes del 11/07/2025 y del 16/12/2026 (2,5 puntos).* Un electrón en una caja 2D con $L_x = L_y = L$. ¿Qué energía tiene el fotón que lo lleva del fundamental al **segundo** estado excitado?
+
+```{python}
+#| label: fig-caja-2d
+#| fig-cap: "Ordená los pares por energía, no por orden de lista. El (1,2) y el (2,1) son el mismo nivel: cuentan como un solo estado excitado."
+D5.caja_2d()
+```
+
+Con $E_0 = h^2/8mL^2$: fundamental $(1,1)$, $2E_0$; primer excitado $(1,2)$ y $(2,1)$, $5E_0$; segundo excitado $(2,2)$, $8E_0$.
+
+$$
+hf = 8E_0 - 2E_0 = 6\,\frac{h^2}{8mL^2} = \boxed{\frac{3h^2}{4mL^2}}
+$$
+
+**La degeneración viene de la simetría.** $(1,2)$ y $(2,1)$ tienen igual energía porque los dos lados son iguales. Si estirás un lado, se separan. Y no contradice la demostración de antes: aquella vale solo en **una** dimensión.
+
+### Ejemplo 12 · El electrón en un cubo {.unnumbered}
+
+*Final común del 07/07/2026, ejercicio 2 (2,5 puntos).* Un electrón en el estado base de una caja cúbica de 5 Å. Calculá su energía y el módulo de las tres componentes del momento.
+
+**Paso 1.** Deducir los niveles separando variables, como arriba. Base: $(1,1,1)$.
+
+$$
+E = 3\,\frac{h^2}{8mL^2} = 3\cdot\frac{37{,}6}{5^2} = \boxed{4{,}5\ \text{eV}}
+$$
+
+**Paso 2.** En cada eje, $k_x = \pi/L$, y $|p_x| = \hbar k_x = \dfrac{h}{2L}$:
+
+$$
+|p_x| = |p_y| = |p_z| = \frac{6{,}63\times10^{-34}}{2\cdot5\times10^{-10}} = \boxed{6{,}63\times10^{-25}\ \text{kg·m/s}} = 1240\ \text{eV}/c
+$$
+
+✔ $3\cdot\dfrac{1240^2}{2\cdot511\,000} = 4{,}5$ eV. El **módulo** está definido, el signo no: el electrón va y viene.
+
+Para el cubo, el primer excitado es $(2,1,1)$, $(1,2,1)$, $(1,1,2)$, con degeneración 3, y el segundo $(2,2,1)$, $(2,1,2)$, $(1,2,2)$, también 3.
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**Ecuación:** $-\frac{\hbar^2}{2m}\psi'' + U\psi = E\psi$ · $\Psi = \psi e^{-iEt/\hbar}$ · $P = |\Psi|^2$.
+
+**Por región:** $E > U$: seno y coseno, $k = \sqrt{2m(E - U)}/\hbar$ · $E < U$: exponenciales, $\alpha = \sqrt{2m(U - E)}/\hbar$ · $\delta = 1/\alpha$.
+
+**Bordes:** $\psi$ y $\psi'$ continuas · pared infinita: solo $\psi = 0$.
+
+**Pozo infinito:** $E_n = \frac{h^2}{8mL^2}n^2$ · $\psi_n = \sqrt{2/L}\,\text{sen}(n\pi x/L)$ · electrón: $37{,}6\,n^2/L^2$ eV con $L$ en Å.
+
+**Una pared finita:** $\tan kL = -k/\alpha$.
+
+**Barrera al centro, $E > U_0$:** pares $\beta\tan\beta b = k\cot k(a - b)$ · impares $\beta\cot\beta b = -k\cot k(a - b)$.
+
+**Corriente:** $J = \frac{i\hbar}{2m}(\Psi\,\partial_x\Psi^* - \Psi^*\partial_x\Psi)$ · onda plana: $\pm\hbar k|A|^2/m$.
+
+**Escalón:** $R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2$ · $T = \frac{4k_1k_2}{(k_1 + k_2)^2}$ · si $E < U_0$, $R = 1$.
+
+**Túnel:** $T \approx 16\frac EU\left(1 - \frac EU\right)e^{-2\alpha a}$.
+
+**Cajas:** se suman las energías de cada eje.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Usar $R$ y $T$ sin deducirlos. La nota del enunciado lo prohíbe casi siempre.
+- Escribir $T = |C|^2/|A|^2$ en un escalón. Falta $k_2/k_1$.
+- Dejar la onda $e^{-ik_2x}$ en la última región, donde nada viene de la derecha.
+- Pedir continuidad de $\psi'$ en una pared infinita.
+- Decir que con $E < U_0$ no hay nada adentro del escalón. Hay probabilidad, no hay **corriente**.
+- Dibujar la energía **total** subiendo o bajando con el potencial. Es una recta horizontal.
+- Decir que al pasar por túnel la partícula pierde energía. Pierde **amplitud**: $\lambda$ es la misma a los dos lados.
+- En una caja 2D, contar $(1,2)$ y $(2,1)$ como dos niveles distintos.
+:::

@@ -1,0 +1,630 @@
+---
+title: "Hidrógeno, spin y láser"
+subtitle: "Un electrón en tres dimensiones, con su imán propio"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import numpy as np
+import diagramas_u7 as D7
+```
+
+Al terminar esta unidad vas a poder:
+
+- explicar de dónde salen $n$, $l$ y $m_l$, y encontrarlos a partir de una función de onda;
+- explicar la cuantización espacial y por qué $L_y$ no se conoce;
+- calcular cómo un imán separa las líneas de un espectro;
+- contar qué mostró Stern-Gerlach y qué es el spin;
+- responder las dos preguntas del último final de electrónicos: spin-órbita, y si el momento magnético está alineado con el momento total;
+- explicar un láser: emisión estimulada e inversión de población.
+
+```{python}
+#| label: fig-mapa-u7
+#| fig-cap: "El recorrido. Todo se tomó en algún final."
+D7.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+| Dónde | Qué | Puntos |
+|:--|:--|:-:|
+| **Electrónicos**, 10/12/2026 | ¿el momento magnético total está alineado con $\vec J$? | 1,5 |
+| **Electrónicos**, 10/12/2026 | ¿qué es la interacción spin-órbita? | 1 |
+| Común, 07/07/2026 | hallar $n$, $l$, $m_l$ de una función de onda | 1,5 |
+| Comunes, 07/07/2026 y 16/12/2026 | láser e inversión de población | 1,5 y 1,25 |
+| Comunes, 2023 a 2025 (tres) | emisión estimulada | hasta 1,25 |
+| Común, 15/07/2026 | doblete del sodio | 2,5 |
+| Común, 18/07/2025 | Stern-Gerlach con plata | 2,5 |
+| Común, 12/12/2025 | números cuánticos, cuantización espacial, $\vec L$-$\vec S$ | 4 |
+
+Si tenés poco tiempo: [spin-órbita](#sec-spin-orbita), [momento magnético total](#sec-mu-total) y [láser](#sec-laser).
+:::
+
+**En el libro (Serway):** secciones 42.4 a 42.7 (hidrógeno, números cuánticos, exclusión), 42.9 y 42.10 (láser).
+
+## De dónde salen los números cuánticos {#sec-numeros}
+
+### La ecuación, en tres dimensiones
+
+El electrón está atraído por el núcleo: $U(r) = -\dfrac{ke^2}{r}$. Es un pozo, pero redondo y en tres dimensiones. La ecuación es la misma de la unidad 5, con las tres derivadas:
+
+$$
+-\frac{\hbar^2}{2m}\nabla^2\psi - \frac{ke^2}{r}\,\psi = E\,\psi
+$$
+
+Como $U$ depende **solo de la distancia**, conviene usar coordenadas esféricas.
+
+```{python}
+#| label: fig-esfericas
+#| fig-cap: "r es la distancia al núcleo; θ, el ángulo con el eje z; φ, el ángulo alrededor del eje z."
+D7.esfericas()
+```
+
+### Separar variables
+
+*Final común del 12/12/2025, ejercicio 4c (1 punto): ¿cómo surgen los números cuánticos?*
+
+Se propone un producto, como en la caja 3D: $\psi = R(r)\,f(\theta)\,g(\varphi)$. Al reemplazar, la ecuación se parte en **tres**, una por variable. Cada una tiene soluciones aceptables solo para ciertos valores de una constante. Esas constantes son los números cuánticos.
+
+```{python}
+#| label: fig-separacion
+#| fig-cap: "Un número cuántico por variable. Cada uno nace de pedirle a su función que sea físicamente aceptable."
+D7.separacion()
+```
+
+**La más fácil se hace entera.** La ecuación en $\varphi$ es $\dfrac{d^2g}{d\varphi^2} = -m_l^2\,g$, y su solución es $g = e^{im_l\varphi}$. Dar una vuelta completa te deja en el mismo lugar, así que $g$ tiene que valer lo mismo:
+
+$$
+e^{im_l(\varphi + 2\pi)} = e^{im_l\varphi} \quad\Longrightarrow\quad e^{i2\pi m_l} = 1 \quad\Longrightarrow\quad \boxed{m_l = 0, \pm1, \pm2, \ldots}
+$$
+
+Es la misma idea que en el pozo: una condición de borde deja pasar solo algunos valores. Acá el "borde" es que el círculo cierra.
+
+Las otras dos son más largas y la cátedra pide solo el resultado: $f(\theta)$ explota en los polos salvo que $l$ sea entero y $l \ge |m_l|$. $R(r)$ explota lejos salvo que $n$ sea entero y $n \ge l + 1$.
+
+### Qué fija cada uno
+
+| Número | Valores | Qué fija | Fórmula |
+|:--|:--|:--|:--|
+| $n$, principal | $1, 2, 3, \ldots$ | la energía | $E_n = -\dfrac{13{,}6\ \text{eV}}{n^2}Z^2$ |
+| $l$, orbital | $0, 1, \ldots, n - 1$ | el módulo de $\vec L$ | $L = \sqrt{l(l+1)}\,\hbar$ |
+| $m_l$, magnético | $-l, \ldots, 0, \ldots, l$ | la componente $z$ de $\vec L$ | $L_z = m_l\hbar$ |
+
+Las letras: $l = 0, 1, 2, 3$ son **s, p, d, f**. El estado con $n = 3$, $l = 1$ se llama 3p.
+
+La función de onda es autofunción de los **tres** operadores a la vez: $\hat H$, $\hat L^2$ y $\hat L_z$. Por eso las tres magnitudes son nítidas:
+
+$$
+\hat H\psi_{nlm} = E_n\psi_{nlm} \qquad \hat L^2\psi_{nlm} = l(l+1)\hbar^2\,\psi_{nlm} \qquad \hat L_z\psi_{nlm} = m_l\hbar\,\psi_{nlm}
+$$
+
+**Degeneración.** La energía depende solo de $n$, así que muchos estados comparten nivel. Para cada $l$ hay $2l + 1$ valores de $m_l$. Sumando de $l = 0$ a $n - 1$ da $n^2$. Con las dos orientaciones del spin, que vemos más abajo, son $\boxed{2n^2}$.
+
+### Comparado con Bohr
+
+*Guía 7, adicional 2.*
+
+| | Bohr | Schrödinger |
+|:--|:--|:--|
+| Energías | $-13{,}6/n^2$ eV | las mismas ✔ |
+| Números cuánticos | uno | tres |
+| El electrón | en una órbita exacta | probabilidad en todo el espacio |
+| $L$ en el estado fundamental | $\hbar$ | **0** |
+
+El experimento le da la razón a Schrödinger en la última fila.
+
+```{python}
+#| label: fig-niveles-h
+#| fig-cap: "Las primeras líneas de Lyman (naranja) y de Balmer (azul). Al emitir un fotón, l cambia en 1: por eso todas las flechas son oblicuas. De 2s a 1s no se puede."
+D7.niveles()
+```
+
+Las **reglas de selección**: $\Delta l = \pm1$ y $\Delta m_l = 0, \pm1$. La razón es que el fotón se lleva momento angular, y el total se conserva.
+
+### Ejemplo 1 · Hallar $n$, $l$ y $m_l$ {.unnumbered}
+
+*Final común del 07/07/2026, ejercicio 3 (1,5 puntos).*
+
+$$
+\Psi = \frac29\sqrt{\frac2\pi}\,a_0^{-5/2}\,r\left(1 - \frac{r}{6a_0}\right)e^{-r/3a_0}\cos\theta\;e^{i\left(\frac{3{,}02\pi}{h}\right)t}
+$$
+
+$$
+\hat L^2 = -\hbar^2\left(\frac{\partial^2}{\partial\theta^2} + \frac{1}{\tan\theta}\frac{\partial}{\partial\theta} + \frac{1}{\text{sen}^2\theta}\frac{\partial^2}{\partial\varphi^2}\right) \qquad \hat L_z = -i\hbar\frac{\partial}{\partial\varphi}
+$$
+
+**La idea.** Cada operador solo ve una variable. Aplicalo, y leé el autovalor.
+
+**Paso 1. $n$ sale del tiempo.** La parte temporal es siempre $e^{-iEt/\hbar} = e^{-i2\pi Et/h}$. Comparando exponentes: $-2\pi E = 3{,}02\,\pi$, o sea $E = -1{,}51$ eV.
+
+$$
+n = \sqrt{\frac{13{,}6}{1{,}51}} = \boxed{3}
+$$
+
+**Paso 2. $l$ sale de $\theta$.** Derivá $\cos\theta$: primera $-\text{sen}\,\theta$, segunda $-\cos\theta$.
+
+$$
+\hat L^2\cos\theta = -\hbar^2\left(-\cos\theta - \frac{\cos\theta}{\text{sen}\,\theta}\,\text{sen}\,\theta\right) = 2\hbar^2\cos\theta
+$$
+
+$l(l + 1) = 2 \Rightarrow \boxed{l = 1}$.
+
+**Paso 3. $m_l$ sale de $\varphi$.** $\Psi$ no depende de $\varphi$: $\hat L_z\Psi = 0 \Rightarrow \boxed{m_l = 0}$.
+
+**Control:** $l = 1 < n = 3$ y $|m_l| \le l$ ✔. Es un 3p.
+
+::: {.callout-warning}
+### ⚠️ Ojo con el enunciado del 07/07/2026
+**Qué dice:** la constante de adelante es $\frac29\sqrt{2/\pi}$. **Qué va:** $\frac{2}{27}\sqrt{2/\pi}$; con la del enunciado, la probabilidad total da 9. **¿Cambia algo?** No: los autovalores no dependen de la constante.
+:::
+
+```{python}
+#| echo: true
+from scipy.integrate import quad
+R = lambda r: r * (1 - r / 6) * np.exp(-r / 3)             # a0 = 1
+angular = 4 * np.pi / 3   # ∫cos² en la esfera
+for c in (2 / 9, 2 / 27):
+    total = c**2 * (2 / np.pi) * angular * quad(lambda r: R(r)**2 * r**2, 0, 200)[0]
+    print(f"constante {c:.4f}: probabilidad total = {total:.2f}")
+```
+
+## Dónde está el electrón {#sec-radial}
+
+El estado fundamental, 1s, es el más simple: $\psi_{1s} = \dfrac{1}{\sqrt{\pi a_0^3}}\,e^{-r/a_0}$, con $a_0 = 0{,}529$ Å.
+
+¿A qué distancia es más probable encontrarlo? Ojo: $|\psi|^2$ es probabilidad **por volumen**, y es máxima en el centro. Pero a una distancia $r$ hay una cáscara de volumen $4\pi r^2\,dr$, y cerca del centro las cáscaras son diminutas. Lo que hay que graficar es
+
+$$
+\boxed{P(r) = 4\pi r^2|\psi|^2} \;\;(\text{estados s}) \qquad\Longrightarrow\qquad P_{1s} = \frac{4r^2}{a_0^3}e^{-2r/a_0}
+$$
+
+En general, $P(r) = r^2|R(r)|^2$.
+
+```{python}
+#| label: fig-radial
+#| fig-cap: "Densidad de probabilidad radial. No hay órbitas: hay distancias más y menos probables. El máximo de 1s cae en el radio de Bohr; el de 2p, en 4a₀."
+D7.radial()
+```
+
+### Ejemplo 2 · El radio más probable y el radio medio {.unnumbered}
+
+**Más probable:** derivá e igualá a cero.
+
+$$
+\frac{dP}{dr} \propto \left(2r - \frac{2r^2}{a_0}\right)e^{-2r/a_0} = 0 \quad\Longrightarrow\quad \boxed{r = a_0}
+$$
+
+**Medio:** $\langle r\rangle = \displaystyle\int_0^\infty r\,P(r)\,dr = \frac{4}{a_0^3}\cdot\frac{3!}{(2/a_0)^4} = \boxed{\frac32a_0}$. Es mayor que el más probable, porque la curva tiene una cola larga hacia afuera. Se usó $\int_0^\infty r^ne^{-\alpha r}dr = n!/\alpha^{n+1}$.
+
+**Probabilidad de que esté más lejos que $a_0$:** $\displaystyle\int_{a_0}^\infty P\,dr = 5e^{-2} = 68\ \%$.
+
+### Las formas
+
+Los estados s son esferas. Los demás tienen forma, dada por $f(\theta)g(\varphi)$.
+
+![Dónde es más probable encontrar al electrón, para tres estados. Del apunte de clase.](../soporte/img/orbitales.png){#fig-orbitales}
+
+## El momento angular {#sec-momento-angular}
+
+### Cuantización espacial
+
+*Final común del 12/12/2025, ejercicio 4b (1 punto).*
+
+$\vec L$ tiene módulo fijo, $\sqrt{l(l+1)}\,\hbar$, y componente $z$ fija, $m_l\hbar$. Entonces **el ángulo con el eje $z$ no puede ser cualquiera**:
+
+$$
+\boxed{\cos\theta = \frac{L_z}{L} = \frac{m_l}{\sqrt{l(l+1)}}}
+$$
+
+Eso es la **cuantización espacial**: solo ciertas orientaciones están permitidas.
+
+![Modelo vectorial para l = 2. A la izquierda, las cinco orientaciones. A la derecha, los conos: se conoce la altura, pero no hacia dónde apunta en el plano xy. Figura 42.13 de Serway.](../soporte/img/conos.png){#fig-conos}
+
+Para $l = 2$, $L = \sqrt6\,\hbar = 2{,}45\hbar$, y los ángulos son 35,3°; 65,9°; 90°; 114,1° y 144,7°.
+
+**$\vec L$ nunca queda alineado con el eje.** El máximo de $L_z$ es $l\hbar$, siempre menor que $\sqrt{l(l+1)}\,\hbar$. Si se alineara, $L_x$ y $L_y$ serían exactamente cero, las tres componentes se conocerían a la vez y se violaría la incertidumbre.
+
+### ¿Por qué $L_z$ y no $L_y$?
+
+*El mismo final, ejercicio 4d (1 punto).* Porque **nosotros** elegimos medir los ángulos desde el eje $z$. Con esa elección, $\psi$ depende de $\varphi$ como $e^{im_l\varphi}$, y es autofunción de $\hat L_z = -i\hbar\,\partial_\varphi$. No es autofunción de $\hat L_y$, porque $[\hat L_y, \hat L_z] \ne 0$.
+
+El eje $z$ no tiene nada especial. Un campo magnético sí marca una dirección, y por eso se lo pone sobre $z$.
+
+Si medís $L_y$, el resultado **también** es $m\hbar$ con $m$ entre $-l$ y $l$. Lo que pasa es que en el estado $\psi_{nlm}$ no podés anticipar cuál.
+
+### Ejemplo 3 · ¿Se viola Heisenberg al medir $L_x$? {.unnumbered}
+
+*Guía 7, adicional 3.* "Al medir $L_x$ en el átomo de hidrógeno se viola el principio de Heisenberg, porque se conocen simultáneamente $L_x$, $L_z$ y $L^2$."
+
+**Es falsa.** $L^2$ y $L_x$ sí se pueden conocer juntas, porque conmutan. Pero medir $L_x$ **cambia el estado**: pasa a ser una autofunción de $\hat L_x$, que no lo es de $\hat L_z$. El valor de $L_z$ que conocías ya no vale. No es que se midieron las dos a la vez: se ganó una y se perdió la otra.
+
+### Ejemplo 4 · Mediciones imposibles {.unnumbered}
+
+*Guía 7, adicional 9.* En el estado $\Psi_{311}$ se midió $L_x$ y salió, en unidades de $\hbar$: −1; −2; 0; −1,5; −1; +1; 0; +1,5; 0; +2; 0; +1. ¿Hay algún problema?
+
+Con $l = 1$, los únicos autovalores de $\hat L_x$ son $-\hbar$, $0$ y $+\hbar$. **Los valores ±1,5 y ±2 son imposibles.** Los demás están bien, y el promedio tiene que dar cero.
+
+### Ejemplo 5 · Superposición de estados del hidrógeno {.unnumbered}
+
+*Guía 7, adicional 5.* $\Psi = \sqrt{0{,}8}\,\Psi_{3l1} + \sqrt{0{,}2}\,\Psi_{21m}$, con $\langle L^2\rangle = 2\hbar^2$ y $\langle L_z\rangle = 0{,}6\hbar$. Hallá $l$ y $m$.
+
+Es la fórmula de la unidad 6, $\langle A\rangle = \sum|c|^2a$, aplicada dos veces:
+
+$$
+0{,}8\,l(l+1) + 0{,}2\cdot2 = 2 \;\Rightarrow\; l(l+1) = 2 \;\Rightarrow\; \boxed{l = 1}
+$$
+
+$$
+0{,}8\cdot1 + 0{,}2\,m = 0{,}6 \;\Rightarrow\; \boxed{m = -1}
+$$
+
+**Otro igual,** del final común del 09/12/2021: $\Psi = a\Psi_{5lm} + 0{,}577\,\Psi_{431}$, $\langle L^2\rangle = \frac{52}{3}\hbar^2$, $\langle L_z\rangle = 2{,}33\hbar$. Con $0{,}577^2 = \frac13$ queda $a^2 = \frac23$. Entonces $\frac23l(l+1) + \frac13\cdot12 = \frac{52}{3} \Rightarrow l = 4$, y $\frac23m + \frac13 = 2{,}33 \Rightarrow m = 3$.
+
+## El átomo en un campo magnético {#sec-zeeman}
+
+### El electrón que gira es un imán
+
+Una carga $-e$ que da una vuelta cada $T$ segundos es una corriente $e/T$. Una espira con corriente tiene momento magnético $\mu = IA$:
+
+$$
+\mu = \frac{e}{T}\,\pi r^2 = \frac{e\,v}{2\pi r}\,\pi r^2 = \frac{e\,v\,r}{2} = \frac{e}{2m}\,L \qquad (L = mvr)
+$$
+
+$$
+\boxed{\vec\mu_L = -\frac{e}{2m}\,\vec L = -\frac{\mu_B}{\hbar}\,\vec L} \qquad \mu_B = \frac{e\hbar}{2m} = 9{,}27\times10^{-24}\ \text{J/T} = 5{,}79\times10^{-5}\ \text{eV/T}
+$$
+
+$\mu_B$ es el **magnetón de Bohr**. El signo menos es porque la carga es negativa.
+
+```{python}
+#| label: fig-espira
+#| fig-cap: "El electrón en su órbita, visto como una espira."
+D7.espira()
+```
+
+### Efecto Zeeman normal
+
+Un imán en un campo tiene energía $U = -\vec\mu\cdot\vec B$. Con $\vec B$ sobre $z$:
+
+$$
+U = +\frac{\mu_B}{\hbar}L_zB = m_l\,\mu_BB \quad\Longrightarrow\quad \boxed{E = E_n + m_l\,\mu_BB}
+$$
+
+El campo **rompe la degeneración**: estados con el mismo $n$ y distinto $m_l$ ya no tienen la misma energía. De ahí el nombre "número cuántico magnético".
+
+```{python}
+#| label: fig-zeeman
+#| fig-cap: "Una línea se vuelve tres. Como Δm solo puede ser −1, 0 o +1, siempre son tres, sin importar cuántos niveles haya."
+D7.zeeman()
+```
+
+La separación es minúscula comparada con $hf_0$. Entonces se puede derivar $\lambda = hc/E$:
+
+$$
+\Delta E = \mu_BB \quad\Longrightarrow\quad \boxed{\Delta\lambda = \frac{\lambda^2}{hc}\,\mu_BB}
+$$
+
+### Ejemplo 6 · Las tres longitudes de onda {.unnumbered}
+
+*Guía 7, adicional 6.* Transición de $l = 3$ a $l = 2$, con $\lambda = 400$ nm. Se aplica $B = 0{,}2$ T. ¿Qué se mide?
+
+$$
+\Delta\lambda = \frac{(400\ \text{nm})^2}{1240\ \text{eV·nm}}\cdot5{,}79\times10^{-5}\cdot0{,}2 = 0{,}0015\ \text{nm}
+$$
+
+$\boxed{399{,}9985\ \text{nm},\ 400\ \text{nm}\ \text{y}\ 400{,}0015\ \text{nm}}$. Son **tres**, aunque arriba haya 7 niveles y abajo 5.
+
+### Ejemplo 7 · ¿Qué campo hace falta? {.unnumbered}
+
+*Guía 7, adicional 8.* Un espectrómetro distingue 0,5 Å en 5000 Å. ¿Qué campo se necesita para ver el efecto?
+
+$$
+B = \frac{hc\,\Delta\lambda}{\mu_B\lambda^2} = \frac{12\,400\cdot0{,}5}{5{,}79\times10^{-5}\cdot5000^2} = \boxed{4{,}28\ \text{T}}
+$$
+
+Es mucho: un imán de heladera tiene unos 0,01 T. Al revés, midiendo $\Delta\lambda$ se obtiene $\dfrac em = \dfrac{4\pi c\,\Delta\lambda}{\lambda^2B}$. *(Guía 7, adicional 7: 422,6 nm, 3 T y 0,25 Å dan $1{,}76\times10^{11}$ C/kg.)*
+
+### Ejemplo 8 · Nítidos y difusos en $\Psi_{21-1}$ {.unnumbered}
+
+*Guía 7, adicional 11.* ¿Cuánto vale $\langle\mu_z\rangle$? Con $B = 0{,}1$ T sobre $z$, ¿cuánto valen $\langle L_x\rangle$, $\langle L_y\rangle$, $\langle L_z\rangle$ y $\langle E\rangle$?
+
+**a)** $\langle\mu_z\rangle = -\dfrac{\mu_B}{\hbar}(-\hbar) = \boxed{+\mu_B}$.
+
+**b)**
+
+| Magnitud | Valor | ¿Nítida? |
+|:--|:--|:--|
+| $E$ | $-3{,}4\ \text{eV} - 5{,}8\times10^{-6}\ \text{eV}$ | sí |
+| $L^2$ | $2\hbar^2$ | sí |
+| $L_z$ | $-\hbar$ | sí |
+| $L_x$, $L_y$ | 0 en promedio | **no**: una medición da $-\hbar$, 0 o $+\hbar$ |
+
+El corrimiento es de una parte en un millón, pero un buen espectrómetro lo ve.
+
+## El spin {#sec-spin}
+
+### El experimento de Stern y Gerlach
+
+Un haz de átomos de plata pasa por un imán **no uniforme**. En un campo uniforme, un imancito gira pero no se desplaza. Si el campo cambia de un lugar a otro, un polo recibe más fuerza que el otro y aparece una fuerza neta:
+
+$$
+F_z = \mu_z\,\frac{dB}{dz}
+$$
+
+![Horno, colimador, imán y placa. A la derecha: según cómo esté orientado, el imancito se desvía hacia arriba, hacia abajo, o nada. Del apunte de clase.](../soporte/img/stern-gerlach.png){#fig-stern-gerlach}
+
+La desviación en la placa mide $\mu_z$. ¿Qué dibujo aparece?
+
+```{python}
+#| label: fig-stern
+#| fig-cap: "Clásicamente, μ apunta para cualquier lado y sale una mancha. El electrón externo de la plata tiene l = 0, así que el momento orbital no predice ninguna desviación. Salieron dos rayas."
+D7.stern()
+```
+
+**Dos** no se puede explicar con $\vec L$, porque $2l + 1$ es siempre **impar**. Hace falta otro momento angular con $2s + 1 = 2$, es decir, $s = \frac12$: el **spin**.
+
+### Qué es el spin
+
+Es un momento angular **propio** del electrón, intrínseco, como su masa o su carga. No es una bolita girando: para tener ese momento, la superficie debería moverse más rápido que la luz. No tiene análogo clásico.
+
+| | Orbital | Spin |
+|:--|:--|:--|
+| Módulo | $L = \sqrt{l(l+1)}\,\hbar$ | $S = \sqrt{\frac12\cdot\frac32}\,\hbar = \frac{\sqrt3}{2}\hbar$, siempre |
+| Componente $z$ | $m_l\hbar$ | $S_z = m_s\hbar = \pm\frac12\hbar$ |
+| Momento magnético | $\vec\mu_L = -\dfrac{\mu_B}{\hbar}\vec L$ | $\vec\mu_S = -g\,\dfrac{\mu_B}{\hbar}\vec S$, con $g \approx 2$ |
+
+Mirá el **factor $g \approx 2$**: el spin produce el doble de imán que el orbital por cada unidad de momento angular. Por eso, aunque $S_z$ sea medio $\hbar$, $\mu_z = \pm\mu_B$, un magnetón entero. Ese 2 vuelve enseguida.
+
+El estado completo de un electrón se da con **cuatro** números: $n, l, m_l, m_s$.
+
+### Ejemplo 9 · Stern-Gerlach con plata {.unnumbered}
+
+*Final común del 18/07/2025, ejercicio 4 (1,5 + 1 puntos).* Átomos de plata ($1{,}7928\times10^{-25}$ kg) a 100 m/s cruzan un imán de 1 m y se desvían 1 mm. **a)** ¿Cuánto vale el gradiente del campo? **b)** ¿Qué propiedad pone en evidencia?
+
+Es un tiro oblicuo: velocidad constante a lo largo, aceleración constante de costado.
+
+- Tiempo adentro: $t = x/v = 1/100 = 0{,}01$ s.
+- Desviación: $y = \frac12at^2$, con $a = \dfrac Fm = \dfrac{\mu_B}{m}\dfrac{dB}{dy}$.
+
+$$
+\frac{dB}{dy} = \frac{2m\,y\,v^2}{\mu_B\,x^2} = \frac{2\cdot1{,}7928\times10^{-25}\cdot10^{-3}\cdot100^2}{9{,}27\times10^{-24}\cdot1^2} = \boxed{0{,}387\ \text{T/m}}
+$$
+
+**b)** La existencia del **spin** y su cuantización: solo dos orientaciones.
+
+::: {.callout-warning}
+### ⚠️ Ojo con la resolución en fondo negro de este examen
+**Qué dice:** usa $t = 100$ s. **Qué va:** $t = 0{,}01$ s. **Por qué:** el tiempo es distancia sobre velocidad, $1/100$, y está invertido.
+:::
+
+## Spin-órbita y momento total {#sec-spin-orbita}
+
+### ¿Qué es la interacción spin-órbita?
+
+*Final de **electrónicos** del 10/12/2026, ejercicio 3b (1 punto).*
+
+Es la interacción entre **el momento magnético de spin** del electrón y **el campo magnético interno** que produce su propio movimiento alrededor del núcleo.
+
+¿De dónde sale ese campo, si nadie puso un imán? Parate en el electrón: desde ahí, es el **núcleo**, cargado, el que gira a tu alrededor. Una carga que gira es una espira, y crea un campo en su centro, que es donde estás vos.
+
+```{python}
+#| label: fig-marcos-so
+#| fig-cap: "El mismo átomo desde dos puntos de vista. En el del electrón hay un campo magnético, paralelo a L."
+D7.marcos_so()
+```
+
+El spin puede quedar a favor o en contra de ese campo, y cada caso tiene otra energía:
+
+$$
+\boxed{\Delta E = -\vec\mu_S\cdot\vec B_{int} \;\propto\; \vec S\cdot\vec L}
+$$
+
+| $\vec S$ respecto de $\vec L$ | Energía |
+|:--|:--|
+| paralelo ($j = l + \frac12$) | sube |
+| antiparalelo ($j = l - \frac12$) | baja |
+
+**Consecuencia:** cada nivel con $l \ne 0$ se parte en dos, **sin ningún campo externo**. Es la **estructura fina**. Con $l = 0$ no hay órbita que genere campo, y no se desdobla.
+
+### El momento cinético total
+
+*Final común del 12/12/2025, ejercicio 4a (1 punto): el acoplamiento $\vec L$-$\vec S$.*
+
+Por esa interacción, $\vec L$ y $\vec S$ se hacen torque mutuamente y **precesan** alrededor de su suma, como dos trompos. Por separado, su dirección no se conserva. Lo que sí se conserva es el **momento cinético total**:
+
+$$
+\boxed{\vec J = \vec L + \vec S} \qquad J = \sqrt{j(j+1)}\,\hbar \qquad j = |l \pm \tfrac12| \qquad J_z = m_j\hbar
+$$
+
+Para sacar $\vec S\cdot\vec L$, elevá $\vec J$ al cuadrado: $J^2 = L^2 + S^2 + 2\,\vec L\cdot\vec S$. Entonces *(guía 7, adicional 12b)*
+
+$$
+\langle\vec L\cdot\vec S\rangle = \frac{\hbar^2}{2}\left[j(j+1) - l(l+1) - s(s+1)\right]
+$$
+
+**Notación:** $nl_j$. Un electrón p puede estar en $p_{1/2}$ o en $p_{3/2}$.
+
+### ¿El momento magnético está alineado con $\vec J$? {#sec-mu-total}
+
+*Final de **electrónicos** del 10/12/2026, ejercicio 3a (1,5 puntos).* ¿El momento dipolar magnético total del electrón en un átomo está alineado con su momento cinético total?
+
+**Respuesta: no.** Sumá los dos momentos magnéticos:
+
+$$
+\vec\mu = \vec\mu_L + \vec\mu_S = -\frac{\mu_B}{\hbar}\left(\vec L + g\,\vec S\right)
+$$
+
+Con $g \approx 2$, y usando $\vec J = \vec L + \vec S$:
+
+$$
+\boxed{\vec\mu = -\frac{\mu_B}{\hbar}\left(\vec L + 2\vec S\right) = -\frac{\mu_B}{\hbar}\left(\vec J + \vec S\right)}
+$$
+
+Si $g$ valiera 1, quedaría $\vec\mu \propto \vec J$ y estarían sobre la misma recta. **El factor 2 del spin es el que los desalinea**: sobra un $\vec S$, que no tiene la dirección de $\vec J$.
+
+```{python}
+#| label: fig-vector-j
+#| fig-cap: "A escala, para l = 1 y j = 3/2. μ apunta hacia abajo por la carga negativa, pero torcido."
+D7.vector_j()
+```
+
+La excepción es $l = 0$: ahí $\vec J = \vec S$, y $\vec\mu$ queda en la misma recta que $\vec J$, en sentido opuesto.
+
+### Ejemplo 10 · El doblete del sodio {.unnumbered}
+
+*Final común del 15/07/2026, ejercicio 2 (1,25 + 1,25 puntos).* El sodio emite dos líneas amarillas muy juntas: 588,995 y 589,592 nm. El estado fundamental es $1s^22s^22p^63s^1$ y el primer excitado, $1s^22s^22p^63p^1$. **a)** Explicá el desdoblamiento. **b)** Calculá el campo magnético responsable.
+
+**a)** Al calentar el gas, los choques suben el electrón externo de 3s a 3p. Al volver, emite un fotón: es un **espectro de emisión**, de líneas. El nivel 3p tiene $l = 1$, así que por **interacción spin-órbita** se parte en dos: $3p_{3/2}$ y $3p_{1/2}$. El 3s tiene $l = 0$ y no se parte. Dos niveles de partida y uno de llegada: dos líneas. Es el **doblete** del sodio, y el desdoblamiento se llama estructura fina.
+
+```{python}
+#| label: fig-sodio
+#| fig-cap: "El salto más largo es el de menor longitud de onda. La separación está muy exagerada: real, es una parte en mil."
+D7.sodio()
+```
+
+**b)** La diferencia de energía entre los dos niveles:
+
+$$
+\Delta E = hc\left(\frac{1}{\lambda_1} - \frac{1}{\lambda_2}\right) = 1240\left(\frac{1}{588{,}995} - \frac{1}{589{,}592}\right) = 2{,}13\times10^{-3}\ \text{eV}
+$$
+
+El spin a favor o en contra del campo cambia la energía en $\pm\mu_BB$. Entre uno y otro hay $2\mu_BB$:
+
+$$
+B = \frac{\Delta E}{2\mu_B} = \frac{2{,}13\times10^{-3}}{2\cdot5{,}79\times10^{-5}} = \boxed{18{,}4\ \text{T}}
+$$
+
+El electrón siente adentro del átomo un campo más grande que el de un resonador hospitalario, que ronda 1,5 a 3 T.
+
+### Efecto Zeeman anómalo
+
+*Guía 7, adicional 12c.* En muchos átomos el campo externo no da tres líneas, sino más. Se lo llamó "anómalo" porque se descubrió antes que el spin. Es lo normal: **el "normal" es el que ignora el spin.**
+
+Con un campo débil, cada nivel de $j$ dado se parte en $2j + 1$, y la separación depende del nivel, porque $\vec\mu$ no está alineado con $\vec J$. Para el hidrógeno, de $n = 2$ a $n = 1$:
+
+| | Zeeman normal (sin spin) | Zeeman anómalo (con spin) |
+|:--|:--|:--|
+| Niveles de arriba | 2p en 3 | $2p_{3/2}$ en 4 y $2p_{1/2}$ en 2 |
+| Niveles de abajo | 1s en 1 | $1s_{1/2}$ en 2 |
+| Líneas | 3 | 6 + 4 = **10** |
+
+## Principio de exclusión {#sec-pauli}
+
+**Dos electrones no pueden tener los mismos cuatro números cuánticos.** Es el **principio de exclusión de Pauli**, y vale para todas las partículas de spin semientero, los **fermiones**: electrones, protones, neutrones. Las de spin entero, los **bosones** (como el fotón), pueden amontonarse en el mismo estado.
+
+De ahí sale la tabla periódica: como cada capa tiene $2n^2$ lugares, se llenan en 2, 8, 18… Y de ahí sale **toda la estadística de la unidad 8**.
+
+### Ejemplo 11 · Cuatro electrones en un pozo, con campo {.unnumbered}
+
+*Guía 7, adicional 13.* Cuatro electrones que no interactúan están en un pozo infinito de 6 Å, con $B = 1$ T. Tres ocupan los niveles más bajos posibles. El cuarto está en $n = 4$ con $m_s = -\frac12$, y baja al nivel más bajo posible en un solo salto. ¿Qué energía tiene el fotón?
+
+**Los niveles.** $E_n = n^2\cdot1{,}045$ eV: 1,04; 4,18; 9,40 y 16,71 eV. El campo suma $\pm\mu_BB$ según el spin: con $m_s = -\frac12$, **baja** 0,000058 eV.
+
+**Quién está dónde.** En $n = 1$ entran dos. El tercero va a $n = 2$, y el lugar más bajo es el de $m_s = -\frac12$. Queda libre $n = 2$ con $m_s = +\frac12$.
+
+```{python}
+#| label: fig-electrones-pozo
+#| fig-cap: "Las flechas son los spines. El lugar libre más bajo es n = 2, con el otro spin."
+D7.electrones_pozo()
+```
+
+**El fotón:** $E_4 - E_2 = 16{,}71 - 4{,}18 = \boxed{12{,}54\ \text{eV}}$. La corrección por el campo es de una diezmilésima de eV y no se nota.
+
+Fijate en el detalle: para entrar ahí, el electrón tiene que **dar vuelta el spin**. Si se exigiera que lo conserve, $n = 2$ estaría ocupado y solo podría caer a $n = 3$, con 7,31 eV.
+
+::: {.callout-warning}
+### ⚠️ Ojo con la guía 7 resuelta
+**Qué dice:** en el 13, el tercer electrón queda con $m_s = +\frac12$, y el resultado es 12,48 eV. **Qué va:** el más bajo es $m_s = -\frac12$, y son 12,54 eV. **Por qué:** $\vec\mu$ es opuesto a $\vec S$, así que con spin hacia abajo el imán queda a favor del campo. Los $2{,}0082\times10^{-18}$ J están bien; falló el pase a eV.
+:::
+
+## El láser {#sec-laser}
+
+### Las tres cosas que pueden pasar
+
+```{python}
+#| label: fig-procesos
+#| fig-cap: "Las tres interacciones entre un átomo de dos niveles y un fotón de energía hf = E₂ − E₁."
+D7.procesos()
+```
+
+- **Absorción:** el átomo está abajo, llega un fotón de energía justa, lo absorbe y sube.
+- **Emisión espontánea:** el átomo está arriba y baja solo, en unos $10^{-8}$ s. El fotón sale en cualquier dirección. Así funciona una lámpara.
+- **Emisión estimulada:** el átomo está arriba y **llega un fotón** con $hf = E_2 - E_1$ antes de que baje solo. Lo obliga a bajar, y salen **dos fotones idénticos**: misma frecuencia, misma fase, misma dirección.
+
+*La emisión estimulada se tomó en los finales comunes del 11/12/2023, 11/07/2025 y 19/12/2025.* En la respuesta no pueden faltar: que el átomo **ya está excitado**, que el fotón incidente tiene **exactamente** la energía del salto, que **no se absorbe**, y que el nuevo es **igual y en fase**.
+
+Para un electrónico: es un **amplificador de luz**. Entra uno, salen dos, y esos dos sacan cuatro.
+
+### Inversión de población
+
+*Finales comunes del 07/07/2026 (1,5 puntos) y del 16/12/2026 (1,25 puntos).* ¿Por qué es importante la inversión de población en un láser, y cómo se consigue?
+
+**Por qué.** Un fotón que llega tiene la **misma probabilidad** de ser absorbido por un átomo de abajo que de estimular a uno de arriba. Gana la mayoría. En equilibrio casi todos están abajo, así que la luz se absorbe. Para que se amplifique tiene que haber **más átomos arriba que abajo**: eso es la **inversión de población**.
+
+¿Cuán lejos está el equilibrio? Para un salto de 2 eV a 300 K, la fracción de átomos arriba es del orden de $e^{-E/k_BT} = e^{-2/0{,}02585} \approx 10^{-34}$. Ninguno. Y calentar no alcanza: por más temperatura que haya, abajo siempre hay más.
+
+**Cómo se consigue.** Con dos ingredientes:
+
+1. **Bombeo:** entregar energía desde afuera (una descarga eléctrica, otra luz) para subir átomos.
+2. **Un estado metaestable:** un nivel del que es difícil bajar solo. Dura cerca de $10^{-3}$ s, en lugar de $10^{-8}$. Los átomos se acumulan ahí.
+
+Se bombea a un nivel $E_3$, que cae rápido al metaestable $E_2$. Ahí se juntan hasta superar a los de $E_1$.
+
+```{python}
+#| label: fig-poblacion
+#| fig-cap: "A la izquierda, lo normal. A la derecha, un láser de tres niveles. Con solo dos niveles no se puede: el mismo bombeo que sube átomos los haría bajar, y a lo sumo empatan."
+D7.poblacion()
+```
+
+### El láser completo
+
+Falta que los fotones pasen muchas veces por el medio: se lo encierra entre **dos espejos**, uno de ellos apenas transparente. Los que viajan sobre el eje rebotan y se multiplican. Los demás se pierden por los costados. Es un amplificador con **realimentación**, o sea, un oscilador.
+
+![Un láser: medio activo, bombeo y dos espejos. Figura 42.29 de Serway.](../soporte/img/laser.png){#fig-laser}
+
+El resultado es luz **coherente** (en fase), **monocromática** (una sola frecuencia) y **direccional**. El de helio-neón da 632,8 nm, rojo.
+
+En electrónica: un diodo láser hace lo mismo con una juntura. El bombeo es la corriente, y la inversión es tener electrones en la banda de conducción y huecos en la de valencia. Las bandas están en la [unidad 9](09-conduccion-y-bandas.qmd).
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**Números:** $n \ge 1$ · $l = 0 \ldots n - 1$ · $m_l = -l \ldots l$ · $m_s = \pm\frac12$. Degeneración $2n^2$.
+
+**Autovalores:** $E_n = -13{,}6Z^2/n^2$ eV · $L^2 = l(l+1)\hbar^2$ · $L_z = m_l\hbar$.
+
+**Radial:** $P(r) = r^2|R|^2$. En 1s, máximo en $a_0$ y $\langle r\rangle = 1{,}5a_0$.
+
+**Cuantización espacial:** $\cos\theta = m_l/\sqrt{l(l+1)}$.
+
+**Selección:** $\Delta l = \pm1$, $\Delta m_l = 0, \pm1$.
+
+**Zeeman normal:** $E = E_n + m_l\mu_BB$ · $\Delta\lambda = \lambda^2\mu_BB/hc$ · tres líneas.
+
+**Stern-Gerlach:** $F = \mu_z\,dB/dz$ · dos rayas ⇒ $s = \frac12$ · $dB/dy = 2myv^2/\mu_Bx^2$.
+
+**Spin-órbita:** $\vec\mu_S$ con el $\vec B$ del núcleo visto desde el electrón. Paralelos: más energía. Sodio: $B = \Delta E/2\mu_B = 18{,}4$ T.
+
+**Total:** $\vec J = \vec L + \vec S$ · $j = |l \pm \frac12|$ · $\vec\mu = -\frac{\mu_B}{\hbar}(\vec J + \vec S)$: **no** alineado.
+
+**Láser:** emisión estimulada + inversión de población (bombeo + metaestable) + espejos.
+
+**Constantes:** $\mu_B = 9{,}27\times10^{-24}$ J/T $= 5{,}79\times10^{-5}$ eV/T.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Poner $L = l\hbar$. Es $\sqrt{l(l+1)}\,\hbar$; $l\hbar$ es el máximo de $L_z$.
+- Decir que $L_x$ "no está cuantizado". Está cuantizado, pero no es nítido en $\psi_{nlm}$.
+- Leer $E$ del exponente temporal sin fijarse en el signo.
+- Decir que el spin es el electrón girando sobre sí mismo.
+- Explicar spin-órbita con un campo **externo**. El campo es interno.
+- Olvidar el factor $g = 2$ del spin: arruina la respuesta sobre $\vec\mu$ y $\vec J$.
+- Dividir por $\mu_B$ y no por $2\mu_B$ en el doblete.
+- Decir que en la emisión estimulada el fotón incidente se absorbe.
+- Explicar el láser sin nombrar el estado metaestable.
+:::

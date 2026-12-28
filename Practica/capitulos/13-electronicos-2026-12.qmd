@@ -1,0 +1,124 @@
+---
+title: "Final de electrónicos · 10/12/2026"
+subtitle: "Cuatro ejercicios, 10 puntos"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import diagramas_practica as D
+```
+
+El más nuevo, y el mejor modelo de lo que viene: **sin relatividad**, con conducción, spin y partículas. El final común del mismo día comparte los ejercicios 3 y 4, y su ejercicio 1 es el mismo potencial con $E < U_0$. La cátedra resolvió ese común, por eso los ejercicios 1 y 2 de acá **no tienen resolución propia**.
+
+| Ejercicio | Qué toma | A qué volver |
+|:--|:--|:--|
+| [Ejercicio 1 · Pozo infinito con barrera, por encima](#ej-1) | ecuaciones trascendentes | [Unidad 5, ejemplo 2 (El del último final de electrónicos)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-2-el-del-último-final-de-electrónicos) |
+| [Ejercicio 2 · Conducción clásica y bandas](#ej-2) | Drude y bandas | [Unidad 9, La respuesta para el examen](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-respuesta-drude); [Unidad 9, Conductor, aislante, semiconductor](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-tres) |
+| [Ejercicio 3 · Momento magnético y spin-órbita](#ej-3) | spin y momento total | [Unidad 7, ¿El momento magnético está alineado con $\vec J$?](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-mu-total); [Unidad 7, Spin-órbita y momento total](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-spin-orbita) |
+| [Ejercicio 4 · Antipartículas y el imán del neutrón](#ej-4) | partículas | [Unidad 10, ¿Puede una partícula ser su propia antipartícula?](../../../Teoria/_book/capitulos/10-particulas.html#sec-propia); [Unidad 10, El imán del neutrón](../../../Teoria/_book/capitulos/10-particulas.html#sec-neutron) |
+
+: {tbl-colwidths="[38,30,32]"}
+
+## Ejercicio 1 · Pozo infinito con barrera, por encima {#ej-1 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de electrónicos 10/12/2026, ejercicio 1 (2,5 puntos).** Un objeto cuántico de masa $m$ se encuentra en la siguiente distribución de energía potencial:
+
+$$
+U(x) = \begin{cases} \infty & x \le -a \\ 0 & -a < x \le -b \\ U_0 & -b < x < b \\ 0 & b \le x < a \\ \infty & x > a \end{cases}
+$$
+
+Para la energía $E > U_0$ obtener la/s ecuación/es trascendente/s que permite/n calcular los niveles de energía.
+
+```{python}
+#| label: fig-barrera
+#| fig-cap: "El potencial del enunciado, con E por encima de la barrera (dibujo mío)."
+D.potencial([(-5, -1, 0), (-1, 1, 5), (1, 5, 0)], E=7.5, marcas={-5: "$-a$", -1: "$-b$", 1: "$b$", 5: "$a$"}, U0=5, paredes=(-5, 5))
+```
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+Con $k = \dfrac{\sqrt{2mE}}{\hbar}$ y $\beta = \dfrac{\sqrt{2m(E - U_0)}}{\hbar}$:
+
+$$
+\boxed{k\cot k(a - b) = \beta\tan\beta b}\ \ \text{(pares)} \qquad \boxed{k\cot k(a - b) = -\beta\cot\beta b}\ \ \text{(impares)}
+$$
+
+Las comprobé contra los niveles calculados numéricamente. Si te quedó otra forma, probá si es la misma: hay muchas maneras de escribirlas.
+
+**📂 Tu resolución:** no hay una para este caso. La del mismo potencial con $E < U_0$ está en `finales-whatsapp/Photo.pdf`, págs. 1 a 3: el planteo es igual, y cambia la zona central.
+
+**📘 Teoría:** [Unidad 5, ejemplo 2 (El del último final de electrónicos)](../../../Teoria/_book/capitulos/05-schrodinger-1d.html#ejemplo-2-el-del-último-final-de-electrónicos).
+:::
+
+## Ejercicio 2 · Conducción clásica y bandas {#ej-2 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de electrónicos 10/12/2026, ejercicio 2 (2,5 puntos).**
+
+a) *(1,5 puntos)* Explicar el fenómeno de la conducción eléctrica en los metales en términos del modelo clásico. Obtener una expresión de la conductividad de un metal. ¿Qué explica y qué fallas tiene este modelo?
+
+b) *(1 punto)* Explicar qué es un conductor en términos de la teoría de bandas.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) $\boxed{\sigma = \dfrac{ne^2\tau}{m_e}}$, con $\tau = \ell/v_{media}$. **Explica** la ley de Ohm: $\sigma$ no depende de $E$. **Falla** en el valor de la resistividad, en cómo cambia con la temperatura ($\sqrt T$ en vez de $T$) y en el calor específico de los electrones.
+
+b) Tiene una banda **parcialmente llena** (o dos que se superponen). Los electrones de arriba tienen estados vacíos pegados, así que cualquier campo, por chico que sea, los puede acelerar.
+
+**📂 Tu resolución:** **no la encontré en el material**.
+
+**📘 Teoría:** [Unidad 9, La respuesta para el examen](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-respuesta-drude); [Unidad 9, Conductor, aislante, semiconductor](../../../Teoria/_book/capitulos/09-conduccion-y-bandas.html#sec-tres).
+:::
+
+## Ejercicio 3 · Momento magnético y spin-órbita {#ej-3 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de electrónicos 10/12/2026, ejercicio 3 (2,5 puntos).**
+
+a) *(1,5 puntos)* Considerar el átomo de hidrógeno. El momento dipolar magnético total del electrón, ¿está alineado con el momento cinético total? Justificar dando una respuesta breve y sencilla.
+
+b) *(1 punto)* En átomos monoelectrónicos, ¿qué es la interacción spin-órbita?
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) **No.** $\vec\mu = -\dfrac{\mu_B}{\hbar}(\vec L + 2\vec S) = \boxed{-\dfrac{\mu_B}{\hbar}(\vec J + \vec S)}$. El spin entra con el doble de peso ($g \approx 2$), entonces $\vec\mu$ no es paralelo a $\vec J$, salvo que $\vec L = 0$.
+
+b) Es la energía del **imán del spin** en el **campo magnético que ve el electrón**: desde el electrón, el que gira es el núcleo, y esa carga en movimiento produce un $\vec B$. $U = -\vec\mu_S\cdot\vec B \propto \vec L\cdot\vec S$.
+
+**📂 Tu resolución:** `finales-whatsapp/Photo.pdf`, pág. 5.
+
+**📘 Teoría:** [Unidad 7, ¿El momento magnético está alineado con $\vec J$?](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-mu-total); [Unidad 7, Spin-órbita y momento total](../../../Teoria/_book/capitulos/07-hidrogeno-y-spin.html#sec-spin-orbita).
+:::
+
+## Ejercicio 4 · Antipartículas y el imán del neutrón {#ej-4 .ejercicio}
+
+::: {.callout-note appearance="simple" icon=false}
+**📄 Final de electrónicos 10/12/2026, ejercicio 4 (2,5 puntos).**
+
+a) *(1,25 puntos)* ¿Puede una partícula ser su propia antipartícula? Comentar por qué sí o por qué no. En caso de una respuesta positiva dar ejemplos.
+
+b) *(1,25 puntos)* El neutrón, ¿tiene un momento dipolar magnético? Comentar por qué sí o por qué no.
+:::
+
+::: {.callout-tip collapse="true"}
+### Resultado y dónde está resuelto
+a) **Sí**, si **todas** sus cargas son cero: eléctrica, bariónica, leptónica y las demás. Ejemplos: el fotón, el $Z^0$ y el $\pi^0$. No alcanza con ser neutra: el neutrón tiene número bariónico 1, y su antipartícula es otra.
+
+b) **Sí**, aunque su carga total sea cero. No es elemental: está hecho de quarks con carga y spin. Es negativo: apunta al revés que el spin.
+
+**📂 Tu resolución:** `finales-whatsapp/Photo.pdf`, págs. 5 y 6.
+
+**📘 Teoría:** [Unidad 10, ¿Puede una partícula ser su propia antipartícula?](../../../Teoria/_book/capitulos/10-particulas.html#sec-propia); [Unidad 10, El imán del neutrón](../../../Teoria/_book/capitulos/10-particulas.html#sec-neutron).
+:::
+
+::: {.callout-warning collapse="true"}
+### ⚠️ Ojo con los ejemplos de la resolución
+**Qué dice:** "bosones, gravitón, mesones neutros". **Qué va:** *algunos* bosones y *algunos* mesones neutros. **Por qué:** el $W^+$ es un bosón y su antipartícula es el $W^-$; el $K^0$ es un mesón neutro y su antipartícula, el $\bar K^0$, es otra. Con la regla de anular la respuesta si mezclás algo mal, conviene nombrar los seguros: fotón, $Z^0$ y $\pi^0$.
+:::

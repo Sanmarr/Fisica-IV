@@ -1,0 +1,583 @@
+---
+title: "Ondas de materia"
+subtitle: "Si la luz choca como una bola, un electrón puede ondular"
+---
+
+```{python}
+import sys
+sys.dont_write_bytecode = True      # no llena la carpeta de __pycache__
+sys.path.insert(0, "soporte")
+from estilo import *
+import numpy as np
+import diagramas_u3 as D3
+```
+
+Al terminar esta unidad vas a poder:
+
+- calcular la longitud de onda de cualquier partícula, rápida o lenta;
+- decidir, con una cuenta, si un electrón se va a comportar como onda o como partícula;
+- explicar y calcular el experimento de Davisson y Germer;
+- enunciar bien el principio de incertidumbre y usarlo para **estimar** energías, tamaños y tiempos.
+
+```{python}
+#| label: fig-mapa-u3
+#| fig-cap: "El recorrido. Todo está en naranja porque de todo hubo algún ejercicio de examen."
+D3.recorrido()
+```
+
+::: {.callout-note}
+### Cómo leer este capítulo
+| Dónde | Qué | Puntos |
+|:--|:--|:-:|
+| Final de **electrónicos**, 12/12/2024 | Davisson-Germer, resuelto como escalón de potencial (se ve en la [unidad 5](05-schrodinger-1d.qmd)) | 3 |
+| Final común, 12/12/2024, tema 1 | el electrón de Thomson, ¿onda o partícula? | 1,5 |
+| Final común, 18/07/2024 | energía mínima de un nucleón, por incertidumbre | 2 |
+| Final común, 18/07/2024 | por qué en Davisson-Germer no salen rayos X | 1,5 |
+| Finales comunes, 11/12/2023 y 11/07/2025 | estimar cuánto dura el estado $n = 2$ | 1,25 |
+| Recuperatorios de 2025 | selector de neutrones; Compton y después Bragg; $f$ y $\lambda$ de una partícula | 2,5; 2,5 y 2 |
+
+Si tenés poco tiempo: [De Broglie](#sec-de-broglie), [Davisson-Germer](#sec-davisson) e [incertidumbre](#sec-incertidumbre).
+:::
+
+**En el libro (Serway):** secciones 40.5 a 40.8. La ley de Bragg está en el capítulo 38.
+
+## La hipótesis de De Broglie {#sec-de-broglie}
+
+En la [unidad 2](02-fotones.qmd) la luz, que era una onda, resultó tener momento y chocar. En 1924 Louis de Broglie hizo la pregunta al revés: **¿y si las partículas también son ondas?**
+
+Su propuesta fue usar para la materia las mismas dos fórmulas del fotón:
+
+$$
+\boxed{\lambda = \frac{h}{p}} \qquad\qquad \boxed{f = \frac{E}{h}}
+$$
+
+```{python}
+#| label: fig-puente
+#| fig-cap: "A la izquierda, lo que se mide como partícula. A la derecha, lo que se mide como onda. La constante de Planck traduce de un lado al otro."
+D3.dos_columnas()
+```
+
+También se escriben con $\hbar = \dfrac{h}{2\pi}$ (se lee "hache barra") y vas a usar esa forma todo el tiempo desde la unidad 5:
+
+$$
+p = \hbar k, \qquad E = \hbar\omega, \qquad\text{con } k = \frac{2\pi}{\lambda}\ \text{ y }\ \omega = 2\pi f
+$$
+
+$k$ es el **número de onda**: cuántos radianes de fase avanza la onda por metro. Es a la posición lo que $\omega$ es al tiempo.
+
+### Calcular $\lambda$ sin equivocarse
+
+El momento sale de la energía cinética. Con la fórmula de la unidad 1, $pc = \sqrt{K^2 + 2K\,mc^2}$, que vale siempre:
+
+$$
+\boxed{\lambda = \frac{hc}{\sqrt{K^2 + 2K\,mc^2}}}
+$$
+
+Si $K \ll mc^2$, el $K^2$ no pesa y queda la versión clásica:
+
+$$
+\lambda = \frac{h}{\sqrt{2mK}}
+$$
+
+Para un **electrón** conviene tener el número hecho. Con $hc = 12\,400$ eV·Å y $mc^2 = 511\,000$ eV, $\dfrac{12\,400}{\sqrt{2\cdot511\,000}} = 12{,}27$:
+
+$$
+\lambda\,[\text{Å}] \approx \frac{12{,}27}{\sqrt{K\,[\text{eV}]}}
+$$
+
+| Objeto | $\lambda$ | ¿Se nota que es onda? |
+|:--|:--|:--|
+| electrón acelerado con 54 V | 1,67 Å | sí: es la distancia entre átomos de un cristal |
+| electrón de 2000 eV | 0,274 Å | solo con un cristal |
+| neutrón térmico (300 K) | 1,45 Å | sí, con un cristal |
+| pelota de 430 g a 20 m/s | $7{,}7\times10^{-35}$ m | nunca |
+
+La pregunta que decide todo es **cuánto mide $\lambda$ comparada con el obstáculo**. Pasa lo mismo que con una pista de circuito impreso: si es mucho más corta que $\lambda$, la tratás como un cable; si es comparable, como una línea de transmisión.
+
+::: {.callout-important}
+### Receta: ¿onda o partícula?
+1. Calculá $\lambda = h/p$. Si $K$ no es mucho menor que $mc^2$, usá la fórmula relativista.
+2. Buscá el tamaño $a$ del obstáculo: la ranura, la separación entre placas, la distancia entre átomos.
+3. Si $\lambda \ll a$, no hay difracción apreciable: **partícula**, con trayectoria.
+4. Si $\lambda \sim a$, hay difracción: **onda**.
+5. Cuando se lo **detecta**, el electrón siempre aparece en un punto: efecto localizado, partícula.
+:::
+
+### Ejemplo 1 · El electrón de Thomson {.unnumbered}
+
+*Final común del 12/12/2024 (tema 1), ejercicio 3a.* En un experimento como el de Thomson, el cañón funciona con 2000 V; las placas del condensador están separadas 1,5 cm y miden 5 cm de largo. ¿El electrón se comporta como onda o como partícula?
+
+**Paso 1. La longitud de onda.** $K = 2000$ eV, mucho menor que 511 000 eV: alcanza la fórmula clásica.
+
+$$
+\lambda = \frac{12{,}27}{\sqrt{2000}} = 0{,}274\ \text{Å} = 2{,}74\times10^{-11}\ \text{m}
+$$
+
+**Paso 2. Comparar.** La separación entre placas es $0{,}015$ m. El cociente $\lambda/a$ es $\approx 2\times10^{-9}$.
+
+**Respuesta: como partícula.** La apertura es unas quinientos millones de veces más grande que $\lambda$, así que no se difracta. Se lo puede describir con una trayectoria y con $\vec F = q\vec E$, y además se lo detecta en un punto de la pantalla.
+
+### Una identidad que se tomó
+
+De $E^2 = (pc)^2 + (mc^2)^2$, reemplazá $E = hf$ y $p = h/\lambda$, y dividí todo por $(hc)^2$:
+
+$$
+\boxed{\left(\frac fc\right)^2 = \frac{1}{\lambda^2} + \frac{1}{\lambda_C^2}} \qquad\text{con } \lambda_C = \frac{h}{mc}
+$$
+
+*(Recuperatorio plus de 2025, ejercicio 3a.)* El inciso b pregunta si una partícula con masa puede tener **a la vez** la misma $\lambda$ y la misma $f$ que un fotón. No puede. Para el fotón $f/c = 1/\lambda$. Para la partícula sobra el término $1/\lambda_C^2$, que solo es cero si $m = 0$.
+
+## La ley de Bragg: el cristal como rejilla {#sec-bragg}
+
+Para ver difracción con $\lambda \sim 1$ Å hace falta una rejilla con esa separación. No se puede fabricar, pero la naturaleza ya la hizo: un **cristal**, con los átomos en filas ordenadas.
+
+Los átomos se agrupan en planos paralelos separados una distancia $d$. Cada plano refleja una parte de la onda, como un espejo débil.
+
+```{python}
+#| label: fig-bragg
+#| fig-cap: "El rayo de abajo recorre de más los dos tramos naranjas. El ángulo θ se mide **desde el plano**, no desde la normal."
+D3.bragg()
+```
+
+**De dónde sale la fórmula.** Bajá una perpendicular desde el átomo de arriba a cada rayo de abajo. Cada tramo naranja es el cateto opuesto a $\theta$ en un triángulo de hipotenusa $d$: mide $d\,\text{sen}\,\theta$. El camino de más es la suma de los dos. Los rayos salen en fase si ese camino es un número entero de longitudes de onda:
+
+$$
+\boxed{2d\,\text{sen}\,\theta = n\lambda}, \qquad n = 1, 2, 3, \dots
+$$
+
+Es interferencia constructiva, como sumar dos señales desfasadas un múltiplo de $2\pi$.
+
+De paso, esta es la respuesta a una pregunta de examen: **¿cómo se mide la $\lambda$ de un rayo X?** Con un cristal de $d$ conocida, se gira hasta encontrar el máximo, se lee $\theta$ y se despeja $\lambda$.
+
+### Ejemplo 2 · Neutrones en un cristal {.unnumbered}
+
+*Guía 3, adicional 1.* La distancia entre planos es $d = 1{,}8$ Å. a) El primer máximo aparece a 22° del plano. ¿Qué energía cinética tienen los neutrones? b) Con otro haz, el **segundo** máximo aparece a 30°. ¿Y ahora?
+
+**a)** Con $n = 1$: $\lambda = 2\cdot1{,}8\cdot\text{sen}\,22° = 1{,}35$ Å. Entonces
+
+$$
+K = \frac{p^2}{2m_n} = \frac{h^2}{2m_n\lambda^2}
+$$
+
+$$
+K = \frac{(6{,}63\times10^{-34})^2}{2\cdot1{,}675\times10^{-27}\cdot(1{,}35\times10^{-10})^2} = 7{,}2\times10^{-21}\ \text{J} = \boxed{0{,}045\ \text{eV}}
+$$
+
+**b)** Con $n = 2$: $\lambda = \dfrac{2\cdot1{,}8\cdot\text{sen}\,30°}{2} = 0{,}9$ Å, y $\boxed{K = 0{,}10\ \text{eV}}$.
+
+Comparado con $m_nc^2 = 940$ MeV es nada: está bien usar la fórmula clásica.
+
+## Davisson y Germer: electrones que se difractan {#sec-davisson}
+
+### El experimento
+
+En 1927 Davisson y Germer dispararon electrones lentos contra un cristal de **níquel**, con el haz perpendicular a la superficie, y midieron cuántos salían en cada ángulo.
+
+::: {layout-ncol=2}
+![El aparato: un cañón de electrones, el blanco de níquel y un detector que gira, todo al vacío. Figura del libro de física moderna de Serway que usa el profesor en sus clases.](../soporte/img/aparato-davisson-germer.png){#fig-dg-aparato}
+
+![Lo que midieron con 54 V. La distancia al origen es la cantidad de electrones: hay un lóbulo marcado en φ = 50°.](../soporte/img/polar-davisson-germer.png){#fig-dg-polar}
+:::
+
+Si fueran bolitas, saldrían para todos lados sin ninguna dirección especial. Pero con $V = 54$ V aparece un **máximo en $\varphi = 50°$**. Un máximo en una dirección es interferencia, y eso es cosa de ondas.
+
+### Las dos cuentas
+
+La gracia del experimento es calcular $\lambda$ por dos caminos que no tienen nada que ver.
+
+**Camino 1, De Broglie.** Con $K = 54$ eV:
+
+$$
+\lambda = \frac{12{,}27}{\sqrt{54}} = 1{,}67\ \text{Å}
+$$
+
+**Camino 2, el cristal.** Hay que pasar del ángulo medido $\varphi$ al ángulo de Bragg $\theta$.
+
+```{python}
+#| label: fig-davisson
+#| fig-cap: "El plano que refleja no es la superficie: está inclinado. La normal a ese plano es la bisectriz entre el haz que entra y el que sale."
+D3.davisson()
+```
+
+El rayo que entra y el que sale forman $\varphi$. El resto hasta 180° se reparte en dos ángulos iguales a $\theta$:
+
+$$
+2\theta + \varphi = 180° \quad\Longrightarrow\quad \theta = \frac{180° - 50°}{2} = 65°
+$$
+
+La distancia entre esos planos, medida con rayos X, es $d = 0{,}91$ Å. Con $n = 1$:
+
+$$
+\lambda = 2d\,\text{sen}\,\theta = 2\cdot0{,}91\cdot\text{sen}\,65° = 1{,}65\ \text{Å}
+$$
+
+**1,67 Å contra 1,65 Å.** Los electrones se difractan, y con la $\lambda$ que dice De Broglie.
+
+::: {.callout-tip}
+### La otra fórmula que vas a ver
+También se escribe $D\,\text{sen}\,\varphi = n\lambda$, con $D = 2{,}15$ Å, la distancia entre átomos **de la superficie**. Es la misma ley: como $d = D\,\text{sen}(\varphi/2)$ y $\theta = 90° - \varphi/2$,
+
+$$
+2d\,\text{sen}\,\theta = 2D\,\text{sen}\frac\varphi2\cos\frac\varphi2 = D\,\text{sen}\,\varphi
+$$
+
+No mezcles: $d$ va con $\theta$, y $D$ va con $\varphi$.
+:::
+
+### Las preguntas que vienen con el experimento
+
+**¿Por qué no dan exactamente igual?** Porque al entrar al níquel el electrón **gana energía cinética**. Adentro la energía potencial es menor que afuera, así que va más rápido y su $\lambda$ es más corta. Es el mismo fenómeno que la **refracción** de la luz: cambia la velocidad, cambia $\lambda$, y el rayo se desvía un poco.
+
+**¿Qué es el "efecto superficial"?** Con esa energía los electrones casi no entran: rebotan en los primeros planos.
+
+**¿Sirve con electrones de 500 eV?** No conviene. $\lambda = 0{,}55$ Å, el máximo pasa a unos 15° y queda pegado al haz. Además penetran más y deja de ser un efecto de superficie.
+
+**¿Por qué no se habla de los rayos X que emiten esos electrones al frenar?** Un electrón de 54 eV puede emitir, como mucho, un fotón de 54 eV: $\lambda = 12\,400/54 = 230$ Å, que es ultravioleta y no rayos X. En los tubos de rayos X se usan miles de volts. *(Final común del 18/07/2024, ejercicio 2a.)*
+
+### Ejemplo 3 · Compton y después Bragg {.unnumbered}
+
+*Recuperatorio plus, 2.º cuatrimestre de 2025, ejercicio 1.* En un Compton salen el fotón a 14,74° y el electrón a 82,08°. Ese electrón va contra un cristal de níquel con $d = 0{,}091$ nm. ¿A qué ángulo del plano de Bragg está el máximo?
+
+**Paso 1. La energía del fotón incidente.** De la unidad 2, $\tan\varphi = \dfrac{1}{(1 + \varepsilon)\tan(\theta/2)}$:
+
+$$
+1 + \varepsilon = \frac{1}{\tan(7{,}37°)\,\tan(82{,}08°)} = 1{,}0756 \quad\Longrightarrow\quad E_0 = 0{,}0756\cdot511 = 38{,}6\ \text{keV}
+$$
+
+**Paso 2. La energía del electrón.**
+
+$$
+K_e = E_0\,\frac{\varepsilon(1 - \cos\theta)}{1 + \varepsilon(1 - \cos\theta)} = 96\ \text{eV}
+$$
+
+**Paso 3. Su longitud de onda:** $\lambda = \dfrac{12{,}27}{\sqrt{96}} = 1{,}25$ Å.
+
+**Paso 4. Bragg con $n = 1$:** $\text{sen}\,\theta = \dfrac{1{,}25}{2\cdot0{,}91} = 0{,}688 \Rightarrow \boxed{\theta \approx 43{,}5°}$.
+
+¿Por qué solo $n = 1$? Con $n = 2$ el seno daría 1,38: no existe.
+
+```{python}
+#| echo: true
+hc, mc2 = 12398.4, 511.0e3                      # eV Å, eV
+th, ph = np.radians(14.74), np.radians(82.08)
+eps = 1 / (np.tan(th / 2) * np.tan(ph)) - 1
+a = eps * (1 - np.cos(th))
+K = eps * mc2 * a / (1 + a)
+lam = hc / np.sqrt(K**2 + 2 * K * mc2)
+print(f"E0 = {eps * mc2 / 1e3:.1f} keV,  K = {K:.1f} eV,  lambda = {lam:.3f} Å")
+print(f"ángulo de Bragg = {np.degrees(np.arcsin(lam / (2 * 0.91))):.1f}°")
+```
+
+::: {.callout-warning}
+### ⚠️ Ojo con la resolución que está en el PDF del recuperatorio
+**Qué dice:** en `8. Recuperatorio Plus Integrador 1C.pdf` el resultado es 41,67°. **Qué va:** 43,5°. **Por qué:** usa $\lambda' - \lambda = 8\times10^{-14}$ m, redondeado a una cifra. Esa diferencia es muy chica y el redondeo se amplifica en todo lo que sigue. El planteo está bien.
+:::
+
+### Ejemplo 4 · Un haz rápido en un polvo de cristales {.unnumbered}
+
+*Guía 3, adicional 4b.* Electrones de 60 keV atraviesan una lámina con $d = 4{,}08$ Å. La pantalla está a 40 cm. ¿A qué distancia del centro aparece el primer anillo?
+
+**Paso 1. Acá sí hay que ser relativista:** 60 keV no es despreciable frente a 511 keV.
+
+$$
+\lambda = \frac{12\,400}{\sqrt{60\,000^2 + 2\cdot60\,000\cdot511\,000}} = 0{,}0487\ \text{Å}
+$$
+
+La fórmula clásica daría 0,0501 Å, casi 3 % de más.
+
+**Paso 2. Bragg:** $\text{sen}\,\theta = \dfrac{0{,}0487}{2\cdot4{,}08} = 0{,}00596$, así que $\theta = 0{,}342°$.
+
+**Paso 3. El rayo se desvía $2\theta$**, no $\theta$: entra a $\theta$ del plano y sale a $\theta$ del otro lado.
+
+$$
+r = L\tan2\theta = 40\cdot0{,}01193 = \boxed{0{,}477\ \text{cm}}
+$$
+
+### Ejemplo 5 · Un selector de neutrones {.unnumbered}
+
+*Recuperatorio, 2.º cuatrimestre de 2025, ejercicio 2.* Dos discos con una ranura cada uno, separados $L = 0{,}5$ m, giran juntos a $\omega = 1393{,}77$ rad/s. Las ranuras están corridas 10°. Hay un par de discos con ranuras de 1 µm y otro con ranuras de 30 Å. ¿Cuál conviene para obtener neutrones lo más monoenergéticos posible?
+
+```{python}
+#| label: fig-selector
+#| fig-cap: "Pasan los dos discos solo los neutrones que tardan lo mismo que el disco B en girar 10°."
+D3.selector()
+```
+
+**Paso 1. La velocidad que pasa.** El tiempo de vuelo es igual al tiempo de giro: $\dfrac Lv = \dfrac\alpha\omega$.
+
+$$
+v = \frac{\omega L}{\alpha} = \frac{1393{,}77\cdot0{,}5}{10\pi/180} = 3993\ \text{m/s}
+$$
+
+**Paso 2. Su longitud de onda.** $\lambda = \dfrac{h}{m_nv} = 0{,}99$ Å.
+
+**Paso 3. Comparar con cada ranura.** La abertura del haz por difracción es del orden de $\lambda/a$:
+
+| Ranura $a$ | $\lambda/a$ | Cuánto se abre en 0,5 m |
+|:--|:--|:--|
+| 1 µm | $10^{-4}$ | 0,05 mm |
+| 30 Å | $0{,}033$ | **1,7 cm** |
+
+**Respuesta: la de 1 µm.** Si pensás en bolitas elegirías la más angosta, porque deja menos margen de velocidades. Pero 30 Å es solo treinta veces $\lambda$: el haz se abre, los neutrones llegan al segundo disco repartidos en varias direcciones y la selección se arruina. El fenómeno que aparece es la **difracción de neutrones**.
+
+## El paquete de ondas {#sec-paquete}
+
+Hay un problema. Una onda $\text{sen}(kx - \omega t)$ ocupa **todo** el espacio, de $-\infty$ a $+\infty$. Un electrón está en algún lado. ¿Cómo se arma algo localizado con ondas?
+
+Sumando muchas, de $k$ parecidos. Cerca de un punto todas coinciden y se refuerzan; lejos, se cancelan. Lo que queda es un **paquete de ondas**.
+
+Ya viste esto en señales. Un tono puro dura para siempre. Para hacer un **pulso corto** hace falta un **ancho de banda grande**. Es la transformada de Fourier, con $x$ en lugar de $t$ y $k$ en lugar de $\omega$:
+
+```{python}
+#| label: fig-paquetes
+#| fig-cap: "A la izquierda el paquete, a la derecha con qué números de onda está hecho. Cuanto más angosto uno, más ancho el otro."
+D3.paquetes()
+```
+
+### Velocidad de fase y velocidad de grupo
+
+Un paquete tiene dos velocidades:
+
+| Velocidad | Fórmula | De qué es |
+|:--|:--|:--|
+| de **fase** | $v_f = \dfrac\omega k = \dfrac Ep$ | de una cresta |
+| de **grupo** | $v_g = \dfrac{d\omega}{dk} = \dfrac{dE}{dp}$ | del paquete entero (la envolvente) |
+
+En las dos se pasó a $E$ y $p$ multiplicando arriba y abajo por $\hbar$.
+
+**La que importa es la de grupo: es la velocidad de la partícula.** Se demuestra derivando:
+
+- **Caso clásico.** $E = \dfrac{p^2}{2m} \Rightarrow v_g = \dfrac{dE}{dp} = \dfrac pm = u$ ✔
+- **Caso relativista.** $E^2 = p^2c^2 + m^2c^4$. Derivá los dos lados respecto de $p$: $2E\,\dfrac{dE}{dp} = 2pc^2$, y entonces
+
+$$
+v_g = \frac{pc^2}{E} = \frac{\gamma mu\,c^2}{\gamma mc^2} = \boxed{u}
+$$
+
+La de fase no significa nada para la partícula. En el caso relativista da $v_f = E/p = c^2/u$, **mayor que $c$**. No viola nada: ninguna energía ni información viaja con una cresta.
+
+::: {.callout-warning}
+### ⚠️ Ojo con el resumen
+**Qué dice** `Resumen_F4___1ra_parte.pdf` (pág. 18): que la rapidez de fase es "a la que se mueve el paquete". **Qué va:** al revés. La de fase es la de una cresta; el paquete se mueve con la de **grupo**. Las cuentas que siguen en esa página sí están bien.
+:::
+
+## El principio de incertidumbre {#sec-incertidumbre}
+
+### Qué quiere decir "incertidumbre"
+
+Preparás muchísimos electrones **iguales** y a cada uno le medís la posición. No da siempre lo mismo. El **desvío estándar** de esos resultados es $\Delta x$:
+
+$$
+\Delta x = \sqrt{\langle x^2\rangle - \langle x\rangle^2}
+$$
+
+Lo mismo con el momento: $\Delta p_x$. No es el error del instrumento. Aunque el instrumento sea perfecto, la dispersión sigue estando.
+
+### El enunciado
+
+::: {.callout-important}
+### Principio de incertidumbre de Heisenberg (1927)
+**No se pueden conocer simultáneamente, con precisión arbitraria, la posición y la cantidad de movimiento de un objeto cuántico en una misma dirección:**
+
+$$
+\boxed{\Delta x\,\Delta p_x \ge \frac\hbar2} \qquad\text{y también}\qquad \boxed{\Delta E\,\Delta t \ge \frac\hbar2}
+$$
+:::
+
+Sale de la figura anterior. Un paquete angosto necesita muchos $k$, y $p = \hbar k$: $\Delta x$ chico obliga a $\Delta p$ grande. **No es una limitación técnica**: es lo que le pasa a cualquier onda.
+
+Tres detalles que valen puntos:
+
+- **"Simultáneamente" es la palabra clave.** Podés medir $x$ con toda la precisión que quieras; lo que perdés es $p_x$.
+- **Va por ejes.** $x$ con $p_x$, $y$ con $p_y$. Entre $y$ y $p_x$ no hay ninguna restricción.
+- **En la de energía y tiempo**, $\Delta t$ es cuánto dura el estado. $\Delta E$ es lo mal definida que queda su energía. Un nivel que dura poco es un nivel ancho.
+
+¿Por qué no se nota en una pelota? Porque $\hbar = 1{,}05\times10^{-34}$ J·s. Con $m = 0{,}43$ kg y $\Delta x = 1$ µm, $\Delta u \ge 10^{-28}$ m/s.
+
+Tampoco un electrón "tiene" una trayectoria que no conocemos. Para dibujarla harían falta $x$ y $p$ exactos en cada instante. Por eso las órbitas de Bohr, que vienen en la próxima unidad, no pueden ser la descripción final.
+
+### Una rendija, mirada con Heisenberg
+
+```{python}
+#| label: fig-rendija
+#| fig-cap: "Al pasar por la rendija, la posición vertical queda conocida con incertidumbre d. El precio es una dispersión en el momento vertical: el haz se abre."
+D3.rendija()
+```
+
+*Guía 3, adicional 5.* Un haz de electrones de longitud de onda $\lambda$ pasa por una rendija de ancho $d$. ¿Qué tamaño tiene la mancha en una pantalla a distancia $L \gg d$?
+
+**Paso 1.** En la rendija, $\Delta y \approx d$.
+
+**Paso 2.** El haz se abre entre $-\theta$ y $+\theta$. El momento vertical está entre $-p\,\text{sen}\,\theta$ y $+p\,\text{sen}\,\theta$, así que $\Delta p_y \approx 2p\,\text{sen}\,\theta$.
+
+**Paso 3.** Heisenberg: $d\cdot2p\,\text{sen}\,\theta \ge \dfrac{h}{4\pi}$.
+
+**Paso 4.** Con $\text{sen}\,\theta \approx \tan\theta = \dfrac{D/2}{L}$ y $p = \dfrac h\lambda$:
+
+$$
+d\cdot2\,\frac h\lambda\cdot\frac{D}{2L} \ge \frac{h}{4\pi} \quad\Longrightarrow\quad \boxed{D \ge \frac{\lambda L}{4\pi d}}
+$$
+
+**Rendija más angosta, mancha más grande.** Con bolitas sería al revés.
+
+### La doble rendija
+
+Con dos rendijas aparecen franjas, como con la luz. Lo raro es que aparecen **aunque los electrones pasen de a uno**.
+
+```{python}
+#| label: fig-doble
+#| fig-cap: "Simulación. Cada electrón deja un punto, en un lugar que no se puede predecir. El patrón recién se ve cuando juntás miles."
+D3.doble_rendija()
+```
+
+Las dos caras están ahí: cada electrón se **detecta** como partícula (un punto), y la **probabilidad** de dónde cae se propaga como onda. Si ponés un detector para saber por qué rendija pasó, las franjas desaparecen. Eso es la **complementariedad**: en un mismo experimento no ves las dos caras a la vez.
+
+## Estimar con incertidumbre {#sec-estimar}
+
+Este es el uso que se toma en los exámenes. Casi siempre es la misma maniobra.
+
+::: {.callout-important}
+### Receta: energía mínima de algo encerrado
+1. **$\Delta x$ es el tamaño del encierro.** Justificalo en una línea.
+2. **$p \approx \Delta p$.** Vale porque va y viene: $\langle p\rangle = 0$, y entonces $p$ es del orden de su dispersión.
+3. Usá el signo **igual** para el mínimo: $\Delta p = \hbar/2\Delta x$.
+4. $K = \dfrac{p^2}{2m}$, si da mucho menor que $mc^2$. Si no, $K = \sqrt{(pc)^2 + (mc^2)^2} - mc^2$.
+:::
+
+Con $\Delta x = L$ queda una fórmula para recordar (guía 3, adicional 7):
+
+$$
+\boxed{K_{\text{mín}} = \frac{\hbar^2}{8mL^2} = \frac{h^2}{32\pi^2mL^2}}
+$$
+
+**Nada encerrado puede estar quieto.** Si estuviera quieto, $\Delta p = 0$ y haría falta $\Delta x = \infty$. Y cuanto más chico el encierro, más energía.
+
+### Ejemplo 6 · Un nucleón en el plomo {.unnumbered}
+
+*Final común del 18/07/2024, ejercicio 1 (2 puntos).* Estimá la mínima energía cinética no relativista de un nucleón en un núcleo de ${}^{208}$Pb, con $\Delta p \approx p$ y $mc^2 \approx 10^9$ eV.
+
+**Paso 1. Justificar $\Delta x$.** El nucleón está en algún lugar del núcleo. El radio nuclear es $R = 1{,}2\times10^{-5}\,A^{1/3}$ Å, con $A = 208$ nucleones:
+
+$$
+\Delta x \approx R = 1{,}2\times10^{-5}\cdot5{,}925 = 7{,}11\times10^{-5}\ \text{Å}
+$$
+
+**Paso 2. El momento mínimo**, en unidades de eV. $\hbar c = 1973$ eV·Å:
+
+$$
+pc = \frac{\hbar c}{2\Delta x} = \frac{1973}{2\cdot7{,}11\times10^{-5}} = 1{,}39\times10^7\ \text{eV}
+$$
+
+**Paso 3. La energía.**
+
+$$
+K = \frac{(pc)^2}{2mc^2} = \frac{(1{,}39\times10^7)^2}{2\times10^9} = \boxed{9{,}6\times10^4\ \text{eV} \approx 0{,}1\ \text{MeV}}
+$$
+
+✔ Es mucho menor que $10^9$ eV: estuvo bien usar la fórmula clásica. Si tomás el diámetro en lugar del radio te da cuatro veces menos. Es una **estimación**: lo que se corrige es la justificación y el orden de magnitud.
+
+### Ejemplo 7 · ¿Puede haber electrones en el núcleo? {.unnumbered}
+
+Si un electrón estuviera encerrado en $\Delta x = 10^{-14}$ m $= 10^{-4}$ Å:
+
+$$
+pc = \frac{1973}{2\times10^{-4}} = 9{,}87\times10^6\ \text{eV} \gg 0{,}511\ \text{MeV}
+$$
+
+$$
+K = \sqrt{9{,}87^2 + 0{,}511^2} - 0{,}511 = 9{,}4\ \text{MeV}
+$$
+
+La fórmula clásica daría 95 MeV, un disparate: acá hay que ser relativista. Nada en el núcleo ata a un electrón con tanta energía, así que **no hay electrones adentro del núcleo**.
+
+### Ejemplo 8 · El oscilador no se queda quieto {.unnumbered}
+
+*Guía 3, adicional 8.* Una masa en un resorte tiene frecuencia $f = \dfrac{1}{2\pi}\sqrt{\dfrac km}$. Demostrá que su energía mínima es $E = hf/2$.
+
+**Paso 1. La energía**, con $p \approx \Delta p = \dfrac{\hbar}{2x}$ y $\Delta x \approx x$:
+
+$$
+E(x) = \frac{p^2}{2m} + \frac12kx^2 = \frac{\hbar^2}{8mx^2} + \frac12kx^2
+$$
+
+Los dos términos tiran para lados opuestos.
+
+```{python}
+#| label: fig-minimo
+#| fig-cap: "Apretarlo sube la cinética, soltarlo sube la elástica. La energía mínima es el punto de equilibrio, y no es cero."
+D3.minimo()
+```
+
+**Paso 2. Buscá el mínimo.** $\dfrac{dE}{dx} = -\dfrac{\hbar^2}{4mx^3} + kx = 0 \Rightarrow x^4 = \dfrac{\hbar^2}{4mk} \Rightarrow x^2 = \dfrac{\hbar}{2\sqrt{mk}}$.
+
+**Paso 3. Reemplazá.** Los dos términos dan lo mismo, $\dfrac\hbar4\sqrt{\dfrac km}$ cada uno:
+
+$$
+E_{\text{mín}} = \frac\hbar2\sqrt{\frac km} = \frac{\hbar\omega}{2} = \boxed{\frac{hf}{2}}
+$$
+
+Justo en este caso la estimación coincide con el valor exacto. Es la **energía de punto cero**: ni a 0 K se queda quieto. El mismo método, con la energía eléctrica en lugar del resorte, da el tamaño del átomo de hidrógeno.
+
+### Pasar la incertidumbre de una magnitud a otra
+
+Si $g$ depende de $x$, para incertidumbres chicas $\Delta g = \left|\dfrac{dg}{dx}\right|\Delta x$. Es la propagación de errores del laboratorio. Con eso salen todas las desigualdades del adicional 9 de la guía 3:
+
+| Te piden mostrar | Usá | Porque |
+|:--|:--|:--|
+| $\Delta x\,\Delta\lambda \ge \dfrac{\lambda^2}{4\pi}$ | $\Delta p = \dfrac{h}{\lambda^2}\Delta\lambda$ | $p = h/\lambda$ |
+| $\Delta L\,\Delta\theta \ge \dfrac{h}{4\pi}$ | $\Delta p = \dfrac{\Delta L}{R}$, $\Delta x = R\,\Delta\theta$ | $L = pR$, giro de radio $R$ |
+| $\Delta x\,\Delta K \ge \dfrac{hv}{4\pi}$ | $\Delta K = v\,\Delta p$ | $K = p^2/2m$ |
+| $\Delta f\,\Delta t \ge \dfrac{1}{4\pi}$ | $\Delta E = h\,\Delta f$ | $E = hf$ |
+| $\Delta x\,\Delta f \ge \dfrac{c}{4\pi}$ | $\Delta p = \dfrac{h\,\Delta f}{c}$ | fotón, $p = hf/c$ |
+
+La cuarta es la del ancho de banda de un pulso: ahí $h$ se cancela, porque es una propiedad de las señales y no de la cuántica.
+
+### Ejemplo 9 · ¿Cuánto dura el estado $n = 2$? {.unnumbered}
+
+*Finales comunes del 11/12/2023 y del 11/07/2025, ejercicio 4b.* Se quiere estimar el tiempo que un átomo de hidrógeno permanece en $n = 2$. ¿Cómo lo harías? Dejá indicado qué hay que medir.
+
+**La idea.** El estado dura $\Delta t$ y por eso su energía tiene un ancho $\Delta E$. Ese ancho se ve en el espectro: la línea que emite al bajar a $n = 1$ no es infinitamente fina, tiene un ancho $\Delta\lambda$.
+
+**Paso 1. Del ancho de la línea al ancho del nivel.** $E = \dfrac{hc}{\lambda} \Rightarrow \Delta E = \dfrac{hc}{\lambda_{21}^2}\,\Delta\lambda$.
+
+**Paso 2. Heisenberg.**
+
+$$
+\Delta t \ge \frac{\hbar}{2\,\Delta E} = \frac{h}{4\pi}\cdot\frac{\lambda_{21}^2}{hc\,\Delta\lambda} \quad\Longrightarrow\quad \boxed{\Delta t \ge \frac{\lambda_{21}^2}{4\pi c\,\Delta\lambda}}
+$$
+
+**Qué se mide:** con un espectrómetro de alta resolución, $\lambda_{21}$ (unos 1216 Å) y su ancho $\Delta\lambda$. Aclarado: no se tiene en cuenta el retroceso del átomo.
+
+La misma fórmula contesta el adicional 10 de la guía: un **láser pulsado** de duración $\Delta t$ no puede tener un ancho $\Delta\lambda$ menor que $\lambda_0^2/4\pi c\Delta t$. Por eso un láser continuo es más monocromático que uno pulsado.
+
+## Machete del tema
+
+::: {.callout-note}
+### Todo en una caja
+**De Broglie:** $\lambda = h/p$ · $f = E/h$ · $p = \hbar k$ · $E = \hbar\omega$ · electrón lento: $\lambda[\text{Å}] = 12{,}27/\sqrt{K[\text{eV}]}$ · rápido: $\lambda = hc/\sqrt{K^2 + 2Kmc^2}$.
+
+**¿Onda o partícula?** Compará $\lambda$ con el tamaño del obstáculo.
+
+**Bragg:** $2d\,\text{sen}\,\theta = n\lambda$, con $\theta$ desde el plano. **Davisson-Germer:** $\theta = (180° - \varphi)/2$ · $D\,\text{sen}\,\varphi = n\lambda$ · 54 eV, 50°, 1,67 y 1,65 Å.
+
+**Velocidades:** $v_g = dE/dp = u$, la de la partícula · $v_f = E/p$.
+
+**Heisenberg:** $\Delta x\,\Delta p_x \ge \hbar/2$ · $\Delta E\,\Delta t \ge \hbar/2$.
+
+**Energía mínima:** $K = \hbar^2/8m\Delta x^2$ · oscilador: $hf/2$.
+
+**Ancho de línea y duración:** $\Delta t \ge \lambda^2/4\pi c\,\Delta\lambda$.
+
+**Número útil:** $\hbar c = 1973$ eV·Å.
+:::
+
+::: {.callout-warning}
+### Errores típicos de examen
+- Usar $\lambda = hc/K$ para un electrón. Eso es de fotones. Para materia, primero $p$.
+- Usar la fórmula clásica con decenas de keV o más.
+- Medir el ángulo de Bragg desde la normal, o usar $\varphi$ en $2d\,\text{sen}\,\theta$.
+- Decir que la incertidumbre es "un error de medición" o que "se arregla con mejores instrumentos".
+- Escribir $\Delta y\,\Delta p_x \ge \hbar/2$. Son ejes distintos: no hay restricción.
+- Decir que "el electrón es una onda". Se **comporta** como onda al propagarse y como partícula al detectarlo.
+- Estimar sin justificar $\Delta x$: en el examen eso es parte del puntaje.
+:::
